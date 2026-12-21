@@ -84,8 +84,7 @@ function renderTypeCards(model, result) {
       return h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]}` },
         h('div', { class: 'card-label' }, label(type)),
         h('div', { class: 'card-value' }, days(total)),
-        h('div', { class: 'card-label' }, `${share}% of waiting`),
-        model.waitTypes[type]?.hint && h('div', { class: 'card-hint' }, model.waitTypes[type].hint));
+        h('div', { class: 'card-label' }, `${share}% of waiting ${model.waitTypes[type]?.hint ?? ''}`.trim()));
     }));
 }
 

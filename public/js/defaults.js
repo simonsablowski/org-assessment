@@ -2,9 +2,9 @@
 // The JSON files may override them; a Google Sheet always uses these.
 
 export const DEFAULT_WAIT_TYPES = {
-  cadence: { name: 'Cadence', hint: 'Waiting for the next meeting, sprint or release' },
-  decision: { name: 'Decision gate', hint: 'Waiting for someone to decide' },
-  queue: { name: 'Queue', hint: 'Waiting because people are busy' },
+  cadence: { name: 'Cadence', hint: 'for the next meeting, sprint or release' },
+  decision: { name: 'Decision gate', hint: 'for someone to decide' },
+  queue: { name: 'Queue', hint: 'because people are busy' },
 };
 
 export const DEFAULT_TIERING = { tier1MinScore: 11, tier2MinScore: 8 };
