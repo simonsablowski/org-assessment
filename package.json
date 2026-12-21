@@ -1,0 +1,11 @@
+{
+  "name": "org",
+  "version": "0.1.0",
+  "description": "Organisational assessment: visualise wait times, dependencies and stakeholders of an organisation.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/"
+  }
+}
