@@ -40,7 +40,7 @@ async function start() {
 
   const show = () => {
     const route = currentRoute();
-    nav.replaceChildren(...routes.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, r.label)), startLink);
+    nav.replaceChildren(...routes.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, r.label)), ...(startLink ? [startLink] : []));
     main.replaceChildren(route.render(data));
   };
   window.addEventListener('hashchange', show);
