@@ -39,4 +39,4 @@ Commit messages are written in English and start with the project code `ORG:`.
 
 ## GitHub Pages
 
-The app is static, so the contents of `public/` can be served by GitHub Pages as they are. All asset and data paths are relative, which keeps the app working from the `/org-assessment/` sub-path. Pages needs to publish the `public/` folder, for example with a GitHub Actions workflow, because the branch settings only offer the repository root or `/docs`.
+The app is static, so the contents of `public/` can be served by GitHub Pages as they are. All asset and data paths are relative, which keeps the app working from the `/org-assessment/` sub-path. The workflow in `.github/workflows/pages.yml` runs the tests and publishes `public/` on every push to `main`. In the repository settings, Pages must use "GitHub Actions" as its source. Pages needs to publish the `public/` folder, for example with a GitHub Actions workflow, because the branch settings only offer the repository root or `/docs`.
