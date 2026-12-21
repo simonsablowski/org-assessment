@@ -10,6 +10,7 @@ const STYLE_PROPERTIES = [
   'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline',
 ];
 const PNG_SCALE = 2;
+const MARGIN = 28;
 
 export const slug = (text) =>
   String(text ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -55,7 +56,9 @@ async function embeddedFontCss() {
 
 // A standalone SVG document of the chart: { markup, width, height }.
 export async function chartToSvg(source) {
-  const box = source.viewBox.baseVal;
+  // The image is cropped to the drawing plus an even margin, so that it has no empty or missing space at the sides.
+  const content = source.getBBox();
+  const box = { x: content.x - MARGIN, y: content.y - MARGIN, width: content.width + 2 * MARGIN, height: content.height + 2 * MARGIN };
   const clone = source.cloneNode(true);
 
   const from = [source, ...source.querySelectorAll('*')];
@@ -68,6 +71,7 @@ export async function chartToSvg(source) {
   clone.removeAttribute('class');
   clone.style.removeProperty('min-width');
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('viewBox', `${box.x} ${box.y} ${box.width} ${box.height}`);
   clone.setAttribute('width', box.width);
   clone.setAttribute('height', box.height);
 
