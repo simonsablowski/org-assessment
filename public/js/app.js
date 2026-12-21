@@ -1,11 +1,12 @@
 import { h } from './dom.js';
 import { loadAssessment } from './data-source.js';
-import { renderWaitTime } from './views/waitTime.js';
+import { renderWaitTime, renderWaitTypes } from './views/waitTime.js';
 import { renderDependencies } from './views/dependencies.js';
 import { renderStakeholders } from './views/stakeholders.js';
 
 const routes = [
   { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
+  { path: 'wait-types', label: 'Wait types', render: (d) => renderWaitTypes(d.waitTime) },
   { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.dependencies) },
   { path: 'stakeholders', label: 'Stakeholder map', render: (d) => renderStakeholders(d.stakeholders) },
 ];

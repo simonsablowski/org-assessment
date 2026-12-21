@@ -16,9 +16,9 @@ test('wait time: lead time, flow efficiency and wait types', () => {
   assert.deepEqual(result.waitByType, { cadence: 21, decision: 14, queue: 3 });
 });
 
-test('wait time: a deadline before the lead time is reported as late', () => {
-  const result = analyseWaitTime(data.waitTime);
-  assert.equal(result.events[0].lateBy, 14);
+test('wait time: a wait without a category is uncategorised', () => {
+  const result = analyseWaitTime({ steps: [{ name: 'A', working: 1, waiting: 2 }] });
+  assert.deepEqual(result.waitByType, { uncategorised: 2 });
 });
 
 test('wait time: segments are contiguous and cover the lead time', () => {

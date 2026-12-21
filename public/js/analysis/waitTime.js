@@ -1,7 +1,9 @@
 // Wait time analysis, based on value stream mapping.
 // Each step first waits, then is worked on. Lead time is the sum of both.
+// Each wait can be categorised as cadence, decision gate or queue. A wait without a category is "uncategorised".
 
 const round = (n) => Math.round(n * 100) / 100;
+export const UNCATEGORISED = 'uncategorised';
 
 export function analyseWaitTime(model) {
   let day = 0;
@@ -9,21 +11,17 @@ export function analyseWaitTime(model) {
   const waitByType = {};
 
   for (const step of model.steps) {
-    segments.push({ kind: 'waiting', step: step.name, waitType: step.waitType, start: day, length: step.waiting });
+    const type = step.waitType ?? UNCATEGORISED;
+    segments.push({ kind: 'waiting', step: step.name, waitType: type, start: day, length: step.waiting });
     day += step.waiting;
     segments.push({ kind: 'working', step: step.name, start: day, length: step.working });
     day += step.working;
-    waitByType[step.waitType] = round((waitByType[step.waitType] ?? 0) + step.waiting);
+    waitByType[type] = round((waitByType[type] ?? 0) + step.waiting);
   }
 
   const working = round(model.steps.reduce((sum, s) => sum + s.working, 0));
   const waiting = round(model.steps.reduce((sum, s) => sum + s.waiting, 0));
   const leadTime = round(working + waiting);
-
-  const events = (model.events ?? []).map((event) => ({
-    ...event,
-    lateBy: event.kind === 'deadline' ? round(Math.max(0, leadTime - event.day)) : 0,
-  }));
 
   return {
     segments,
@@ -32,6 +30,5 @@ export function analyseWaitTime(model) {
     leadTime,
     flowEfficiency: leadTime === 0 ? 0 : working / leadTime,
     waitByType,
-    events,
   };
 }

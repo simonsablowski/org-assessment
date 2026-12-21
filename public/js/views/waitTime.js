@@ -1,13 +1,13 @@
 import { h, s, days } from '../dom.js';
-import { analyseWaitTime } from '../analysis/waitTime.js';
+import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 
-const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee' };
+const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
+const WAIT_NEUTRAL = '#e6e6e6';
 const TEAL = '#0f5f6e';
 
-export function renderWaitTime(model) {
-  const result = analyseWaitTime(model);
+// mode 'overview': working and waiting only. mode 'types': each wait is coloured by its type.
+function renderChart(model, result, mode) {
   const steps = model.steps;
-
   const width = 960;
   const labelWidth = 90;
   const gap = 10;
@@ -16,10 +16,10 @@ export function renderWaitTime(model) {
   const timelineX = labelWidth + gap;
   const timelineWidth = width - timelineX;
   const dayX = (day) => timelineX + (day / result.leadTime) * timelineWidth;
+  const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_NEUTRAL);
 
   const rows = { step: 10, working: 86, waiting: 132, timeline: 190 };
-  const height = 270;
-  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': model.title, class: 'chart' });
+  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart' });
 
   for (const [label, y] of [['Step', rows.step + 30], ['Working', rows.working + 20], ['Waiting', rows.waiting + 20], ['Timeline', rows.timeline + 16]]) {
     svg.append(s('text', { x: 0, y, class: 'row-label' }, label));
@@ -28,12 +28,13 @@ export function renderWaitTime(model) {
   steps.forEach((step, i) => {
     const x = colX(i);
     const mid = x + colWidth / 2;
+    const type = step.waitType ?? UNCATEGORISED;
     svg.append(
       s('rect', { x, y: rows.step, width: colWidth, height: 64, rx: 12, fill: '#d4e9f7' }),
       s('text', { x: mid, y: rows.step + 38, 'text-anchor': 'middle', class: 'step-name' }, step.name),
       s('rect', { x, y: rows.working, width: colWidth, height: 34, rx: 8, fill: TEAL }),
       s('text', { x: mid, y: rows.working + 23, 'text-anchor': 'middle', class: 'cell-working' }, step.working),
-      s('rect', { x, y: rows.waiting, width: colWidth, height: 34, rx: 8, fill: TYPE_COLOURS[step.waitType] ?? '#e6e6e6' }),
+      s('rect', { x, y: rows.waiting, width: colWidth, height: 34, rx: 8, fill: waitColour(type) }),
       s('text', { x: mid, y: rows.waiting + 23, 'text-anchor': 'middle', class: 'cell-waiting' }, step.waiting),
     );
   });
@@ -46,46 +47,50 @@ export function renderWaitTime(model) {
         y: rows.timeline,
         width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)),
         height: 26,
-        fill: seg.kind === 'working' ? TEAL : (TYPE_COLOURS[seg.waitType] ?? '#e6e6e6'),
+        fill: seg.kind === 'working' ? TEAL : waitColour(seg.waitType),
       }, s('title', {}, `${seg.step}: ${seg.kind} ${days(seg.length)}`)),
     );
   }
+  return svg;
+}
 
-  for (const event of result.events) {
-    const x = dayX(event.day);
-    svg.append(
-      s('line', { x1: x, x2: x, y1: rows.timeline - 10, y2: rows.timeline + 40, class: 'event-line' }),
-      s('text', { x, y: rows.timeline + 58, 'text-anchor': 'middle', class: 'event-label' }, `Day ${event.day}: ${event.label.toLowerCase()}`),
-    );
-  }
+const card = (label, value, attrs = {}) =>
+  h('div', { class: 'card', ...attrs }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
 
-  const card = (label, value, tone) =>
-    h('div', { class: `card ${tone ?? ''}` }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
-
-  const metrics = h('div', { class: 'cards cards-4' },
-    card('Waiting', days(result.waiting), 'neutral'),
-    card('Working', days(result.working), 'neutral'),
-    card('Lead time', days(result.leadTime), 'neutral'),
-    card('Flow efficiency', `${Math.round(result.flowEfficiency * 100)}%`, 'neutral'),
+export function renderWaitTime(model) {
+  const result = analyseWaitTime(model);
+  return h('section', {},
+    h('h2', {}, 'Wait time analysis'),
+    h('p', { class: 'muted' }, 'Every step is split into time spent working and time spent waiting.'),
+    renderChart(model, result, 'overview'),
+    h('div', { class: 'cards cards-4' },
+      card('Waiting', days(result.waiting), { class: 'card neutral' }),
+      card('Working', days(result.working), { class: 'card neutral' }),
+      card('Lead time', days(result.leadTime), { class: 'card neutral' }),
+      card('Flow efficiency', `${Math.round(result.flowEfficiency * 100)}%`, { class: 'card neutral' }),
+    ),
   );
+}
 
-  const byType = h('div', { class: 'cards cards-3' },
-    ...Object.entries(model.waitTypes).map(([type, label]) =>
-      h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]}` },
-        h('div', { class: 'card-label' }, label),
-        h('div', { class: 'card-value' }, days(result.waitByType[type] ?? 0)))),
+export function renderWaitTypes(model) {
+  const result = analyseWaitTime(model);
+  const types = [...Object.keys(model.waitTypes)];
+  if (result.waitByType[UNCATEGORISED]) types.push(UNCATEGORISED);
+  const label = (type) => model.waitTypes[type] ?? 'Uncategorised';
+
+  return h('section', {},
+    h('h2', {}, 'Wait types'),
+    h('p', { class: 'muted' }, 'Every wait is categorised as cadence, decision gate or queue.'),
+    renderChart(model, result, 'types'),
+    h('div', { class: `cards cards-${types.length === 3 ? 3 : 4}` },
+      ...types.map((type) => {
+        const total = result.waitByType[type] ?? 0;
+        const share = result.waiting === 0 ? 0 : Math.round((total / result.waiting) * 100);
+        return h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]}` },
+          h('div', { class: 'card-label' }, label(type)),
+          h('div', { class: 'card-value' }, days(total)),
+          h('div', { class: 'card-label' }, `${share}% of waiting`),
+          model.waitTypeHints?.[type] && h('div', { class: 'card-hint' }, model.waitTypeHints[type]));
+      })),
   );
-
-  const messages = result.events
-    .filter((e) => e.kind === 'deadline')
-    .map((e) => e.lateBy > 0
-      ? `The ${e.label.toLowerCase()} falls on day ${e.day}. The change arrives ${e.lateBy} days too late.`
-      : `The ${e.label.toLowerCase()} falls on day ${e.day}. The change arrives in time.`);
-  const biggest = Object.entries(result.waitByType).sort((a, b) => b[1] - a[1])[0];
-  const insight = h('div', { class: 'banner' },
-    ...messages.map((m) => h('p', {}, m)),
-    biggest && h('p', {}, `${Math.round((biggest[1] / result.waiting) * 100)}% of the waiting is caused by ${model.waitTypes[biggest[0]].split(':')[0].toLowerCase()}. Faster working does not shorten any of these waits.`),
-  );
-
-  return h('section', {}, h('h2', {}, model.title), svg, metrics, byType, insight);
 }
