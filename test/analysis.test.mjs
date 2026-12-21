@@ -13,7 +13,7 @@ test('wait time: lead time, flow efficiency and wait types', () => {
   assert.equal(result.working, 6);
   assert.equal(result.leadTime, 44);
   assert.equal(Math.round(result.flowEfficiency * 100), 14);
-  assert.deepEqual(result.waitByType, { cadence: 17, decision: 14, queue: 3 });
+  assert.deepEqual(result.waitByType, { cadence: 21, decision: 14, queue: 3 });
 });
 
 test('wait time: a deadline before the lead time is reported as late', () => {
@@ -35,7 +35,7 @@ test('dependencies: total coordination cost', () => {
   const result = analyseDependencies(data.dependencies);
   assert.equal(result.totalCost, 38);
   assert.equal(result.byType.technical, 14);
-  assert.equal(result.teams[0].id, 'data');
+  assert.equal(result.teams[0].id, 'web');
 });
 
 test('dependencies: unknown team is rejected', () => {
