@@ -11,7 +11,7 @@
       "colour": "#d4e9f7",
       "position": {
         "x": 50,
-        "y": 8
+        "y": 6
       }
     },
     {
@@ -19,8 +19,8 @@
       "name": "Auth & Permissions",
       "colour": "#d8edd0",
       "position": {
-        "x": 14,
-        "y": 45
+        "x": 6,
+        "y": 42
       }
     },
     {
@@ -28,8 +28,8 @@
       "name": "Billing",
       "colour": "#e3d7ee",
       "position": {
-        "x": 86,
-        "y": 45
+        "x": 94,
+        "y": 42
       }
     },
     {
@@ -37,8 +37,8 @@
       "name": "Data & Reporting",
       "colour": "#fbecbd",
       "position": {
-        "x": 20,
-        "y": 88
+        "x": 16,
+        "y": 92
       }
     },
     {
@@ -46,8 +46,8 @@
       "name": "Notifications",
       "colour": "#fbd5d5",
       "position": {
-        "x": 72,
-        "y": 88
+        "x": 84,
+        "y": 92
       }
     }
   ],

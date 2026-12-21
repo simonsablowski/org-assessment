@@ -8,12 +8,22 @@ const STYLES = {
   knowledge: { label: 'Knowledge', dash: '1.5 5' },
 };
 
-// Point on the border of a rectangle around `c` in the direction of `toward`.
-function clip(c, toward) {
-  const dx = toward.x - c.x;
-  const dy = toward.y - c.y;
-  const k = 1 / Math.max(Math.abs(dx) / (NODE.w / 2), Math.abs(dy) / (NODE.h / 2));
-  return { x: c.x + dx * k, y: c.y + dy * k };
+// The part of the line p + t * d (t from 0 to 1) that lies inside the box centred on `c`, as [enter, leave].
+// Returns null when the line misses the box.
+function insideBox(c, p, d) {
+  let enter = 0;
+  let leave = 1;
+  for (const [origin, direction, half] of [[p.x - c.x, d.x, NODE.w / 2], [p.y - c.y, d.y, NODE.h / 2]]) {
+    if (direction === 0) {
+      if (Math.abs(origin) > half) return null;
+      continue;
+    }
+    const t1 = (-half - origin) / direction;
+    const t2 = (half - origin) / direction;
+    enter = Math.max(enter, Math.min(t1, t2));
+    leave = Math.min(leave, Math.max(t1, t2));
+  }
+  return enter <= leave ? [enter, leave] : null;
 }
 
 export function renderDependencies(model) {
@@ -49,20 +59,27 @@ export function renderDependencies(model) {
       const offset = (i - (group.length - 1) / 2) * 34;
       const from = pos.get(link.team);
       const to = pos.get(link.dependsOn);
-      const p1 = clip(from, to);
-      const p2 = clip(to, from);
-      const move = (p) => ({ x: p.x + perp.x * offset, y: p.y + perp.y * offset });
-      const q1 = move(p1);
-      const q2 = move(p2);
+      // The line runs between the centres, moved sideways by `offset`. It starts where it leaves the box of
+      // the team and ends where it enters the box it points to, so the arrow tip always touches that box.
+      const start = { x: from.x + perp.x * offset, y: from.y + perp.y * offset };
+      const direction = { x: to.x - from.x, y: to.y - from.y };
+      const leaving = insideBox(from, start, direction);
+      const entering = insideBox(to, start, direction);
+      const tStart = leaving ? leaving[1] : 0;
+      const tEnd = entering ? entering[0] : 1;
+      const at = (t) => ({ x: start.x + direction.x * t, y: start.y + direction.y * t });
+      const q1 = at(tStart);
+      const q2 = at(tEnd);
       svg.append(s('line', {
         x1: q1.x, y1: q1.y, x2: q2.x, y2: q2.y,
         class: 'dep-line',
         'stroke-dasharray': STYLES[link.type].dash,
         'marker-end': 'url(#arrow)',
       }, s('title', {}, `${link.team} to ${link.dependsOn}: ${STYLES[link.type].label}, ${link.frequency} × ${link.risk} = ${link.cost}`)));
-      // Labels sit at different positions along the line so that parallel links do not overlap.
-      const t = group.length > 1 ? 0.5 + (i - (group.length - 1) / 2) * 0.0 : 0.5;
-      labels.push({ x: q1.x + (q2.x - q1.x) * t + perp.x * 12 * Math.sign(offset || 1), y: q1.y + (q2.y - q1.y) * t + perp.y * 12 * Math.sign(offset || 1), text: `${link.frequency} × ${link.risk} = ${link.cost}` });
+      // The label sits in the middle of its own line, on a white background, so that it is clear which line it belongs to.
+      // Labels of parallel lines are staggered along the lines so that they do not touch the neighbouring line.
+      const t = 0.5 + (i - (group.length - 1) / 2) * 0.28;
+      labels.push({ x: q1.x + (q2.x - q1.x) * t, y: q1.y + (q2.y - q1.y) * t, text: `${link.frequency} × ${link.risk} = ${link.cost}` });
     });
   }
 
