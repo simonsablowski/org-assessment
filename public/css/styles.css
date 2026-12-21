@@ -90,3 +90,8 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .toggle button { padding: .45rem 1.1rem; border: 0; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
 .toggle button + button { border-left: 1px solid #b9cfd4; }
 .toggle button[aria-pressed='true'] { background: var(--teal); color: #fff; }
+
+/* Long names must never run out of their box. */
+.brand h1 { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.card, .panel, .table td, .table th, .banner { overflow-wrap: anywhere; }
+.chart-scroll { overflow-x: auto; }

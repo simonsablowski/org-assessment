@@ -13,7 +13,7 @@ const routes = [
 
 const nav = document.querySelector('#nav');
 const main = document.querySelector('#view');
-const organisation = document.querySelector('#organisation');
+const title = document.querySelector('#title');
 const params = new URLSearchParams(location.search);
 
 function currentRoute() {
@@ -33,7 +33,11 @@ async function start() {
     main.replaceChildren(renderStart());
     return;
   }
-  organisation.textContent = data.organisation.name;
+  // Text is measured to fit it into boxes, so the fonts must be loaded first (but never wait long).
+  await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1500))]);
+  title.textContent = data.organisation.name;
+  title.title = data.organisation.name;
+  document.title = `${data.organisation.name} | Organisational assessment`;
   // The link back to the start page only makes sense when the visitor chose the sheet.
   const startLink = params.has('sheet') ? h('a', { class: 'start-link', href: location.pathname }, 'Open another sheet') : null;
 
