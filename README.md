@@ -21,17 +21,36 @@ Then open http://localhost:5173.
 
 ## Data
 
-Step 1 (current): all numbers come from the files in `public/data/`: `organisation.json`, `wait-time.json`, `team-dependencies.json` and `stakeholder-map.json`.
+The address decides where the data comes from:
 
-Step 2 (planned): the same data shape is read from a Google Sheet. `public/js/data-source.js` is the only place that knows where data comes from, so the views and analysis do not change.
+- `?sheet=<ID or link>` reads a Google Sheet. Without a parameter the app shows a start page where the ID or link can be entered.
+- `?organisation=<key>` reads the organisation with that key from `public/data/organisations.json`, which names either a Google Sheet or a folder of JSON files. `?organisation=example` shows the example data in `public/data/example/`.
 
-Step 3 (planned): a backend application for managing data.
+Nothing else is loaded, so an address shows one organisation only. This selects data, it does not protect it: `organisations.json` and the JSON files are public, and a Google Sheet is readable by anyone with its link. Access control needs the planned backend.
+
+### Google Sheet format
+
+Each organisation or participant has one Google Sheet, shared so that anyone with the link can view it. The first row of every tab holds the column names (capitalisation and units in brackets are ignored):
+
+| Tab | Columns |
+| --- | --- |
+| Organisation | Property, Value. Rows "Name" and "Initiative". |
+| Wait time | Step, Working (days), Waiting (days), Wait type. Wait type is empty, Cadence, Decision gate or Queue. |
+| Teams and dependencies | Team, Depends on, Type, Frequency, Risk. One row per dependency, type is Technical, Approval or Knowledge. Leave "Depends on" empty for a team without dependencies. |
+| Stakeholders | Stakeholder, Influence, Dependency, Alignment, Communication intensity. Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3. |
+
+Colours and positions of teams are chosen automatically. Errors name the tab and the row.
+
+### Planned
+
+A backend application for managing data, with access restricted by organisation.
 
 ## Structure
 
 - `public/js/analysis/` pure calculation code, covered by tests in `test/`.
 - `public/js/views/` SVG rendering for each artifact.
-- `public/js/data-source.js` data loading.
+- `public/js/data-source.js` chooses the data source from the address.
+- `public/js/sheet/` reads and parses Google Sheets.
 
 ## Commits
 
