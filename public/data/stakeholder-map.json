@@ -1,0 +1,63 @@
+{
+  "initiative": "Initiative",
+  "scales": {
+    "influence": "1 (low) to 5 (high)",
+    "dependency": "1 (we hardly need them) to 5 (we cannot proceed without them)",
+    "alignment": "1 (opposed) to 5 (fully supportive)",
+    "communicationIntensity": "0 (none) to 3 (intensive)"
+  },
+  "tiering": {
+    "tier1MinScore": 11,
+    "tier2MinScore": 8
+  },
+  "stakeholders": [
+    {
+      "id": "A",
+      "name": "Sponsor",
+      "influence": 5,
+      "dependency": 5,
+      "alignment": 4,
+      "communicationIntensity": 3
+    },
+    {
+      "id": "B",
+      "name": "Platform lead",
+      "influence": 4,
+      "dependency": 4,
+      "alignment": 3,
+      "communicationIntensity": 2
+    },
+    {
+      "id": "C",
+      "name": "Finance controller",
+      "influence": 4,
+      "dependency": 3,
+      "alignment": 2,
+      "communicationIntensity": 1
+    },
+    {
+      "id": "D",
+      "name": "Legal counsel",
+      "influence": 3,
+      "dependency": 2,
+      "alignment": 2,
+      "communicationIntensity": 1
+    },
+    {
+      "id": "E",
+      "name": "Support lead",
+      "influence": 2,
+      "dependency": 3,
+      "alignment": 5,
+      "communicationIntensity": 2
+    },
+    {
+      "id": "F",
+      "name": "Works council",
+      "influence": 3,
+      "dependency": 2,
+      "alignment": 3,
+      "communicationIntensity": 1
+    }
+  ]
+}

@@ -76,7 +76,7 @@ export function renderWaitTypes(model) {
   const result = analyseWaitTime(model);
   const types = [...Object.keys(model.waitTypes)];
   if (result.waitByType[UNCATEGORISED]) types.push(UNCATEGORISED);
-  const label = (type) => model.waitTypes[type] ?? 'Uncategorised';
+  const label = (type) => model.waitTypes[type]?.name ?? 'Uncategorised';
 
   return h('section', {},
     h('h2', {}, 'Wait types'),
@@ -90,7 +90,7 @@ export function renderWaitTypes(model) {
           h('div', { class: 'card-label' }, label(type)),
           h('div', { class: 'card-value' }, days(total)),
           h('div', { class: 'card-label' }, `${share}% of waiting`),
-          model.waitTypeHints?.[type] && h('div', { class: 'card-hint' }, model.waitTypeHints[type]));
+          model.waitTypes[type]?.hint && h('div', { class: 'card-hint' }, model.waitTypes[type].hint));
       })),
   );
 }

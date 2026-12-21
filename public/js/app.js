@@ -7,8 +7,8 @@ import { renderStakeholders } from './views/stakeholders.js';
 const routes = [
   { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
   { path: 'wait-types', label: 'Wait types', render: (d) => renderWaitTypes(d.waitTime) },
-  { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.dependencies) },
-  { path: 'stakeholders', label: 'Stakeholder map', render: (d) => renderStakeholders(d.stakeholders) },
+  { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.teamDependencies) },
+  { path: 'stakeholders', label: 'Stakeholder map', render: (d) => renderStakeholders(d.stakeholderMap) },
 ];
 
 const nav = document.querySelector('#nav');
@@ -27,7 +27,7 @@ async function start() {
     main.replaceChildren(h('div', { class: 'banner error' }, `The data could not be loaded. ${error.message}`));
     return;
   }
-  document.querySelector('#organisation').textContent = data.organisation;
+  document.querySelector('#organisation').textContent = data.organisation.name;
 
   const show = () => {
     const route = currentRoute();

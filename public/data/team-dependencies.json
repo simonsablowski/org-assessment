@@ -1,0 +1,105 @@
+{
+  "formula": "Frequency × risk = cost",
+  "scales": {
+    "frequency": "1 to 3",
+    "risk": "1 to 3"
+  },
+  "teams": [
+    {
+      "id": "web",
+      "name": "Web/Frontend",
+      "colour": "#d4e9f7",
+      "position": {
+        "x": 50,
+        "y": 8
+      }
+    },
+    {
+      "id": "auth",
+      "name": "Auth & Permissions",
+      "colour": "#d8edd0",
+      "position": {
+        "x": 14,
+        "y": 45
+      }
+    },
+    {
+      "id": "billing",
+      "name": "Billing",
+      "colour": "#e3d7ee",
+      "position": {
+        "x": 86,
+        "y": 45
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data & Reporting",
+      "colour": "#fbecbd",
+      "position": {
+        "x": 20,
+        "y": 88
+      }
+    },
+    {
+      "id": "notifications",
+      "name": "Notifications",
+      "colour": "#fbd5d5",
+      "position": {
+        "x": 72,
+        "y": 88
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "team": "web",
+      "dependsOn": "auth",
+      "type": "approval",
+      "frequency": 2,
+      "risk": 3
+    },
+    {
+      "team": "web",
+      "dependsOn": "auth",
+      "type": "technical",
+      "frequency": 2,
+      "risk": 3
+    },
+    {
+      "team": "web",
+      "dependsOn": "billing",
+      "type": "technical",
+      "frequency": 2,
+      "risk": 2
+    },
+    {
+      "team": "data",
+      "dependsOn": "web",
+      "type": "knowledge",
+      "frequency": 3,
+      "risk": 3
+    },
+    {
+      "team": "notifications",
+      "dependsOn": "data",
+      "type": "technical",
+      "frequency": 2,
+      "risk": 2
+    },
+    {
+      "team": "data",
+      "dependsOn": "notifications",
+      "type": "knowledge",
+      "frequency": 2,
+      "risk": 3
+    },
+    {
+      "team": "notifications",
+      "dependsOn": "billing",
+      "type": "approval",
+      "frequency": 1,
+      "risk": 3
+    }
+  ]
+}

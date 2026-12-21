@@ -5,19 +5,19 @@
 export function analyseStakeholders(model) {
   const { tier1MinScore, tier2MinScore } = model.tiering;
 
-  const people = model.people.map((person) => {
-    const alignmentRisk = 6 - person.alignment;
-    const score = person.influence + person.dependency + alignmentRisk;
+  const stakeholders = model.stakeholders.map((stakeholder) => {
+    const alignmentRisk = 6 - stakeholder.alignment;
+    const score = stakeholder.influence + stakeholder.dependency + alignmentRisk;
     const tier = score >= tier1MinScore ? 1 : score >= tier2MinScore ? 2 : 3;
-    return { ...person, alignmentRisk, score, tier };
+    return { ...stakeholder, alignmentRisk, score, tier };
   });
 
   return {
-    people: [...people].sort((a, b) => b.score - a.score),
+    stakeholders: [...stakeholders].sort((a, b) => b.score - a.score),
     byTier: {
-      1: people.filter((p) => p.tier === 1),
-      2: people.filter((p) => p.tier === 2),
-      3: people.filter((p) => p.tier === 3),
+      1: stakeholders.filter((s) => s.tier === 1),
+      2: stakeholders.filter((s) => s.tier === 2),
+      3: stakeholders.filter((s) => s.tier === 3),
     },
   };
 }

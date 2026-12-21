@@ -21,7 +21,7 @@ Then open http://localhost:5173.
 
 ## Data
 
-Step 1 (current): all numbers come from `public/data/sample.json`.
+Step 1 (current): all numbers come from the files in `public/data/`: `organisation.json`, `wait-time.json`, `team-dependencies.json` and `stakeholder-map.json`.
 
 Step 2 (planned): the same data shape is read from a Google Sheet. `public/js/data-source.js` is the only place that knows where data comes from, so the views and analysis do not change.
 

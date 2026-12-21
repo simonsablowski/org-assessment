@@ -1,0 +1,66 @@
+{
+  "waitTypes": {
+    "cadence": {
+      "name": "Cadence",
+      "hint": "Waiting for the next meeting, sprint or release"
+    },
+    "decision": {
+      "name": "Decision gate",
+      "hint": "Waiting for someone to decide"
+    },
+    "queue": {
+      "name": "Queue",
+      "hint": "Waiting because people are busy"
+    }
+  },
+  "steps": [
+    {
+      "name": "Triage",
+      "working": 0.5,
+      "waiting": 4,
+      "waitType": "cadence"
+    },
+    {
+      "name": "Prioritise",
+      "working": 0.5,
+      "waiting": 8,
+      "waitType": "decision"
+    },
+    {
+      "name": "Refine",
+      "working": 0.5,
+      "waiting": 3,
+      "waitType": "cadence"
+    },
+    {
+      "name": "Build",
+      "working": 2,
+      "waiting": 5,
+      "waitType": "cadence"
+    },
+    {
+      "name": "Code review",
+      "working": 0.5,
+      "waiting": 3,
+      "waitType": "queue"
+    },
+    {
+      "name": "Testing",
+      "working": 1,
+      "waiting": 4,
+      "waitType": "cadence"
+    },
+    {
+      "name": "Finance sign-off",
+      "working": 0.5,
+      "waiting": 6,
+      "waitType": "decision"
+    },
+    {
+      "name": "Release",
+      "working": 0.5,
+      "waiting": 5,
+      "waitType": "cadence"
+    }
+  ]
+}

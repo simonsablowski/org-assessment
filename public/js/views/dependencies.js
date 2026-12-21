@@ -22,19 +22,19 @@ export function renderDependencies(model) {
   const height = 500;
   const pad = { x: 80, y: 40 };
   const pos = new Map(model.teams.map((t) => [t.id, {
-    x: pad.x + (t.x / 100) * (width - 2 * pad.x),
-    y: pad.y + (t.y / 100) * (height - 2 * pad.y),
+    x: pad.x + (t.position.x / 100) * (width - 2 * pad.x),
+    y: pad.y + (t.position.y / 100) * (height - 2 * pad.y),
   }]));
 
-  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': model.title, class: 'chart' });
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart' });
   svg.append(s('defs', {},
     s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' },
       s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
 
   // Parallel links between the same two teams are drawn side by side.
   const groups = new Map();
-  for (const link of result.links) {
-    const key = [link.from, link.to].sort().join('|');
+  for (const link of result.dependencies) {
+    const key = [link.team, link.dependsOn].sort().join('|');
     groups.set(key, [...(groups.get(key) ?? []), link]);
   }
 
@@ -47,8 +47,8 @@ export function renderDependencies(model) {
     const perp = { x: -(pb.y - pa.y) / len, y: (pb.x - pa.x) / len };
     group.forEach((link, i) => {
       const offset = (i - (group.length - 1) / 2) * 34;
-      const from = pos.get(link.from);
-      const to = pos.get(link.to);
+      const from = pos.get(link.team);
+      const to = pos.get(link.dependsOn);
       const p1 = clip(from, to);
       const p2 = clip(to, from);
       const move = (p) => ({ x: p.x + perp.x * offset, y: p.y + perp.y * offset });
@@ -59,7 +59,7 @@ export function renderDependencies(model) {
         class: 'dep-line',
         'stroke-dasharray': STYLES[link.type].dash,
         'marker-end': 'url(#arrow)',
-      }, s('title', {}, `${link.from} to ${link.to}: ${STYLES[link.type].label}, ${link.frequency} × ${link.risk} = ${link.cost}`)));
+      }, s('title', {}, `${link.team} to ${link.dependsOn}: ${STYLES[link.type].label}, ${link.frequency} × ${link.risk} = ${link.cost}`)));
       // Labels sit at different positions along the line so that parallel links do not overlap.
       const t = group.length > 1 ? 0.5 + (i - (group.length - 1) / 2) * 0.0 : 0.5;
       labels.push({ x: q1.x + (q2.x - q1.x) * t + perp.x * 12 * Math.sign(offset || 1), y: q1.y + (q2.y - q1.y) * t + perp.y * 12 * Math.sign(offset || 1), text: `${link.frequency} × ${link.risk} = ${link.cost}` });
@@ -92,7 +92,7 @@ export function renderDependencies(model) {
   });
 
   const calc = h('div', { class: 'panel' }, h('h3', {}, 'Calculation'), h('p', {}, model.formula),
-    h('p', { class: 'muted' }, `Frequency: ${model.scale.frequency}. Risk: ${model.scale.risk}.`));
+    h('p', { class: 'muted' }, `Frequency: ${model.scales.frequency}. Risk: ${model.scales.risk}.`));
 
   const total = h('div', { class: 'panel' }, h('h3', {}, 'Total coordination cost'), h('div', { class: 'big-number' }, result.totalCost));
 
@@ -103,6 +103,6 @@ export function renderDependencies(model) {
   const teamsPanel = h('div', { class: 'panel' }, h('h3', {}, 'Cost by team'), table,
     h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
 
-  return h('section', {}, h('h2', {}, model.title),
+  return h('section', {}, h('h2', {}, 'Dependency analysis'),
     h('div', { class: 'split' }, svg, h('div', { class: 'side' }, legend, calc, total, teamsPanel)));
 }
