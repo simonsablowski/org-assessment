@@ -85,3 +85,8 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .form-error { color: #a8322a; min-height: 1.4em; }
 .format-title { margin-top: 2rem; }
 .start-link { margin-top: 1rem; font-size: .9rem; border-top: 1px solid #dde; border-radius: 0; }
+
+.toggle { display: inline-flex; border: 1px solid #b9cfd4; border-radius: 999px; overflow: hidden; margin-bottom: .75rem; }
+.toggle button { padding: .45rem 1.1rem; border: 0; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
+.toggle button + button { border-left: 1px solid #b9cfd4; }
+.toggle button[aria-pressed='true'] { background: var(--teal); color: #fff; }

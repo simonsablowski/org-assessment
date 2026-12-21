@@ -57,40 +57,53 @@ function renderChart(model, result, mode) {
 const card = (label, value, attrs = {}) =>
   h('div', { class: 'card', ...attrs }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
 
-export function renderWaitTime(model) {
-  const result = analyseWaitTime(model);
-  return h('section', {},
-    h('h2', {}, 'Wait time analysis'),
-    h('p', { class: 'muted' }, 'Every step is split into time spent working and time spent waiting.'),
-    renderChart(model, result, 'overview'),
-    h('div', { class: 'cards cards-4' },
-      card('Waiting', days(result.waiting), { class: 'card neutral' }),
-      card('Working', days(result.working), { class: 'card neutral' }),
-      card('Lead time', days(result.leadTime), { class: 'card neutral' }),
-      card('Flow efficiency', `${Math.round(result.flowEfficiency * 100)}%`, { class: 'card neutral' }),
-    ),
+const MODES = [
+  { id: 'overview', label: 'Work and wait', description: 'Every step is split into time spent working and time spent waiting.' },
+  { id: 'types', label: 'Wait types', description: 'Every wait is categorised as cadence, decision gate or queue.' },
+];
+
+function renderOverviewCards(result) {
+  return h('div', { class: 'cards cards-4' },
+    card('Waiting', days(result.waiting), { class: 'card neutral' }),
+    card('Working', days(result.working), { class: 'card neutral' }),
+    card('Lead time', days(result.leadTime), { class: 'card neutral' }),
+    card('Flow efficiency', `${Math.round(result.flowEfficiency * 100)}%`, { class: 'card neutral' }),
   );
 }
 
-export function renderWaitTypes(model) {
-  const result = analyseWaitTime(model);
-  const types = [...Object.keys(model.waitTypes)];
+function renderTypeCards(model, result) {
+  const types = Object.keys(model.waitTypes);
   if (result.waitByType[UNCATEGORISED]) types.push(UNCATEGORISED);
   const label = (type) => model.waitTypes[type]?.name ?? 'Uncategorised';
+  return h('div', { class: `cards cards-${types.length === 3 ? 3 : 4}` },
+    ...types.map((type) => {
+      const total = result.waitByType[type] ?? 0;
+      const share = result.waiting === 0 ? 0 : Math.round((total / result.waiting) * 100);
+      return h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]}` },
+        h('div', { class: 'card-label' }, label(type)),
+        h('div', { class: 'card-value' }, days(total)),
+        h('div', { class: 'card-label' }, `${share}% of waiting`),
+        model.waitTypes[type]?.hint && h('div', { class: 'card-hint' }, model.waitTypes[type].hint));
+    }));
+}
 
-  return h('section', {},
-    h('h2', {}, 'Wait types'),
-    h('p', { class: 'muted' }, 'Every wait is categorised as cadence, decision gate or queue.'),
-    renderChart(model, result, 'types'),
-    h('div', { class: `cards cards-${types.length === 3 ? 3 : 4}` },
-      ...types.map((type) => {
-        const total = result.waitByType[type] ?? 0;
-        const share = result.waiting === 0 ? 0 : Math.round((total / result.waiting) * 100);
-        return h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]}` },
-          h('div', { class: 'card-label' }, label(type)),
-          h('div', { class: 'card-value' }, days(total)),
-          h('div', { class: 'card-label' }, `${share}% of waiting`),
-          model.waitTypes[type]?.hint && h('div', { class: 'card-hint' }, model.waitTypes[type].hint));
-      })),
-  );
+export function renderWaitTime(model) {
+  const result = analyseWaitTime(model);
+  const body = h('div', {});
+  const description = h('p', { class: 'muted' });
+  const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+
+  const show = (mode) => {
+    description.textContent = MODES.find((m) => m.id === mode).description;
+    for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    body.replaceChildren(renderChart(model, result, mode), mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
+  };
+
+  for (const mode of MODES) {
+    const button = h('button', { type: 'button', 'data-mode': mode.id }, mode.label);
+    button.addEventListener('click', () => show(mode.id));
+    toggle.append(button);
+  }
+  show(MODES[0].id);
+  return h('section', {}, h('h2', {}, 'Wait time analysis'), toggle, description, body);
 }
