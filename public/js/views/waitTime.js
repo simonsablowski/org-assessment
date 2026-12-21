@@ -1,5 +1,6 @@
 import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
+import { fittedText, FONTS } from '../text.js';
 
 const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
 const WAIT_NEUTRAL = '#e6e6e6';
@@ -8,7 +9,8 @@ const TEAL = '#0f5f6e';
 // mode 'overview': working and waiting only. mode 'types': each wait is coloured by its type.
 function renderChart(model, result, mode) {
   const steps = model.steps;
-  const width = 960;
+  // The chart grows with the number of steps, and scrolls sideways when it is wider than the page.
+  const width = Math.max(960, 90 + steps.length * 106);
   const labelWidth = 90;
   const gap = 10;
   const colWidth = (width - labelWidth - gap * steps.length) / steps.length;
@@ -19,7 +21,7 @@ function renderChart(model, result, mode) {
   const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_NEUTRAL);
 
   const rows = { step: 10, working: 86, waiting: 132, timeline: 190 };
-  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart' });
+  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', style: width > 960 ? `min-width:${width}px` : null });
 
   for (const [label, y] of [['Step', rows.step + 30], ['Working', rows.working + 20], ['Waiting', rows.waiting + 20], ['Timeline', rows.timeline + 16]]) {
     svg.append(s('text', { x: 0, y, class: 'row-label' }, label));
@@ -31,7 +33,7 @@ function renderChart(model, result, mode) {
     const type = step.waitType ?? UNCATEGORISED;
     svg.append(
       s('rect', { x, y: rows.step, width: colWidth, height: 64, rx: 12, fill: '#d4e9f7' }),
-      s('text', { x: mid, y: rows.step + 38, 'text-anchor': 'middle', class: 'step-name' }, step.name),
+      fittedText(step.name, { x: mid, y: rows.step + 32, maxWidth: colWidth - 14, maxLines: 3, lineHeight: 17, font: FONTS.stepName, class: 'step-name' }),
       s('rect', { x, y: rows.working, width: colWidth, height: 34, rx: 8, fill: TEAL }),
       s('text', { x: mid, y: rows.working + 23, 'text-anchor': 'middle', class: 'cell-working' }, step.working),
       s('rect', { x, y: rows.waiting, width: colWidth, height: 34, rx: 8, fill: waitColour(type) }),
@@ -96,7 +98,7 @@ export function renderWaitTime(model) {
   const show = (mode) => {
     description.textContent = MODES.find((m) => m.id === mode).description;
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    body.replaceChildren(renderChart(model, result, mode), mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
+    body.replaceChildren(h('div', { class: 'chart-scroll' }, renderChart(model, result, mode)), mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
   };
 
   for (const mode of MODES) {

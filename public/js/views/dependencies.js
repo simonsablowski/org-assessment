@@ -1,5 +1,6 @@
 import { h, s } from '../dom.js';
 import { analyseDependencies } from '../analysis/dependencies.js';
+import { fittedText, FONTS } from '../text.js';
 
 const NODE = { w: 140, h: 56 };
 const STYLES = {
@@ -85,11 +86,9 @@ export function renderDependencies(model) {
 
   for (const team of model.teams) {
     const p = pos.get(team.id);
-    const lines = team.name.includes(' & ') ? team.name.replace(' & ', ' &\n').split('\n') : [team.name];
     svg.append(
       s('rect', { x: p.x - NODE.w / 2, y: p.y - NODE.h / 2, width: NODE.w, height: NODE.h, class: 'node', fill: team.colour }),
-      s('text', { x: p.x, y: p.y + 5 - (lines.length - 1) * 9, 'text-anchor': 'middle', class: 'node-name' },
-        ...lines.map((line, i) => s('tspan', { x: p.x, dy: i === 0 ? 0 : 18 }, line))),
+      fittedText(team.name, { x: p.x, y: p.y, maxWidth: NODE.w - 16, maxLines: 2, lineHeight: 18, font: FONTS.nodeName, class: 'node-name' }),
     );
   }
   for (const l of labels) svg.append(s('text', { x: l.x, y: l.y + 4, 'text-anchor': 'middle', class: 'dep-label' }, l.text));

@@ -1,5 +1,6 @@
 import { h, s } from '../dom.js';
 import { analyseStakeholders } from '../analysis/stakeholders.js';
+import { fittedText, FONTS } from '../text.js';
 
 const TIER_COLOURS = { 1: '#fbd5d5', 2: '#fbecbd', 3: '#d4e9f7' };
 const TIER_STROKES = { 1: '#b03a2e', 2: '#b7861a', 3: '#2f7fb3' };
@@ -30,8 +31,8 @@ export function renderStakeholders(model) {
   }
 
   svg.append(
-    s('rect', { x: c - 58, y: c - 20, width: 116, height: 40, rx: 4, class: 'centre-box' }),
-    s('text', { x: c, y: c + 5, 'text-anchor': 'middle', class: 'node-name' }, model.initiative),
+    s('rect', { x: c - 75, y: c - 20, width: 150, height: 40, rx: 4, class: 'centre-box' }),
+    fittedText(model.initiative, { x: c, y: c, maxWidth: 134, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name' }),
   );
 
   for (const p of placed) {
@@ -39,9 +40,9 @@ export function renderStakeholders(model) {
       s('g', {},
         s('title', {}, `${p.name}: influence ${p.influence}, dependency ${p.dependency}, alignment ${p.alignment}, tier ${p.tier}`),
         s('circle', { cx: p.x, cy: p.y, r: p.radius, fill: TIER_COLOURS[p.tier], stroke: TIER_STROKES[p.tier], 'stroke-width': 2 }),
-        s('text', { x: p.x, y: p.y + 6, 'text-anchor': 'middle', class: 'bubble-id' }, p.id),
+        fittedText(p.id, { x: p.x, y: p.y, maxWidth: p.radius * 2 - 10, maxLines: 1, font: FONTS.bubbleId, class: 'bubble-id' }),
         s('rect', { x: p.x - 62, y: p.y + p.radius + 4, width: 124, height: 24, rx: 4, class: 'name-box' }),
-        s('text', { x: p.x, y: p.y + p.radius + 21, 'text-anchor': 'middle', class: 'bubble-name' }, p.name),
+        fittedText(p.name, { x: p.x, y: p.y + p.radius + 16, maxWidth: 112, maxLines: 1, font: FONTS.bubbleName, class: 'bubble-name' }),
       ),
     );
   }
