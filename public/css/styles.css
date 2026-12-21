@@ -93,7 +93,7 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 
 /* Long names must never run out of their box. */
 .brand h1 { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
-.card, .panel, .table td, .table th, .banner { overflow-wrap: anywhere; }
+.card, .panel, .table td, .table th, .banner { overflow-wrap: break-word; }
 .chart-scroll { overflow-x: auto; }
 /* A large diagram gets the full width, and the explanations move below it. */
 .split-wide { grid-template-columns: 1fr; }
@@ -106,3 +106,10 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .button-secondary:hover:not(:disabled) { background: #e6f1f3; }
 .button-secondary:disabled { opacity: .6; cursor: progress; }
 .export-status { color: #a02020; }
+
+/* Footer below the content of every page. */
+.content { display: flex; flex-direction: column; min-width: 0; }
+.content main { flex: 1; }
+.site-footer { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 1rem 2rem 1.5rem; border-top: 1px solid #e3e3e3; font-size: .85rem; color: #555; }
+.site-footer a { color: var(--teal); }
+@media (max-width: 900px) { .site-footer { padding-left: 1rem; padding-right: 1rem; } }
