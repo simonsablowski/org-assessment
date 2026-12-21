@@ -1,8 +1,10 @@
 import { h, s } from '../dom.js';
 import { analyseDependencies } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
+import { placeLabels } from '../labels.js';
 
 const NODE = { w: 140, h: 56 };
+const LABEL = { w: 50, h: 15 };
 const STYLES = {
   technical: { label: 'Technical', dash: null },
   approval: { label: 'Approval', dash: '9 6' },
@@ -29,15 +31,18 @@ function insideBox(c, p, d) {
 
 export function renderDependencies(model) {
   const result = analyseDependencies(model);
-  const width = 620;
-  const height = 500;
+  // Teams sit on a circle. The circle grows with the number of teams so that neighbouring boxes do not overlap.
+  const count = model.teams.length;
+  const radius = Math.max(190, count > 2 ? 185 / (2 * Math.sin(Math.PI / count)) : 0);
   const pad = { x: 80, y: 40 };
+  const width = 2 * pad.x + radius / 0.42;
+  const height = 2 * pad.y + radius / 0.42;
   const pos = new Map(model.teams.map((t) => [t.id, {
     x: pad.x + (t.position.x / 100) * (width - 2 * pad.x),
     y: pad.y + (t.position.y / 100) * (height - 2 * pad.y),
   }]));
 
-  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart' });
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', style: `min-width:${Math.min(Math.round(width), 760)}px` });
   svg.append(s('defs', {},
     s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' },
       s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
@@ -79,8 +84,12 @@ export function renderDependencies(model) {
       }, s('title', {}, `${link.team} to ${link.dependsOn}: ${STYLES[link.type].label}, ${link.frequency} × ${link.risk} = ${link.cost}`)));
       // The label sits in the middle of its own line, on a white background, so that it is clear which line it belongs to.
       // Labels of parallel lines are staggered along the lines so that they do not touch the neighbouring line.
-      const t = 0.5 + (i - (group.length - 1) / 2) * 0.28;
-      labels.push({ x: q1.x + (q2.x - q1.x) * t, y: q1.y + (q2.y - q1.y) * t, text: `${link.frequency} × ${link.risk} = ${link.cost}` });
+      // If that spot is taken by another label or a team box, the label slides along its line (see placeLabels).
+      const text = `${link.frequency} × ${link.risk} = ${link.cost}`;
+      const t0 = 0.5 + (i - (group.length - 1) / 2) * 0.28;
+      const candidates = [t0, ...Array.from({ length: 33 }, (_, k) => 0.1 + k * 0.025).sort((a, b) => Math.abs(a - 0.5) - Math.abs(b - 0.5))]
+        .map((t) => ({ x: q1.x + (q2.x - q1.x) * t, y: q1.y + (q2.y - q1.y) * t, w: LABEL.w, h: LABEL.h }));
+      labels.push({ text, candidates });
     });
   }
 
@@ -91,7 +100,9 @@ export function renderDependencies(model) {
       fittedText(team.name, { x: p.x, y: p.y, maxWidth: NODE.w - 16, maxLines: 2, lineHeight: 18, font: FONTS.nodeName, class: 'node-name' }),
     );
   }
-  for (const l of labels) svg.append(s('text', { x: l.x, y: l.y + 4, 'text-anchor': 'middle', class: 'dep-label' }, l.text));
+  const boxes = model.teams.map((team) => ({ x: pos.get(team.id).x, y: pos.get(team.id).y, w: NODE.w, h: NODE.h }));
+  const placed = placeLabels(labels.map((l) => l.candidates), boxes);
+  labels.forEach((l, i) => svg.append(s('text', { x: placed[i].x, y: placed[i].y + 4, 'text-anchor': 'middle', class: 'dep-label' }, l.text)));
 
   const legend = h('div', { class: 'panel' },
     h('h3', {}, 'Legend'),
@@ -120,5 +131,5 @@ export function renderDependencies(model) {
     h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
 
   return h('section', {}, h('h2', {}, 'Dependency analysis'),
-    h('div', { class: 'split' }, svg, h('div', { class: 'side' }, legend, calc, total, teamsPanel)));
+    h('div', { class: `split${count > 8 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, legend, calc, total, teamsPanel)));
 }

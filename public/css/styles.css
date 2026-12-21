@@ -95,3 +95,5 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .brand h1 { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .card, .panel, .table td, .table th, .banner { overflow-wrap: anywhere; }
 .chart-scroll { overflow-x: auto; }
+/* A large diagram gets the full width, and the explanations move below it. */
+.split-wide { grid-template-columns: 1fr; }
