@@ -5,7 +5,7 @@ import { analyseWaitTime } from '../public/js/analysis/waitTime.js';
 import { analyseDependencies } from '../public/js/analysis/dependencies.js';
 import { analyseStakeholders } from '../public/js/analysis/stakeholders.js';
 
-const load = async (file) => JSON.parse(await readFile(new URL(`../public/data/${file}`, import.meta.url), 'utf8'));
+const load = async (file) => JSON.parse(await readFile(new URL(`../public/data/example/${file}`, import.meta.url), 'utf8'));
 const waitTime = await load('wait-time.json');
 const teamDependencies = await load('team-dependencies.json');
 const stakeholderMap = await load('stakeholder-map.json');

@@ -1,0 +1,7 @@
+{
+  "example": {
+    "name": "Example organisation",
+    "source": "json",
+    "directory": "example/"
+  }
+}

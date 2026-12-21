@@ -1,37 +1,44 @@
 // The only place that knows where the assessment data comes from.
 // Every source returns the same object:
 //   { organisation, waitTime, teamDependencies, stakeholderMap }
-// For the JSON source each part is read from its own file in public/data/.
+// Which source is used depends on the address:
+//   ?sheet=<ID or link>     a Google Sheet that anyone with the link can view
+//   ?organisation=<key>     an entry of data/organisations.json (a Google Sheet or a folder of JSON files)
+//   (nothing)               no data is loaded and the start page is shown
 // Paths are resolved relative to this module, so the app also works from a sub-path such as GitHub Pages.
 
 import { config } from './config.js';
+import { extractSheetId, loadSheet } from './sheet/source.js';
+import { SheetError } from './sheet/parse.js';
 
-async function loadJson(file) {
-  const url = new URL(config.json.directory + file, import.meta.url);
+async function loadJson(url) {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`Could not load ${file} (HTTP ${response.status})`);
+  if (!response.ok) throw new Error(`Could not load ${url.pathname.split('/').slice(-2).join('/')} (HTTP ${response.status})`);
   return response.json();
 }
 
-const sources = {
-  json: async () => {
-    const [organisation, waitTime, teamDependencies, stakeholderMap] = await Promise.all([
-      loadJson('organisation.json'),
-      loadJson('wait-time.json'),
-      loadJson('team-dependencies.json'),
-      loadJson('stakeholder-map.json'),
-    ]);
-    return { organisation, waitTime, teamDependencies, stakeholderMap };
-  },
+async function loadJsonDirectory(directory) {
+  const base = new URL(config.dataDirectory + directory, import.meta.url);
+  const [organisation, waitTime, teamDependencies, stakeholderMap] = await Promise.all(
+    ['organisation', 'wait-time', 'team-dependencies', 'stakeholder-map'].map((name) => loadJson(new URL(`${name}.json`, base))),
+  );
+  return { organisation, waitTime, teamDependencies, stakeholderMap };
+}
 
-  // Step 2: read the same parts from a Google Sheet.
-  sheet: async () => {
-    throw new Error('The Google Sheet data source is not implemented yet.');
-  },
-};
+async function loadOrganisation(key) {
+  const organisations = await loadJson(new URL(config.organisationsFile, import.meta.url));
+  const entry = Object.hasOwn(organisations, key) ? organisations[key] : null;
+  if (!entry) throw new SheetError(`There is no organisation "${key}".`);
+  return entry.source === 'sheet' ? loadSheet(entry.sheetId) : loadJsonDirectory(entry.directory);
+}
 
-export async function loadAssessment() {
-  const load = sources[config.source];
-  if (!load) throw new Error(`Unknown data source: ${config.source}`);
-  return load();
+// Returns null when the address names no data, so that the start page can be shown.
+export async function loadAssessment(params) {
+  if (params.has('organisation')) return loadOrganisation(params.get('organisation'));
+  if (params.has('sheet')) {
+    const sheetId = extractSheetId(params.get('sheet'));
+    if (!sheetId) throw new SheetError('That is not a Google Sheet ID or link.');
+    return loadSheet(sheetId);
+  }
+  return null;
 }

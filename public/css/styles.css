@@ -74,3 +74,12 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
   .split { grid-template-columns: 1fr; }
 }
 .card-hint { font-size: .8rem; color: #555; margin-top: .25rem; }
+
+.start-form { margin: 1.25rem 0; max-width: 640px; }
+.start-form label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.start-row { display: flex; gap: .5rem; }
+.start-row input { flex: 1; padding: .55rem .7rem; border: 1px solid #aab; border-radius: 6px; font: inherit; }
+.start-row button { padding: .55rem 1rem; border: 0; border-radius: 6px; background: var(--teal); color: #fff; font: inherit; cursor: pointer; }
+.form-error { color: #a8322a; min-height: 1.4em; }
+.format-title { margin-top: 2rem; }
+.start-link { margin-top: 1rem; font-size: .9rem; border-top: 1px solid #dde; border-radius: 0; }

@@ -1,0 +1,179 @@
+// Turns the rows of the four tabs of a Google Sheet into the assessment object that the views use:
+//   { organisation, waitTime, teamDependencies, stakeholderMap }
+// Pure code without network access, so it is covered by tests.
+
+import {
+  DEFAULT_WAIT_TYPES,
+  DEFAULT_TIERING,
+  DEFAULT_DEPENDENCY_METHOD,
+  DEPENDENCY_TYPES,
+  TEAM_COLOURS,
+} from '../defaults.js';
+
+export const TABS = {
+  organisation: 'Organisation',
+  waitTime: 'Wait time',
+  teamDependencies: 'Teams and dependencies',
+  stakeholders: 'Stakeholders',
+};
+
+export class SheetError extends Error {}
+
+// "Working (days)" and "working" are the same header.
+const normalise = (text) => String(text ?? '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// columns: { key: { header, required } }. Returns the non-empty rows below the header as { row, values }.
+function readTable(rows, tab, columns) {
+  const headers = (rows[0] ?? []).map(normalise);
+  const index = {};
+  const missing = [];
+  for (const [key, column] of Object.entries(columns)) {
+    index[key] = headers.indexOf(column.header);
+    if (index[key] === -1 && column.required !== false) missing.push(column.header);
+  }
+  if (missing.length > 0) {
+    throw new SheetError(`The tab "${tab}" is missing or does not have the column ${missing.map((m) => `"${m[0].toUpperCase()}${m.slice(1)}"`).join(', ')} in its first row.`);
+  }
+  return rows
+    .slice(1)
+    .map((cells, i) => ({
+      row: i + 2,
+      values: Object.fromEntries(Object.keys(columns).map((key) => [key, index[key] === -1 ? '' : String(cells[index[key]] ?? '').trim()])),
+    }))
+    .filter(({ values }) => Object.values(values).some((value) => value !== ''));
+}
+
+function toNumber(text, tab, row, label, { min, max }) {
+  const number = Number(text.replace(',', '.'));
+  if (text === '' || !Number.isFinite(number)) {
+    throw new SheetError(`Tab "${tab}", row ${row}: "${label}" must be a number, but is "${text}".`);
+  }
+  if (number < min || (max !== undefined && number > max)) {
+    throw new SheetError(`Tab "${tab}", row ${row}: "${label}" must be ${max === undefined ? `at least ${min}` : `between ${min} and ${max}`}, but is ${number}.`);
+  }
+  return number;
+}
+
+function parseOrganisation(rows) {
+  const table = readTable(rows, TABS.organisation, { property: { header: 'property' }, value: { header: 'value' } });
+  const properties = Object.fromEntries(table.map(({ values }) => [normalise(values.property), values.value]));
+  return { name: properties.name || 'Untitled organisation', initiative: properties.initiative || 'Initiative' };
+}
+
+function parseWaitTime(rows) {
+  const tab = TABS.waitTime;
+  const table = readTable(rows, tab, {
+    step: { header: 'step' },
+    working: { header: 'working' },
+    waiting: { header: 'waiting' },
+    waitType: { header: 'wait type', required: false },
+  });
+  if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one step.`);
+
+  const typeByName = new Map(Object.entries(DEFAULT_WAIT_TYPES).map(([key, type]) => [normalise(type.name), key]));
+  const steps = table.map(({ row, values }) => {
+    if (values.step === '') throw new SheetError(`Tab "${tab}", row ${row}: "Step" is empty.`);
+    const step = {
+      name: values.step,
+      working: toNumber(values.working, tab, row, 'Working', { min: 0 }),
+      waiting: toNumber(values.waiting, tab, row, 'Waiting', { min: 0 }),
+    };
+    if (values.waitType !== '') {
+      const type = typeByName.get(normalise(values.waitType));
+      if (!type) {
+        throw new SheetError(`Tab "${tab}", row ${row}: "Wait type" must be empty or one of ${[...typeByName.keys()].join(', ')}, but is "${values.waitType}".`);
+      }
+      step.waitType = type;
+    }
+    return step;
+  });
+  if (steps.every((step) => step.working + step.waiting === 0)) {
+    throw new SheetError(`The tab "${tab}" needs at least one step with working or waiting time.`);
+  }
+  return { waitTypes: DEFAULT_WAIT_TYPES, steps };
+}
+
+// Teams are the names found in the "Team" and "Depends on" columns. Colours and positions are chosen automatically.
+function parseTeamDependencies(rows) {
+  const tab = TABS.teamDependencies;
+  const table = readTable(rows, tab, {
+    team: { header: 'team' },
+    dependsOn: { header: 'depends on' },
+    type: { header: 'type' },
+    frequency: { header: 'frequency' },
+    risk: { header: 'risk' },
+  });
+  if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one team.`);
+
+  const names = [];
+  const addTeam = (name) => {
+    if (name !== '' && !names.includes(name)) names.push(name);
+  };
+  const dependencies = [];
+
+  for (const { row, values } of table) {
+    if (values.team === '') throw new SheetError(`Tab "${tab}", row ${row}: "Team" is empty.`);
+    addTeam(values.team);
+    if (values.dependsOn === '') continue; // a team without a dependency
+    addTeam(values.dependsOn);
+    const type = values.type.toLowerCase();
+    if (!DEPENDENCY_TYPES.includes(type)) {
+      throw new SheetError(`Tab "${tab}", row ${row}: "Type" must be ${DEPENDENCY_TYPES.join(', ')}, but is "${values.type}".`);
+    }
+    dependencies.push({
+      team: values.team,
+      dependsOn: values.dependsOn,
+      type,
+      frequency: toNumber(values.frequency, tab, row, 'Frequency', { min: 0 }),
+      risk: toNumber(values.risk, tab, row, 'Risk', { min: 0 }),
+    });
+  }
+
+  const teams = names.map((name, i) => {
+    const angle = (-90 + (360 / names.length) * i) * (Math.PI / 180);
+    return {
+      id: name,
+      name,
+      colour: TEAM_COLOURS[i % TEAM_COLOURS.length],
+      position: names.length === 1 ? { x: 50, y: 50 } : { x: 50 + 42 * Math.cos(angle), y: 50 + 42 * Math.sin(angle) },
+    };
+  });
+  return { ...DEFAULT_DEPENDENCY_METHOD, teams, dependencies };
+}
+
+const stakeholderId = (i) => (i < 26 ? String.fromCharCode(65 + i) : String(i + 1));
+
+function parseStakeholders(rows, initiative) {
+  const tab = TABS.stakeholders;
+  const table = readTable(rows, tab, {
+    name: { header: 'stakeholder' },
+    influence: { header: 'influence' },
+    dependency: { header: 'dependency' },
+    alignment: { header: 'alignment' },
+    communicationIntensity: { header: 'communication intensity' },
+  });
+  if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one stakeholder.`);
+
+  const stakeholders = table.map(({ row, values }, i) => {
+    if (values.name === '') throw new SheetError(`Tab "${tab}", row ${row}: "Stakeholder" is empty.`);
+    return {
+      id: stakeholderId(i),
+      name: values.name,
+      influence: toNumber(values.influence, tab, row, 'Influence', { min: 1, max: 5 }),
+      dependency: toNumber(values.dependency, tab, row, 'Dependency', { min: 1, max: 5 }),
+      alignment: toNumber(values.alignment, tab, row, 'Alignment', { min: 1, max: 5 }),
+      communicationIntensity: toNumber(values.communicationIntensity, tab, row, 'Communication intensity', { min: 0, max: 3 }),
+    };
+  });
+  return { initiative, tiering: DEFAULT_TIERING, stakeholders };
+}
+
+export function parseAssessment(tabs) {
+  const { name, initiative } = parseOrganisation(tabs.organisation);
+  return {
+    organisation: { name },
+    waitTime: parseWaitTime(tabs.waitTime),
+    teamDependencies: parseTeamDependencies(tabs.teamDependencies),
+    stakeholderMap: parseStakeholders(tabs.stakeholders, initiative),
+  };
+}
