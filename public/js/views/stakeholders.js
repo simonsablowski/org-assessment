@@ -2,6 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseStakeholders } from '../analysis/stakeholders.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
+import { exportButtons } from '../export.js';
 
 const TIER_COLOURS = { 1: '#fbd5d5', 2: '#fbecbd', 3: '#d4e9f7' };
 const TIER_STROKES = { 1: '#b03a2e', 2: '#b7861a', 3: '#2f7fb3' };
@@ -15,7 +16,7 @@ export function renderStakeholders(model) {
   const radiusFor = (alignment) => (115 + (5 - alignment) * 37) * scale;
   const LABEL = { w: 124, h: 24 };
 
-  const svg = s('svg', { viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': 'Stakeholder mapping', class: 'chart', style: `min-width:${Math.min(size, 700)}px` });
+  const svg = s('svg', { viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': 'Stakeholder mapping', class: 'chart', 'data-export-name': 'stakeholders', style: `min-width:${Math.min(size, 700)}px` });
   [265, 200, 135].forEach((r, i) => svg.append(s('circle', { cx: c, cy: c, r: r * scale, fill: ['#eef5fc', '#e1eef9', '#d4e8f6'][i] })));
 
   const people = [...model.stakeholders].sort((a, b) => a.id.localeCompare(b.id));
@@ -83,5 +84,5 @@ export function renderStakeholders(model) {
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
         h('td', {}, `${p.id}: ${p.name}`), h('td', {}, p.influence), h('td', {}, p.dependency), h('td', {}, p.alignmentRisk), h('td', {}, h('strong', {}, p.score)))))));
 
-  return h('section', {}, h('h2', {}, 'Stakeholder mapping'), h('div', { class: `split${model.stakeholders.length > 9 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, how, tierPanel)));
+  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Stakeholder mapping'), exportButtons()), h('div', { class: `split${model.stakeholders.length > 9 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, how, tierPanel)));
 }

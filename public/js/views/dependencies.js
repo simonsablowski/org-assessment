@@ -2,6 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseDependencies } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
+import { exportButtons } from '../export.js';
 
 const NODE = { w: 140, h: 56 };
 const LABEL = { w: 50, h: 15 };
@@ -42,7 +43,7 @@ export function renderDependencies(model) {
     y: pad.y + (t.position.y / 100) * (height - 2 * pad.y),
   }]));
 
-  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', style: `min-width:${Math.min(Math.round(width), 760)}px` });
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', 'data-export-name': 'dependencies', style: `min-width:${Math.min(Math.round(width), 760)}px` });
   svg.append(s('defs', {},
     s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' },
       s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
@@ -130,6 +131,6 @@ export function renderDependencies(model) {
   const teamsPanel = h('div', { class: 'panel' }, h('h3', {}, 'Cost by team'), table,
     h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
 
-  return h('section', {}, h('h2', {}, 'Dependency analysis'),
+  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Dependency analysis'), exportButtons()),
     h('div', { class: `split${count > 8 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, legend, calc, total, teamsPanel)));
 }

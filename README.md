@@ -19,6 +19,10 @@ npm test
 
 Then open http://localhost:5173.
 
+## Export
+
+Every analysis page has "Save chart as PNG" and "SVG" buttons. The image shows the chart that is currently displayed, on a white background and with the Nunito font embedded (PNG at twice the size). The file name contains the organisation and the analysis, for example `acme-dependencies.png`. The font is loaded from Google Fonts when the chart is saved for the first time; without a connection the image uses a fallback font.
+
 ## Data
 
 The address decides where the data comes from:

@@ -97,3 +97,12 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .chart-scroll { overflow-x: auto; }
 /* A large diagram gets the full width, and the explanations move below it. */
 .split-wide { grid-template-columns: 1fr; }
+
+/* Heading with the export buttons on the right. */
+.page-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+.page-head h2 { margin-bottom: 0; }
+.export { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.button-secondary { font: inherit; padding: .3rem .85rem; border: 1px solid #b9cfd4; border-radius: 999px; background: #fff; color: var(--teal); cursor: pointer; }
+.button-secondary:hover:not(:disabled) { background: #e6f1f3; }
+.button-secondary:disabled { opacity: .6; cursor: progress; }
+.export-status { color: #a02020; }

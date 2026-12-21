@@ -1,6 +1,7 @@
 import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
+import { exportButtons } from '../export.js';
 
 const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
 const WAIT_NEUTRAL = '#e6e6e6';
@@ -21,7 +22,7 @@ function renderChart(model, result, mode) {
   const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_NEUTRAL);
 
   const rows = { step: 10, working: 86, waiting: 132, timeline: 190 };
-  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', style: width > 960 ? `min-width:${width}px` : null });
+  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: width > 960 ? `min-width:${width}px` : null });
 
   for (const [label, y] of [['Step', rows.step + 30], ['Working', rows.working + 20], ['Waiting', rows.waiting + 20], ['Timeline', rows.timeline + 16]]) {
     svg.append(s('text', { x: 0, y, class: 'row-label' }, label));
@@ -106,5 +107,5 @@ export function renderWaitTime(model) {
     toggle.append(button);
   }
   show(MODES[0].id);
-  return h('section', {}, h('h2', {}, 'Wait time analysis'), toggle, description, body);
+  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Wait time analysis'), exportButtons()), toggle, description, body);
 }
