@@ -65,3 +65,27 @@ test('sheet: invalid values name the tab and the row', () => {
   badDependency.teamDependencies = parseCsv('Team,Depends on,Type,Frequency,Risk\nA,B,magic,1,1\n');
   assert.throws(() => parseAssessment(badDependency), SheetError);
 });
+
+test('sheet: more rows than the diagrams can show are rejected with a clear message', () => {
+  const rows = (n, make) => Array.from({ length: n }, (_, i) => make(i)).join('\n');
+
+  const steps = tabs();
+  steps.waitTime = parseCsv('Step,Working,Waiting,Wait type\n' + rows(21, (i) => `S${i},1,1,`));
+  assert.throws(() => parseAssessment(steps), /has 21 steps, but the chart shows at most 20/);
+
+  const teams = tabs();
+  teams.teamDependencies = parseCsv('Team,Depends on,Type,Frequency,Risk\n' + rows(17, (i) => `T${i},T${i + 1},Technical,1,1`));
+  assert.throws(() => parseAssessment(teams), /names 18 teams, but the diagram shows at most 16/);
+
+  const dependencies = tabs();
+  dependencies.teamDependencies = parseCsv('Team,Depends on,Type,Frequency,Risk\n' + rows(41, () => 'A,B,Technical,1,1'));
+  assert.throws(() => parseAssessment(dependencies), /has 41 rows, but the diagram shows at most 40/);
+
+  const people = tabs();
+  people.stakeholders = parseCsv('Stakeholder,Influence,Dependency,Alignment,Communication intensity\n' + rows(21, (i) => `P${i},3,3,3,1`));
+  assert.throws(() => parseAssessment(people), /has 21 stakeholders, but the map shows at most 20/);
+
+  const atLimit = tabs();
+  atLimit.waitTime = parseCsv('Step,Working,Waiting,Wait type\n' + rows(20, (i) => `S${i},1,1,`));
+  assert.equal(parseAssessment(atLimit).waitTime.steps.length, 20);
+});

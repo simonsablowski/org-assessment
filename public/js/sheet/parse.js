@@ -7,6 +7,7 @@ import {
   DEFAULT_TIERING,
   DEFAULT_DEPENDENCY_METHOD,
   DEPENDENCY_TYPES,
+  LIMITS,
   TEAM_COLOURS,
 } from '../defaults.js';
 import { layoutTeams } from '../layout.js';
@@ -70,6 +71,7 @@ function parseWaitTime(rows) {
     waitType: { header: 'wait type', required: false },
   });
   if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one step.`);
+  if (table.length > LIMITS.steps) throw new SheetError(`The tab "${tab}" has ${table.length} steps, but the chart shows at most ${LIMITS.steps}.`);
 
   const typeByName = new Map(Object.entries(DEFAULT_WAIT_TYPES).map(([key, type]) => [normalise(type.name), key]));
   const steps = table.map(({ row, values }) => {
@@ -105,6 +107,7 @@ function parseTeamDependencies(rows) {
     risk: { header: 'risk' },
   });
   if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one team.`);
+  if (table.length > LIMITS.dependencies) throw new SheetError(`The tab "${tab}" has ${table.length} rows, but the diagram shows at most ${LIMITS.dependencies}.`);
 
   const names = [];
   const addTeam = (name) => {
@@ -130,6 +133,7 @@ function parseTeamDependencies(rows) {
     });
   }
 
+  if (names.length > LIMITS.teams) throw new SheetError(`The tab "${tab}" names ${names.length} teams, but the diagram shows at most ${LIMITS.teams}.`);
   const positions = layoutTeams(names, dependencies);
   const teams = names.map((name, i) => ({ id: name, name, colour: TEAM_COLOURS[i % TEAM_COLOURS.length], position: positions[i] }));
   return { ...DEFAULT_DEPENDENCY_METHOD, teams, dependencies };
@@ -147,6 +151,7 @@ function parseStakeholders(rows, initiative) {
     communicationIntensity: { header: 'communication intensity' },
   });
   if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one stakeholder.`);
+  if (table.length > LIMITS.stakeholders) throw new SheetError(`The tab "${tab}" has ${table.length} stakeholders, but the map shows at most ${LIMITS.stakeholders}.`);
 
   const stakeholders = table.map(({ row, values }, i) => {
     if (values.name === '') throw new SheetError(`Tab "${tab}", row ${row}: "Stakeholder" is empty.`);

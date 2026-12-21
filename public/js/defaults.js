@@ -7,6 +7,9 @@ export const DEFAULT_WAIT_TYPES = {
   queue: { name: 'Queue', hint: 'because people are busy' },
 };
 
+// How much the diagrams can show without overlap. The sheets are limited to these sizes as well.
+export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20 };
+
 export const DEFAULT_TIERING = { tier1MinScore: 11, tier2MinScore: 8 };
 
 export const DEFAULT_DEPENDENCY_METHOD = {
