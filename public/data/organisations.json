@@ -1,12 +1,5 @@
 {
   "example": {
-    "name": "Example organisation",
-    "source": "json",
-    "directory": "example/"
-  },
-  "example-sheet": {
-    "name": "Example organisation (Google Sheet)",
-    "source": "sheet",
     "sheetId": "1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8"
   }
 }

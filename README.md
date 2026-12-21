@@ -24,14 +24,14 @@ Then open http://localhost:5173.
 The address decides where the data comes from:
 
 - `?sheet=<ID or link>` reads a Google Sheet. Without a parameter the app shows a start page where the ID or link can be entered.
-- `?organisation=<key>` reads the organisation with that key from `public/data/organisations.json`, which names either a Google Sheet or a folder of JSON files. `?organisation=example` shows the example data in `public/data/example/`, and `?organisation=example-sheet` shows the same data read from the example Google Sheet.
+- `?organisation=<key>` reads the organisation with that key from `public/data/organisations.json`, which names its Google Sheet. `?organisation=example` shows the example sheet.
 
-Nothing else is loaded, so an address shows one organisation only. This selects data, it does not protect it: `organisations.json` and the JSON files are public, and a Google Sheet is readable by anyone with its link. Access control needs the planned backend.
+Nothing else is loaded, so an address shows one organisation only. This selects data, it does not protect it: `organisations.json` is public, and a Google Sheet is readable by anyone with its link. Access control needs the planned backend.
 
 ### Google Sheet format
 
 - Template (the "Read me" tab explains how to use it): [make a copy](https://docs.google.com/spreadsheets/d/1y4ZO8rCMn4sVBAwh3V2fd3bOOmvhO40Srj0dB7hPP30/copy)
-- Example with the sample data: [view](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit), or open it in the app with `?sheet=1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8`
+- Example with the sample data: [view](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit), or open it in the app with `?organisation=example`
 
 Each organisation or participant has one Google Sheet, shared so that anyone with the link can view it. The first row of every tab holds the column names (capitalisation and units in brackets are ignored):
 
