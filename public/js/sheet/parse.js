@@ -9,6 +9,7 @@ import {
   DEPENDENCY_TYPES,
   TEAM_COLOURS,
 } from '../defaults.js';
+import { layoutTeams } from '../layout.js';
 
 export const TABS = {
   organisation: 'Organisation',
@@ -129,15 +130,8 @@ function parseTeamDependencies(rows) {
     });
   }
 
-  const teams = names.map((name, i) => {
-    const angle = (-90 + (360 / names.length) * i) * (Math.PI / 180);
-    return {
-      id: name,
-      name,
-      colour: TEAM_COLOURS[i % TEAM_COLOURS.length],
-      position: names.length === 1 ? { x: 50, y: 50 } : { x: 50 + 42 * Math.cos(angle), y: 50 + 42 * Math.sin(angle) },
-    };
-  });
+  const positions = layoutTeams(names, dependencies);
+  const teams = names.map((name, i) => ({ id: name, name, colour: TEAM_COLOURS[i % TEAM_COLOURS.length], position: positions[i] }));
   return { ...DEFAULT_DEPENDENCY_METHOD, teams, dependencies };
 }
 
