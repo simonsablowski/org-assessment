@@ -1,115 +1,148 @@
 :root {
   --teal: #0f5f6e;
+  --teal-soft: #e6f1f3;
   --text: #2b2b2b;
-  --muted: #666;
+  --muted: #5f6b6e;
   --line: #222;
+  --border: #d5e0e3;
+  --surface: #f3f7f8;
   --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-heading: 'Alegreya', Georgia, 'Times New Roman', serif;
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: var(--font); color: var(--text); background: #fff; line-height: 1.45; }
-h1, h2, h3 { color: var(--teal); margin: 0 0 .5rem; }
-h1, h2 { font-family: var(--font-heading); }
-h1 { font-size: 1.7rem; line-height: 1.15; }
-h2 { font-size: 2.1rem; margin-bottom: 1rem; }
-h3 { font-size: 1rem; font-family: var(--font); color: var(--text); }
-p { margin: .25rem 0; }
-.muted, small { color: var(--muted); }
 
-.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
-.sidebar { background: #f3f7f8; border-right: 1px solid #e3e3e3; padding: 1.5rem 1rem; position: sticky; top: 0; align-self: start; height: 100vh; }
-.brand { padding: 0 .5rem 1.25rem; }
+  /* The only text sizes of the page. */
+  --fs-s: .875rem;      /* labels, hints, tables, footer */
+  --fs-m: 1rem;         /* body text, navigation, buttons */
+  --fs-xl: 1.75rem;     /* titles and big numbers */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: var(--font); font-size: var(--fs-m); color: var(--text); background: #fff; line-height: 1.45; }
+h1, h2, h3 { color: var(--teal); margin: 0 0 .5rem; }
+h1, h2 { font-family: var(--font-heading); font-size: var(--fs-xl); line-height: 1.15; }
+h2 { margin-bottom: 1rem; }
+h3 { font-size: var(--fs-m); font-family: var(--font); color: var(--text); }
+p { margin: .25rem 0; }
+a { color: var(--teal); text-underline-offset: .15em; }
+.muted, small { color: var(--muted); }
+small { font-size: var(--fs-s); }
+
+/* ---- Page frame ---------------------------------------------------------------------------------------------- */
+.layout { flex: 1; display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.sidebar { background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar-inner { position: sticky; top: 0; padding: 1.5rem 1rem; max-height: 100vh; overflow-y: auto; }
+.brand { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; padding: 0 .5rem 1.25rem; }
+.brand h1 { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 nav { display: flex; flex-direction: column; gap: .25rem; }
-nav a { padding: .6rem .75rem; border-radius: 8px; text-decoration: none; color: var(--teal); }
+nav a { padding: .6rem .75rem; border-radius: 8px; text-decoration: none; }
 nav a:hover { background: #e3edf0; }
 nav a[aria-current='page'] { background: var(--teal); color: #fff; }
+.start-link { margin-top: 1rem; border-top: 1px solid var(--border); border-radius: 0; }
 main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 
+.menu-button { display: none; flex: none; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; }
+.menu-button span { display: block; width: 1.1rem; height: 2px; margin: 4px auto; background: var(--teal); border-radius: 1px; }
+
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem 2rem; background: var(--surface); border-top: 1px solid var(--border); font-size: var(--fs-s); color: var(--muted); }
+.site-footer nav { flex-direction: row; gap: 1.25rem; }
+.site-footer a { padding: 0; font-weight: 600; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; background: none; }
+
+/* ---- Charts -------------------------------------------------------------------------------------------------- */
+/* SVG sizes are in drawing units: 12 for small labels, 14 for names, 18 for numbers and identifiers. */
 .chart { width: 100%; height: auto; display: block; }
-.row-label { font-size: 13px; fill: #444; }
+.chart-scroll { overflow-x: auto; }
+.row-label { font-size: 12px; fill: #444; }
 .step-name { font-size: 14px; font-weight: 600; fill: #222; }
-.cell-working { font-size: 17px; font-weight: 700; fill: #fff; }
-.cell-waiting { font-size: 17px; font-weight: 700; fill: #222; }
-.event-line { stroke: #c4561a; stroke-width: 2; stroke-dasharray: 5 4; }
-.event-label { font-size: 13px; font-weight: 600; fill: #c4561a; }
-
-.cards { display: grid; gap: 1rem; margin-top: 1.25rem; }
-.cards-4 { grid-template-columns: repeat(4, 1fr); }
-.cards-3 { grid-template-columns: repeat(3, 1fr); }
-.card { border-radius: 12px; padding: .9rem 1rem; text-align: center; }
-.card.neutral { background: #eef3f5; }
-.card-label { font-size: .85rem; color: #444; }
-.card-value { font-size: 1.7rem; font-weight: 700; color: var(--teal); }
-.banner { margin-top: 1.25rem; padding: .9rem 1.25rem; background: #ececec; border-radius: 10px; text-align: center; }
-.banner.error { background: #fbd5d5; }
-
-.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 2rem; align-items: start; }
-.side { display: grid; gap: 1rem; }
-.panel { border: 1px solid #222; padding: 1rem 1.1rem; }
-.big-number { font-size: 3rem; font-weight: 700; color: #a8322a; }
+.cell-working { font-size: 18px; font-weight: 700; fill: #fff; }
+.cell-waiting { font-size: 18px; font-weight: 700; fill: #222; }
 .dep-line { stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; fill: none; }
 .node { stroke: #333; stroke-width: 1.5; rx: 4; }
-.node-name { font-size: 15px; font-weight: 700; fill: #222; }
-.dep-label { font-size: 12.5px; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
-.legend-row { display: flex; align-items: center; gap: 1rem; margin: .35rem 0; }
-.legend-line { width: 60px; height: 8px; }
-
+.node-name { font-size: 14px; font-weight: 700; fill: #222; }
+.dep-label { font-size: 12px; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
 .comm-line { stroke: var(--line); }
 .centre-box, .name-box { fill: #fff; stroke: #222; stroke-width: 2; }
 .bubble-id { font-size: 18px; font-weight: 700; fill: #222; }
-.bubble-name { font-size: 12.5px; font-weight: 600; fill: #222; }
+.bubble-name { font-size: 12px; font-weight: 600; fill: #222; }
+
+/* ---- Cards and boxes ----------------------------------------------------------------------------------------- */
+.cards { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.card { border-radius: 12px; padding: .9rem 1rem; text-align: center; overflow-wrap: break-word; }
+.card.neutral { background: #eef3f5; }
+.card-label { font-size: var(--fs-s); color: #444; }
+.card-value { font-size: var(--fs-xl); font-weight: 700; color: var(--teal); line-height: 1.3; }
+.banner { margin-top: 1.25rem; padding: .9rem 1.25rem; background: #ececec; border-radius: 10px; text-align: center; overflow-wrap: break-word; }
+.banner.error { background: #fbd5d5; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 2rem; align-items: start; }
+.split-wide { grid-template-columns: minmax(0, 1fr); }
+.side { display: grid; gap: 1rem; }
+.panel { border: 1px solid #222; padding: 1rem 1.1rem; overflow-wrap: break-word; }
+.big-number { font-size: var(--fs-xl); font-weight: 700; color: #a8322a; line-height: 1.3; }
+.legend-row { display: flex; align-items: center; gap: 1rem; margin: .35rem 0; }
+.legend-line { width: 60px; height: 8px; }
 .steps { padding-left: 1.1rem; margin: 0; }
 
-.table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: .5rem; }
-.table th, .table td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid #e3e3e3; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin-top: .5rem; }
+.table th, .table td { text-align: left; padding: .3rem .4rem; border-bottom: 1px solid #e3e3e3; overflow-wrap: break-word; }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
 
-@media (max-width: 860px) {
-  .split, .cards-4, .cards-3 { grid-template-columns: 1fr; }
-  .layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid #e3e3e3; }
-  nav { flex-direction: row; flex-wrap: wrap; }
-  main { padding-left: 1rem; padding-right: 1rem; }
-}
+/* ---- Controls ------------------------------------------------------------------------------------------------ */
+/* One segmented control look for the view toggle and the export buttons. */
+.toggle, .segmented { display: inline-flex; border: 1px solid #b9cfd4; border-radius: 999px; overflow: hidden; background: #fff; }
+.toggle { margin-bottom: .75rem; }
+.toggle button, .segmented button { padding: .45rem 1.1rem; border: 0; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
+.toggle button + button, .segmented button + button { border-left: 1px solid #b9cfd4; }
+.toggle button[aria-pressed='true'] { background: var(--teal); color: #fff; }
+.segmented button { padding: .3rem .9rem; font-size: var(--fs-s); font-weight: 600; }
+.segmented button:hover:not(:disabled) { background: var(--teal-soft); }
+.segmented button:disabled { opacity: .6; cursor: progress; }
 
-@media (max-width: 1100px) {
-  .split { grid-template-columns: 1fr; }
-}
-.card-hint { font-size: .8rem; color: #555; margin-top: .25rem; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+.page-head h2 { margin-bottom: 0; }
+.export { display: flex; align-items: center; gap: .5rem; font-size: var(--fs-s); color: var(--muted); }
+.export-icon { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.export-status { color: #a02020; }
 
 .start-form { margin: 1.25rem 0; max-width: 640px; }
 .start-form label { display: block; font-weight: 600; margin-bottom: .35rem; }
 .start-row { display: flex; gap: .5rem; }
-.start-row input { flex: 1; padding: .55rem .7rem; border: 1px solid #aab; border-radius: 6px; font: inherit; }
+.start-row input { flex: 1; min-width: 0; padding: .55rem .7rem; border: 1px solid #aab; border-radius: 6px; font: inherit; }
 .start-row button { padding: .55rem 1rem; border: 0; border-radius: 6px; background: var(--teal); color: #fff; font: inherit; cursor: pointer; }
 .form-error { color: #a8322a; min-height: 1.4em; }
 .format-title { margin-top: 2rem; }
-.start-link { margin-top: 1rem; font-size: .9rem; border-top: 1px solid #dde; border-radius: 0; }
 
-.toggle { display: inline-flex; border: 1px solid #b9cfd4; border-radius: 999px; overflow: hidden; margin-bottom: .75rem; }
-.toggle button { padding: .45rem 1.1rem; border: 0; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
-.toggle button + button { border-left: 1px solid #b9cfd4; }
-.toggle button[aria-pressed='true'] { background: var(--teal); color: #fff; }
+/* ---- Medium and small screens -------------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
 
-/* Long names must never run out of their box. */
-.brand h1 { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
-.card, .panel, .table td, .table th, .banner { overflow-wrap: break-word; }
-.chart-scroll { overflow-x: auto; }
-/* A large diagram gets the full width, and the explanations move below it. */
-.split-wide { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar-inner { position: static; max-height: none; padding: 1rem; }
+  .brand { padding: 0; align-items: center; }
+  .brand h1 { -webkit-line-clamp: 2; line-clamp: 2; }
+  .menu-button { display: block; }
+  .menu-button[hidden] { display: none; }
+  :root { --fs-xl: 1.5rem; }
+  #nav { display: none; margin-top: .75rem; }
+  .sidebar.open #nav { display: flex; }
+  main { padding: 1.25rem 1rem 2rem; }
+  .site-footer { padding: 1rem; }
 
-/* Heading with the export buttons on the right. */
-.page-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1rem; }
-.page-head h2 { margin-bottom: 0; }
-.export { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
-.button-secondary { font: inherit; padding: .3rem .85rem; border: 1px solid #b9cfd4; border-radius: 999px; background: #fff; color: var(--teal); cursor: pointer; }
-.button-secondary:hover:not(:disabled) { background: #e6f1f3; }
-.button-secondary:disabled { opacity: .6; cursor: progress; }
-.export-status { color: #a02020; }
+  /* Charts keep a readable text size and scroll sideways instead of shrinking (the other charts set their own minimum width). */
+  .chart[data-export-name^='wait'] { min-width: 760px !important; }
 
-/* Footer below the content of every page. */
-.content { display: flex; flex-direction: column; min-width: 0; }
-.content main { flex: 1; }
-.site-footer { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 1rem 2rem 1.5rem; border-top: 1px solid #e3e3e3; font-size: .85rem; color: #555; }
-.site-footer a { color: var(--teal); }
-@media (max-width: 900px) { .site-footer { padding-left: 1rem; padding-right: 1rem; } }
+  /* Compact summary cards. */
+  .cards { gap: .6rem; margin-top: 1rem; }
+  .cards-4 { grid-template-columns: repeat(2, 1fr); }
+  .cards-3 { grid-template-columns: 1fr; }
+  .card { padding: .6rem .75rem; }
+
+  /* Boxes next to each other, only as wide as their content needs. */
+  .side { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .side .panel { flex: 0 1 auto; min-width: min(240px, 100%); }
+  .side .panel-wide { flex: 1 1 100%; }
+}

@@ -3,7 +3,7 @@
 // The exported image must look like the page: styles come from the style sheet, so they are copied onto every element,
 // the background is white, and the font (Nunito) is embedded, because an image opened elsewhere cannot load web fonts.
 
-import { h } from './dom.js';
+import { h, s } from './dom.js';
 
 const STYLE_PROPERTIES = [
   'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-opacity', 'paint-order',
@@ -143,9 +143,10 @@ export function exportButtons() {
   };
 
   const make = (label, extension) => {
-    const button = h('button', { type: 'button', class: 'button-secondary' }, label);
+    const button = h('button', { type: 'button', title: `Save the chart as ${label} image` }, label);
     button.addEventListener('click', run(extension));
     return button;
   };
-  return h('div', { class: 'export' }, h('span', { class: 'muted' }, 'Save chart as'), make('PNG', 'png'), make('SVG', 'svg'), status);
+  const icon = s('svg', { class: 'export-icon', viewBox: '0 0 16 16', 'aria-hidden': 'true' }, s('path', { d: 'M8 2v8m0 0L5 7m3 3 3-3M3 13h10' }));
+  return h('div', { class: 'export' }, icon, h('span', {}, 'Save chart as'), h('div', { class: 'segmented' }, make('PNG', 'png'), make('SVG', 'svg')), status);
 }

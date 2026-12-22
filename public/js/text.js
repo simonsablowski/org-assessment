@@ -7,8 +7,8 @@ import { s } from './dom.js';
 // These mirror the font rules in css/styles.css for the same classes. Sizes are SVG units.
 export const FONTS = {
   stepName: "600 14px Nunito, system-ui, sans-serif",
-  nodeName: "700 15px Nunito, system-ui, sans-serif",
-  bubbleName: "600 12.5px Nunito, system-ui, sans-serif",
+  nodeName: "700 14px Nunito, system-ui, sans-serif",
+  bubbleName: "600 12px Nunito, system-ui, sans-serif",
   bubbleId: "700 18px Nunito, system-ui, sans-serif",
 };
 

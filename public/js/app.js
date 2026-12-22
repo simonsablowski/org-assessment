@@ -14,6 +14,8 @@ const routes = [
 const nav = document.querySelector('#nav');
 const main = document.querySelector('#view');
 const title = document.querySelector('#title');
+const sidebar = document.querySelector('#sidebar');
+const menuButton = document.querySelector('#menu-button');
 const params = new URLSearchParams(location.search);
 
 function currentRoute() {
@@ -41,7 +43,16 @@ async function start() {
   // The link back to the start page only makes sense when the visitor chose the sheet.
   const startLink = params.has('sheet') ? h('a', { class: 'start-link', href: location.pathname }, 'Open another sheet') : null;
 
+  // On small screens the navigation is hidden behind a menu button.
+  const setMenu = (open) => {
+    sidebar.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+  };
+  menuButton.hidden = false;
+  menuButton.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+
   const show = () => {
+    setMenu(false);
     const route = currentRoute();
     nav.replaceChildren(...routes.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, r.label)), ...(startLink ? [startLink] : []));
     main.replaceChildren(route.render(data));
