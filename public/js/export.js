@@ -1,4 +1,4 @@
-// Saves the chart that is shown on the page as an SVG or PNG image, for slides and course material.
+// Saves the chart that is shown on the page as a PNG image, for slides and course material.
 //
 // The exported image must look like the page: styles come from the style sheet, so they are copied onto every element,
 // the background is white, and the font (Nunito) is embedded, because an image opened elsewhere cannot load web fonts.
@@ -119,7 +119,7 @@ function download(blob, name) {
 
 // ---- buttons --------------------------------------------------------------------------------------------------------
 
-// Two buttons that save the chart currently shown on the page. The chart is looked up at the moment of the click,
+// A button that saves the chart currently shown on the page as a PNG image. The chart is looked up at the moment of the click,
 // because the wait time page replaces its chart when the view is switched.
 export function exportButtons() {
   const status = h('span', { class: 'export-status', role: 'status' });
@@ -142,11 +142,9 @@ export function exportButtons() {
     }
   };
 
-  const make = (label, extension) => {
-    const button = h('button', { type: 'button', title: `Save the chart as ${label} image` }, label);
-    button.addEventListener('click', run(extension));
-    return button;
-  };
+  const button = h('button', { type: 'button', class: 'export-button', title: 'Save the chart as a PNG image' });
+  button.addEventListener('click', run('png'));
   const icon = s('svg', { class: 'export-icon', viewBox: '0 0 16 16', 'aria-hidden': 'true' }, s('path', { d: 'M8 2v8m0 0L5 7m3 3 3-3M3 13h10' }));
-  return h('div', { class: 'export' }, icon, h('span', {}, 'Save chart as'), h('div', { class: 'segmented' }, make('PNG', 'png'), make('SVG', 'svg')), status);
+  button.append(icon, 'Save chart as PNG');
+  return h('div', { class: 'export' }, button, status);
 }

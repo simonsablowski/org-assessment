@@ -89,19 +89,18 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
 
 /* ---- Controls ------------------------------------------------------------------------------------------------ */
-/* One segmented control look for the view toggle and the export buttons. */
-.toggle, .segmented { display: inline-flex; border: 1px solid #b9cfd4; border-radius: 999px; overflow: hidden; background: #fff; }
+.toggle { display: inline-flex; border: 1px solid #b9cfd4; border-radius: 999px; overflow: hidden; background: #fff; }
 .toggle { margin-bottom: .75rem; }
-.toggle button, .segmented button { padding: .45rem 1.1rem; border: 0; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
-.toggle button + button, .segmented button + button { border-left: 1px solid #b9cfd4; }
+.toggle button { padding: .45rem 1.1rem; border: 0; background: #fff; color: var(--teal); font: inherit; cursor: pointer; }
+.toggle button + button { border-left: 1px solid #b9cfd4; }
 .toggle button[aria-pressed='true'] { background: var(--teal); color: #fff; }
-.segmented button { padding: .3rem .9rem; font-size: var(--fs-s); font-weight: 600; }
-.segmented button:hover:not(:disabled) { background: var(--teal-soft); }
-.segmented button:disabled { opacity: .6; cursor: progress; }
 
 .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1rem; }
 .page-head h2 { margin-bottom: 0; }
-.export { display: flex; align-items: center; gap: .5rem; font-size: var(--fs-s); color: var(--muted); }
+.export { display: flex; align-items: center; gap: .5rem; }
+.export-button { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .95rem; border: 1px solid #b9cfd4; border-radius: 999px; background: #fff; color: var(--teal); font: inherit; font-size: var(--fs-s); font-weight: 600; cursor: pointer; }
+.export-button:hover:not(:disabled) { background: var(--teal-soft); }
+.export-button:disabled { opacity: .6; cursor: progress; }
 .export-icon { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .export-status { color: #a02020; }
 

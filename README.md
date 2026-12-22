@@ -21,7 +21,7 @@ Then open http://localhost:5173.
 
 ## Export
 
-Every analysis page has "Save chart as PNG" and "SVG" buttons. The image shows the chart that is currently displayed, on a white background and with the Nunito font embedded (PNG at twice the size). The file name contains the organisation and the analysis, for example `acme-dependencies.png`. The font is loaded from Google Fonts when the chart is saved for the first time; without a connection the image uses a fallback font.
+Every analysis page has a "Save chart as PNG" button. The image shows the chart that is currently displayed, cropped to the drawing with an even margin, on a white background and at twice the size. The file name contains the organisation and the analysis, for example `acme-dependencies.png`. The Nunito font is embedded in the image; it is loaded from Google Fonts when the chart is saved for the first time, and without a connection the image uses a fallback font.
 
 ## Data
 
