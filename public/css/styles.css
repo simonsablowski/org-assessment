@@ -140,8 +140,4 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
   .cards-3 { grid-template-columns: 1fr; }
   .card { padding: .6rem .75rem; }
 
-  /* Boxes next to each other, only as wide as their content needs. */
-  .side { display: flex; flex-wrap: wrap; align-items: flex-start; }
-  .side .panel { flex: 0 1 auto; min-width: min(240px, 100%); }
-  .side .panel-wide { flex: 1 1 100%; }
 }

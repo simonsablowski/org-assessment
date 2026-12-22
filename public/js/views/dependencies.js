@@ -128,7 +128,7 @@ export function renderDependencies(model) {
     h('thead', {}, h('tr', {}, ...['Team', 'Outgoing', 'Incoming', 'Total'].map((t) => h('th', {}, t)))),
     h('tbody', {}, ...result.teams.map((t) => h('tr', {}, h('td', {}, t.name), h('td', {}, t.outgoing), h('td', {}, t.incoming), h('td', {}, h('strong', {}, t.total))))),
   );
-  const teamsPanel = h('div', { class: 'panel panel-wide' }, h('h3', {}, 'Cost by team'), table,
+  const teamsPanel = h('div', { class: 'panel' }, h('h3', {}, 'Cost by team'), table,
     h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
 
   return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Dependency analysis'), exportButtons()),

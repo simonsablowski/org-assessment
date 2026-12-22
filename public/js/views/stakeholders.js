@@ -76,7 +76,7 @@ export function renderStakeholders(model) {
       h('li', {}, h('strong', {}, 'Colour. '), 'The colour shows the tier.')));
 
   const { tier1MinScore, tier2MinScore } = model.tiering;
-  const tierPanel = h('div', { class: 'panel panel-wide' }, h('h3', {}, 'Tiers'),
+  const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
     h('p', { class: 'muted' }, `Score = influence + dependency + alignment risk (6 minus alignment). Tier 1 from ${tier1MinScore}, tier 2 from ${tier2MinScore}, otherwise tier 3.`),
     h('table', { class: 'table' },
       h('thead', {}, h('tr', {}, ...['Tier', 'Stakeholder', 'Infl.', 'Dep.', 'Risk', 'Score'].map((t) => h('th', {}, t)))),
