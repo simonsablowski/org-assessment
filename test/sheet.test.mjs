@@ -89,3 +89,22 @@ test('sheet: more rows than the diagrams can show are rejected with a clear mess
   atLimit.waitTime = parseCsv('Step,Working,Waiting,Wait type\n' + rows(20, (i) => `S${i},1,1,`));
   assert.equal(parseAssessment(atLimit).waitTime.steps.length, 20);
 });
+
+test('sheet: the optional "Complete and accurate" column is read and analysed', () => {
+  const withValues = tabs();
+  withValues.waitTime = parseCsv('Step,Working (days),Waiting (days),Wait type,Complete and accurate (%)\nA,1,2,,90\nB,1,1,,"80 %"\nC,1,1,,\n');
+  const steps = parseAssessment(withValues).waitTime.steps;
+  assert.deepEqual(steps.map((s) => s.completeAccurate), [90, 80, undefined]);
+
+  const result = analyseWaitTime(parseAssessment(withValues).waitTime);
+  assert.equal(result.completeAccurate.steps, 2);
+  assert.equal(result.completeAccurate.rolled, 72);
+  assert.equal(result.completeAccurate.lowest.name, 'B');
+
+  // Sheets without the column keep working.
+  assert.equal(analyseWaitTime(parseAssessment(tabs()).waitTime).completeAccurate, null);
+
+  const bad = tabs();
+  bad.waitTime = parseCsv('Step,Working,Waiting,Wait type,Complete and accurate\nA,1,2,,120\n');
+  assert.throws(() => parseAssessment(bad), /"Complete and accurate" must be between 0 and 100, but is 120/);
+});

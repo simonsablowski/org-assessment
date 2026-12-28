@@ -69,6 +69,7 @@ function parseWaitTime(rows) {
     working: { header: 'working' },
     waiting: { header: 'waiting' },
     waitType: { header: 'wait type', required: false },
+    completeAccurate: { header: 'complete and accurate', required: false },
   });
   if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one step.`);
   if (table.length > LIMITS.steps) throw new SheetError(`The tab "${tab}" has ${table.length} steps, but the chart shows at most ${LIMITS.steps}.`);
@@ -81,6 +82,10 @@ function parseWaitTime(rows) {
       working: toNumber(values.working, tab, row, 'Working', { min: 0 }),
       waiting: toNumber(values.waiting, tab, row, 'Waiting', { min: 0 }),
     };
+    // Optional: the share of items that arrive at this step complete and accurate, in percent.
+    if (values.completeAccurate !== '') {
+      step.completeAccurate = toNumber(values.completeAccurate.replace(/\s*%$/, ''), tab, row, 'Complete and accurate', { min: 0, max: 100 });
+    }
     if (values.waitType !== '') {
       const type = typeByName.get(normalise(values.waitType));
       if (!type) {
