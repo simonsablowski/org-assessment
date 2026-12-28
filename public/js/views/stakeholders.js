@@ -2,7 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseStakeholders } from '../analysis/stakeholders.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
-import { exportButtons } from '../export.js';
+import { pageHead, describe } from './page.js';
 
 const TIER_COLOURS = { 1: '#fbd5d5', 2: '#fbecbd', 3: '#d4e9f7' };
 const TIER_STROKES = { 1: '#b03a2e', 2: '#b7861a', 3: '#2f7fb3' };
@@ -84,5 +84,7 @@ export function renderStakeholders(model) {
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
         h('td', {}, `${p.id}: ${p.name}`), h('td', {}, p.influence), h('td', {}, p.dependency), h('td', {}, p.alignmentRisk), h('td', {}, h('strong', {}, p.score)))))));
 
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Stakeholder analysis'), exportButtons()), h('div', { class: `split${model.stakeholders.length > 9 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, how, tierPanel)));
+  const layout = h('div', { class: `split${model.stakeholders.length > 9 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, how, tierPanel));
+  return h('section', {}, pageHead('Stakeholder analysis', layout),
+    describe('Stakeholders are placed around the initiative: a larger circle means more influence and a shorter distance means stronger alignment.'), layout);
 }

@@ -2,7 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
-import { exportButtons } from '../export.js';
+import { pageHead, describe } from './page.js';
 
 const TEAL = '#0f5f6e';
 const ALERT = '#a8322a';
@@ -139,7 +139,7 @@ export function renderCadences(model, waitTime) {
 
   const modes = [
     {
-      id: 'rhythm', label: 'Rhythm',
+      id: 'rhythm', label: 'Rhythm', description: 'Every circle is one occurrence of a touchpoint with stakeholders in the next 13 weeks.',
       chart: renderRhythm(result),
       side: [
         panel('How to read the chart',
@@ -151,7 +151,7 @@ export function renderCadences(model, waitTime) {
       ],
     },
     {
-      id: 'tiers', label: 'By tier',
+      id: 'tiers', label: 'By tier', description: 'The grid counts the touchpoints of each stakeholder tier by format and shows how often the tier is contacted.',
       chart: renderTiers(result, model.formats),
       side: [
         panel('How to read the chart',
@@ -167,7 +167,7 @@ export function renderCadences(model, waitTime) {
   ];
   if (result.waits.length > 0) {
     modes.push({
-      id: 'waiting', label: 'Waiting',
+      id: 'waiting', label: 'Waiting', description: 'Every wait time step that waits for a touchpoint is compared with the rhythm of that touchpoint.',
       chart: renderWaiting(result),
       side: [
         panel('How to read the chart',
@@ -184,8 +184,10 @@ export function renderCadences(model, waitTime) {
   const side = h('div', { class: 'side' });
   const layout = h('div', { class: 'split split-wide' }, chartArea, side);
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+  const description = describe('');
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
+    description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
@@ -197,5 +199,5 @@ export function renderCadences(model, waitTime) {
   }
   show('rhythm');
 
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Cadence analysis'), exportButtons()), toggle, layout);
+  return h('section', {}, pageHead('Cadence analysis', layout), toggle, description, layout);
 }

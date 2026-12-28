@@ -1,7 +1,7 @@
 import { h, s } from '../dom.js';
 import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
-import { exportButtons } from '../export.js';
+import { pageHead, describe } from './page.js';
 
 const CELL_W = 64;
 const CELL_H = 44;
@@ -25,9 +25,9 @@ function pie(cx, cy, level, radius = RADIUS) {
     parts.push(s('path', { d: `M ${cx} ${cy} L ${cx} ${cy - radius} A ${radius} ${radius} 0 ${level > 2 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: MET }));
   }
   parts.push(
-    s('line', { x1: cx - radius, y1: cy, x2: cx + radius, y2: cy, stroke: INK, 'stroke-width': 1.2 }),
-    s('line', { x1: cx, y1: cy - radius, x2: cx, y2: cy + radius, stroke: INK, 'stroke-width': 1.2 }),
-    s('circle', { cx, cy, r: radius, fill: 'none', stroke: INK, 'stroke-width': 2 }),
+    s('line', { x1: cx - radius, y1: cy, x2: cx + radius, y2: cy, stroke: INK, 'stroke-width': 0.9 }),
+    s('line', { x1: cx, y1: cy - radius, x2: cx, y2: cy + radius, stroke: INK, 'stroke-width': 0.9 }),
+    s('circle', { cx, cy, r: radius, fill: 'none', stroke: INK, 'stroke-width': 1.3 }),
   );
   return parts;
 }
@@ -77,7 +77,7 @@ function renderChart(result, mode) {
       } else {
         group.append(
           s('rect', { x, y, width: CELL_W, height: CELL_H, fill: '#fff', stroke: '#d5e0e3', 'stroke-width': 1 }),
-          ...pie(x + CELL_W / 2, y + CELL_H / 2, mode === 'there' ? cell.current : cell.needed),
+          ...pie(x + CELL_W / 2, y + CELL_H / 2, mode === 'current' ? cell.current : cell.needed),
         );
       }
       // A red dot in the corner marks a skill that only one person in this team has.
@@ -107,8 +107,8 @@ export function renderSkills(model) {
 
   const modes = [
     {
-      id: 'there', label: 'What is there',
-      chart: renderChart(result, 'there'),
+      id: 'current', label: 'Current', description: 'The filled quarters of each circle show the level that a team has in a skill today.',
+      chart: renderChart(result, 'current'),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
@@ -120,7 +120,7 @@ export function renderSkills(model) {
       ],
     },
     {
-      id: 'needed', label: 'What is needed',
+      id: 'needed', label: 'Needed', description: 'The filled quarters of each circle show the level that a team needs in a skill.',
       chart: renderChart(result, 'needed'),
       side: [
         panel('How to read the chart',
@@ -132,7 +132,7 @@ export function renderSkills(model) {
       ],
     },
     {
-      id: 'gaps', label: 'Gaps',
+      id: 'gaps', label: 'Gaps', description: 'Every cell shows by how many levels a team is below the level it needs.',
       chart: renderChart(result, 'gaps'),
       side: [
         panel('How to read the chart',
@@ -153,8 +153,10 @@ export function renderSkills(model) {
   const side = h('div', { class: 'side' });
   const layout = h('div', { class: `split${result.teams.length > 6 ? ' split-wide' : ''}` }, chartArea, side);
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+  const description = describe('');
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
+    description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
@@ -164,7 +166,7 @@ export function renderSkills(model) {
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
   }
-  show('there');
+  show('current');
 
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Skills analysis'), exportButtons()), toggle, layout);
+  return h('section', {}, pageHead('Skills analysis', layout), toggle, description, layout);
 }

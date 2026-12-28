@@ -151,3 +151,7 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .skill-mark { font-size: 10px; font-weight: 700; fill: #fff; }
 
 .swatch { display: inline-block; width: 1.1rem; height: 1.1rem; border: 1.5px solid #222; border-radius: 50%; vertical-align: middle; }
+
+.page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.split.legend-hidden { grid-template-columns: minmax(0, 1fr); }
+.split.legend-hidden .side { display: none; }

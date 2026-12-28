@@ -2,7 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseDependencies } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
-import { exportButtons } from '../export.js';
+import { pageHead, describe } from './page.js';
 import { renderMatrix } from './matrix.js';
 
 const NODE = { w: 140, h: 56 };
@@ -146,12 +146,14 @@ export function renderDependencies(model) {
   const side = h('div', { class: 'side' });
   const layout = h('div', { class: 'split' });
   const modes = [
-    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8 },
-    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8 },
+    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on, and its label shows frequency times risk.' },
+    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
   ];
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+  const description = describe('');
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
+    description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
     side.replaceChildren(mode.legend, calc, total, teamsPanel);
     layout.classList.toggle('split-wide', mode.wide);
@@ -165,5 +167,5 @@ export function renderDependencies(model) {
   layout.append(chartArea, side);
   show('diagram');
 
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Dependency analysis'), exportButtons()), toggle, layout);
+  return h('section', {}, pageHead('Dependency analysis', layout), toggle, description, layout);
 }
