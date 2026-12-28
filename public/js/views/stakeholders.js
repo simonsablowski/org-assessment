@@ -7,6 +7,36 @@ import { pageHead, describe } from './page.js';
 const TIER_COLOURS = { 1: '#fbd5d5', 2: '#fbecbd', 3: '#d4e9f7' };
 const TIER_STROKES = { 1: '#b03a2e', 2: '#b7861a', 3: '#2f7fb3' };
 
+// Only the tier of each stakeholder: one column per tier, ordered by score.
+function renderTiers(result) {
+  const width = 720;
+  const gap = 16;
+  const colW = (width - 2 * gap) / 3;
+  const chipH = 36;
+  const top = 56;
+  const tiers = [1, 2, 3].map((tier) => ({ tier, people: result.stakeholders.filter((p) => p.tier === tier).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)) }));
+  const rows = Math.max(1, ...tiers.map((t) => t.people.length));
+  const height = top + rows * (chipH + 8) + 8;
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Stakeholder tiers', class: 'chart', 'data-export-name': 'stakeholder-tiers', style: `min-width:640px;max-width:${width}px` });
+
+  tiers.forEach(({ tier, people }, i) => {
+    const x = i * (colW + gap);
+    svg.append(
+      s('rect', { x, y: 0, width: colW, height, rx: 8, fill: '#f4f7f8' }),
+      s('text', { x: x + 12, y: 26, class: 'step-name' }, `Tier ${tier}`),
+      s('text', { x: x + 12, y: 44, class: 'row-label' }, `${people.length} ${people.length === 1 ? 'stakeholder' : 'stakeholders'}`),
+    );
+    people.forEach((p, n) => {
+      const y = top + n * (chipH + 8);
+      svg.append(s('g', {},
+        s('title', {}, `${p.name}: score ${p.score}`),
+        s('rect', { x: x + 8, y, width: colW - 16, height: chipH, rx: 8, fill: TIER_COLOURS[tier], stroke: TIER_STROKES[tier], 'stroke-width': 1.5 }),
+        fittedText(`${p.id}: ${p.name}`, { x: x + colW / 2, y: y + chipH / 2, maxWidth: colW - 32, maxLines: 1, font: FONTS.bubbleName, class: 'bubble-name' })));
+    });
+  });
+  return svg;
+}
+
 export function renderStakeholders(model) {
   const result = analyseStakeholders(model);
   // The map grows with the number of stakeholders so that bubbles and names keep apart.
@@ -67,7 +97,7 @@ export function renderStakeholders(model) {
     );
   });
 
-  const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the map'),
+  const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Centre. '), 'The initiative sits in the middle.'),
       h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more influence.'),
@@ -84,7 +114,33 @@ export function renderStakeholders(model) {
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
         h('td', {}, `${p.id}: ${p.name}`), h('td', {}, p.influence), h('td', {}, p.dependency), h('td', {}, p.alignmentRisk), h('td', {}, h('strong', {}, p.score)))))));
 
-  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, how, tierPanel));
-  return h('section', {}, pageHead('Stakeholder analysis', layout),
-    describe('Stakeholders are placed around the initiative: a larger circle means more influence and a shorter distance means stronger alignment.'), layout);
+  const tiersHow = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
+    h('ul', { class: 'steps' },
+      h('li', {}, 'A column is a tier, and tier 1 stakeholders need the most attention.'),
+      h('li', {}, 'Within a tier the stakeholder with the highest score comes first.'),
+      h('li', {}, 'The colours are the same as in the overview.')));
+
+  const modes = [
+    { id: 'overview', label: 'Overview', description: 'Stakeholders are placed around the initiative: a larger circle means more influence and a shorter distance means stronger alignment.', chart: svg, side: [how, tierPanel] },
+    { id: 'tiers', label: 'Tiers', description: 'Every stakeholder is placed in its tier, which is calculated from influence, dependency and alignment risk.', chart: renderTiers(result), side: [tiersHow, tierPanel] },
+  ];
+  const chartArea = h('div', { class: 'chart-scroll' });
+  const side = h('div', { class: 'side' });
+  const layout = h('div', { class: 'split' }, chartArea, side);
+  const description = describe('');
+  const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+  const show = (id) => {
+    const mode = modes.find((m) => m.id === id);
+    description.textContent = mode.description;
+    chartArea.replaceChildren(mode.chart);
+    side.replaceChildren(...mode.side);
+    for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
+  };
+  for (const mode of modes) {
+    const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
+    button.addEventListener('click', () => show(mode.id));
+    toggle.append(button);
+  }
+  show('overview');
+  return h('section', {}, pageHead('Stakeholder analysis', layout), toggle, description, layout);
 }
