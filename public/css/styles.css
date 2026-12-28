@@ -72,6 +72,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .cards { display: grid; gap: var(--s3); margin-top: var(--s4); }
 .cards-4 { grid-template-columns: repeat(4, 1fr); }
 .cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
 .card { border-radius: 12px; padding: var(--s3) var(--s3); text-align: center; overflow-wrap: break-word; }
 .card.neutral { background: #eef3f5; }
 .card-label { font-size: var(--fs-s); color: #444; }
@@ -168,4 +169,4 @@ section > p.muted { margin: 0 0 var(--s4); }
 .domain-entry p { margin: 0; }
 
 /* The boxes below a chart are as wide as the chart. */
-.chart-stack { max-width: calc(var(--chart-width, 100%) + 2 * var(--s3)); }
+.chart-stack { max-width: calc(var(--chart-width, 100%) + 2 * var(--s3) + 3px); }

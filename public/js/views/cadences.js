@@ -134,25 +134,26 @@ export function renderCadences(model, waitTime) {
         h('td', {}, h('span', { class: 'swatch', style: `background:${FORMAT_COLOURS[format]}` })),
         h('td', {}, h('strong', {}, format)),
         h('td', {}, CADENCE_FORMATS[format]))))));
-  const count = number('Touchpoints', result.touchpoints.length, 'Regular contacts with stakeholders.');
-  const perMonth = number('Contacts per month', result.perMonth, 'All touchpoints together, counted over 30 days.');
+  // Summary boxes below the chart, like the ones of the wait time analysis.
+  const box = (label, value) => h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
+  const summary = () => h('div', { class: 'cards cards-2' }, box('Touchpoints', result.touchpoints.length), box('Contacts per month', result.perMonth));
 
   const modes = [
     {
       id: 'rhythm', label: 'Rhythm', description: 'Every circle is one occurrence of a touchpoint with stakeholders in the next 13 weeks.',
-      chart: renderRhythm(result),
+      chart: renderRhythm(result), cards: summary(),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a touchpoint, a circle is one occurrence in the next 13 weeks.'),
             h('li', {}, 'The colour of the circle shows the format.'),
             h('li', {}, 'Touchpoints are grouped by the tier of the stakeholders, tier 1 first.'))),
-        formatsPanel, count, perMonth,
+        formatsPanel,
       ],
     },
     {
       id: 'tiers', label: 'By tier', description: 'The grid counts the touchpoints of each stakeholder tier by format and shows how often the tier is contacted.',
-      chart: renderTiers(result, model.formats),
+      chart: renderTiers(result, model.formats), cards: summary(),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
@@ -161,7 +162,6 @@ export function renderCadences(model, waitTime) {
             h('li', {}, 'Tier 1 stakeholders have high influence and high risk and need the most intensive cadence.'),
             h('li', {}, 'Tier 2 stakeholders benefit from regular lightweight updates.'),
             h('li', {}, 'Tier 3 stakeholders can be served with periodic updates and a clear channel to reach out.'))),
-        count, perMonth,
       ],
     },
   ];
@@ -182,13 +182,15 @@ export function renderCadences(model, waitTime) {
 
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
-  const layout = h('div', { class: 'split' }, chartArea, side);
+  const cards = h('div', {});
+  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, cards), side);
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
     description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
+    cards.replaceChildren(...(mode.cards ? [mode.cards] : []));
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
