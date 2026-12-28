@@ -10,7 +10,7 @@ const RED = '#a8322a';
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 // Splits a long label into at most two lines.
-function wrap(text, max = 34) {
+function wrap(text, max = 44) {
   const lines = [''];
   for (const word of text.split(' ')) {
     const last = lines.length - 1;
@@ -30,18 +30,18 @@ function tickStep(total) {
 
 // One row per decision in the order of the lifetime of the work. A bar starts when the previous decision was made.
 function renderSequence(result) {
-  const labelW = 230;
-  const width = 720;
+  const labelW = 290;
+  const width = 960;
   const barX = labelW + 8;
-  const barW = width - barX - 130;
-  const rowH = 36;
+  const barW = width - barX - 150;
+  const rowH = 44;
   const top = 28;
   const height = top + result.decisions.length * rowH + 8;
   const total = Math.max(result.totalWaiting, 1);
   const x = (day) => barX + (day / total) * barW;
   const svg = s('svg', {
     viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Decisions in sequence', class: 'chart',
-    'data-export-name': 'decisions-sequence', style: `min-width:640px;max-width:${width}px`,
+    'data-export-name': 'decisions-sequence', style: `max-width:${width}px`,
   });
 
   const step = tickStep(total);
@@ -53,14 +53,14 @@ function renderSequence(result) {
   result.decisions.forEach((decision, i) => {
     const y = top + i * rowH;
     const lines = wrap(decision.decision);
-    lines.forEach((line, n) => svg.append(s('text', { x: labelW, y: y + (lines.length === 1 ? 22 : 16 + n * 13), class: 'row-label', 'text-anchor': 'end' }, line)));
+    lines.forEach((line, n) => svg.append(s('text', { x: labelW, y: y + (lines.length === 1 ? 25 : 19 + n * 13), class: 'row-label', 'text-anchor': 'end' }, line)));
     svg.append(s('rect', {
-      x: x(decision.start), y: y + 6, width: Math.max((decision.waiting / total) * barW, 2), height: 24, rx: 6,
+      x: x(decision.start), y: y + 6, width: Math.max((decision.waiting / total) * barW, 2), height: 28, rx: 6,
       fill: DOMAIN_COLOURS[decision.domain], stroke: decision.flagged ? RED : DOMAIN_STROKES[decision.domain], 'stroke-width': decision.flagged ? 2.5 : 1,
     }));
     const end = x(decision.start + decision.waiting);
     const label = `${days(decision.waiting)}${decision.approvals > 0 ? `, ${plural(decision.approvals, 'approval')}` : ''}`;
-    svg.append(s('text', { x: end + 8, y: y + 22, class: 'row-label' }, label));
+    svg.append(s('text', { x: end + 8, y: y + 25, class: 'row-label' }, label));
   });
   return svg;
 }
@@ -68,27 +68,27 @@ function renderSequence(result) {
 // One row per domain with the total time that its decisions wait.
 function renderDomains(result) {
   const labelW = 110;
-  const width = 720;
+  const width = 960;
   const barX = labelW + 8;
   const barW = width - barX - 150;
-  const rowH = 48;
+  const rowH = 56;
   const max = Math.max(1, ...result.domains.map((d) => d.waiting));
   const svg = s('svg', {
     viewBox: `0 0 ${width} ${result.domains.length * rowH + 16}`, role: 'img', 'aria-label': 'Waiting time by Cynefin domain', class: 'chart',
-    'data-export-name': 'decisions-domains', style: `min-width:640px;max-width:${width}px`,
+    'data-export-name': 'decisions-domains', style: `max-width:${width}px`,
   });
   result.domains.forEach((item, i) => {
     const y = 8 + i * rowH;
-    svg.append(s('text', { x: 0, y: y + 22, class: 'step-name' }, item.domain));
-    svg.append(s('rect', { x: barX, y: y + 6, width: barW, height: 28, rx: 6, fill: '#f4f7f8' }));
+    svg.append(s('text', { x: 0, y: y + 26, class: 'step-name' }, item.domain));
+    svg.append(s('rect', { x: barX, y: y + 6, width: barW, height: 32, rx: 6, fill: '#f4f7f8' }));
     if (item.waiting > 0) {
       svg.append(s('rect', {
-        x: barX, y: y + 6, width: (item.waiting / max) * barW, height: 28, rx: 6,
+        x: barX, y: y + 6, width: (item.waiting / max) * barW, height: 32, rx: 6,
         fill: DOMAIN_COLOURS[item.domain], stroke: item.flagged > 0 ? RED : DOMAIN_STROKES[item.domain], 'stroke-width': item.flagged > 0 ? 2.5 : 1,
       }));
     }
-    svg.append(s('text', { x: barX + barW + 12, y: y + 20, class: 'step-name' }, days(item.waiting)));
-    svg.append(s('text', { x: barX + barW + 12, y: y + 34, class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
+    svg.append(s('text', { x: barX + barW + 12, y: y + 22, class: 'step-name' }, days(item.waiting)));
+    svg.append(s('text', { x: barX + barW + 12, y: y + 38, class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
   });
   return svg;
 }
