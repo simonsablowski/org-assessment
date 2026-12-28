@@ -54,7 +54,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 /* SVG sizes are in drawing units: 12 for small labels, 14 for names, 18 for numbers and identifiers. */
 .chart { width: 100%; height: auto; display: block; }
 /* A chart sits on a soft panel that is as wide as the chart. */
-.chart-scroll { overflow-x: auto; width: fit-content; max-width: 100%; padding: var(--s3); background: var(--surface); border-radius: 14px; }
+.chart-scroll { overflow-x: auto; width: fit-content; max-width: 100%; padding: var(--s3); background: #fff; border: 1.5px solid var(--teal); border-radius: 14px; }
 .row-label { font-size: 12px; fill: #444; }
 .step-name { font-size: 14px; font-weight: 600; fill: #222; }
 .cell-working { font-size: 18px; font-weight: 700; fill: #fff; }
@@ -62,7 +62,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .dep-line { stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; fill: none; }
 .node { stroke: #333; stroke-width: 1.5; rx: 4; }
 .node-name { font-size: 14px; font-weight: 700; fill: #222; }
-.dep-label { font-size: 12px; fill: #222; paint-order: stroke; stroke: #f3f7f8; stroke-width: 6px; stroke-linejoin: round; }
+.dep-label { font-size: 12px; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
 .comm-line { stroke: var(--line); }
 .centre-box, .name-box { fill: #fff; stroke: #222; stroke-width: 2; }
 .bubble-id { font-size: 18px; font-weight: 700; fill: #222; }
@@ -82,12 +82,12 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 /* The legend is a drawer that slides in from the right edge of the window. */
 .split { display: block; }
 .side { position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: min(380px, 100vw); display: grid; align-content: start; gap: var(--s3); padding: var(--s6) var(--s3) var(--s4); overflow-y: auto; background: #fff; border-left: 1px solid var(--border); transform: translateX(100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
-.split.legend-open .side { transform: none; visibility: visible; box-shadow: -8px 0 24px rgba(15, 95, 110, .1); transition: transform .2s ease; }
+.split.legend-open .side { transform: none; visibility: visible; transition: transform .2s ease; }
 .drawer-close { position: fixed; top: var(--s2); right: var(--s2); z-index: 21; display: none; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--teal); font: inherit; font-size: var(--fs-xl); line-height: 1; cursor: pointer; }
 .drawer-close:hover { background: var(--teal-soft); }
 .split.legend-open .drawer-close { display: block; }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
-.panel { background: var(--surface); border-radius: 14px; padding: var(--s3); overflow-wrap: break-word; }
+.panel { background: #fff; border: 1.5px solid var(--teal); border-radius: 14px; padding: var(--s3); overflow-wrap: break-word; }
 .panel h3 { color: var(--teal); }
 .big-number { font-size: var(--fs-xl); font-weight: 700; color: #a8322a; line-height: 1.3; }
 .legend-row { display: flex; align-items: center; gap: var(--s3); margin: var(--s1) 0; }
@@ -99,9 +99,10 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
 
 /* ---- Controls ------------------------------------------------------------------------------------------------ */
-.toggle { display: inline-flex; border: 1px solid #b9cfd4; border-radius: 999px; padding: 2px; background: var(--surface); }
+.toggle { display: inline-flex; gap: var(--s1); }
 .toggle { margin-bottom: var(--s2); }
 .toggle button { padding: var(--s2) var(--s3); border: 0; border-radius: 999px; background: transparent; color: var(--teal); font: inherit; font-weight: 600; cursor: pointer; }
+.toggle button:hover { background: var(--teal-soft); }
 .toggle button[aria-pressed='true'] { background: #fff; box-shadow: inset 0 0 0 1.5px var(--teal); }
 
 .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s3); }
