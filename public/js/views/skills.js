@@ -58,11 +58,6 @@ function renderChart(result, mode) {
   result.skills.forEach((skill, row) => {
     const y = gridY + row * CELL_H;
     svg.append(fittedText(skill.name, { x: gridX - 12, y: y + CELL_H / 2, maxWidth: LABEL_WIDTH - 36, maxLines: 2, lineHeight: 15, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }));
-    if (skill.singlePoint && mode !== 'needed') {
-      svg.append(s('g', {}, s('title', {}, 'Only one person in the organisation has this skill'),
-        s('circle', { cx: 12, cy: y + CELL_H / 2, r: 7, fill: GAP }),
-        s('text', { x: 12, y: y + CELL_H / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1')));
-    }
     result.teams.forEach((team, column) => {
       const cell = skill.cells.get(team);
       const x = gridX + column * CELL_W;
@@ -85,6 +80,10 @@ function renderChart(result, mode) {
           ...pie(x + CELL_W / 2, y + CELL_H / 2, mode === 'there' ? cell.current : cell.needed),
         );
       }
+      // A red dot in the corner marks a skill that only one person in this team has.
+      if (cell.singlePoint && mode !== 'needed') {
+        group.append(s('circle', { cx: x + CELL_W - 10, cy: y + 10, r: 6, fill: GAP }), s('text', { x: x + CELL_W - 10, y: y + 10, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1'));
+      }
       svg.append(group);
     });
     if (showGap) svg.append(s('text', { x: gridX + result.teams.length * CELL_W + 14, y: y + CELL_H / 2, 'dominant-baseline': 'central', class: 'matrix-total' }, skill.gap));
@@ -102,7 +101,9 @@ export function renderSkills(model) {
       h('thead', {}, h('tr', {}, ...['Level', '', 'Meaning'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, pieIcon(i)), h('td', {}, h('strong', {}, name)))))));
   const single = panel('Single points of failure', h('div', { class: 'big-number' }, result.singlePoints.length),
-    h('p', { class: 'muted' }, result.singlePoints.length > 0 ? `Only one person has: ${result.singlePoints.join(', ')}.` : 'No skill depends on one person.'));
+    h('p', { class: 'muted' }, result.singlePoints.length > 0
+      ? `Skills that only one person in a team has: ${result.singlePoints.map((p) => `${p.skill} (${p.team})`).join(', ')}.`
+      : 'No team depends on one person for a skill.'));
 
   const modes = [
     {
@@ -113,7 +114,7 @@ export function renderSkills(model) {
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a skill, a column is a team.'),
             h('li', {}, 'The filled quarters of the circle show the level that the team has today.'),
-            h('li', {}, 'A red dot marks a single point of failure: a skill that only one person has.'),
+            h('li', {}, 'A red dot in a circle marks a single point of failure: a skill that only one person in that team has.'),
             h('li', {}, 'Skills are ordered by their total gap.'))),
         levels, single,
       ],

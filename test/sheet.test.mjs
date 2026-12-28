@@ -109,9 +109,10 @@ test('skills: the optional tab is parsed, analysed and may be missing', async ()
   assert.deepEqual(result.skills.map((s) => [s.name, s.gap]), [['Security', 2], ['Kubernetes', 1], ['Design', 0]]);
   assert.equal(result.totalGap, 3);
   assert.equal(result.gapCount, 2);
-  // Kubernetes: 1 + 0 people is a single point of failure. Security has an unknown value, so no total.
-  assert.deepEqual(result.singlePoints, ['Kubernetes']);
-  assert.equal(result.skills.find((s) => s.name === 'Security').people, null);
+  // Only Platform has exactly one person with Kubernetes. Two, none or an unknown number of people is no single point.
+  assert.deepEqual(result.singlePoints, [{ skill: 'Kubernetes', team: 'Platform' }]);
+  assert.equal(result.skills.find((s) => s.name === 'Kubernetes').cells.get('Web').singlePoint, false);
+  assert.equal(result.skills.find((s) => s.name === 'Security').cells.get('Web').singlePoint, false);
   assert.equal(result.skills.find((s) => s.name === 'Design').cells.get('Web').gap, 0);
 });
 
