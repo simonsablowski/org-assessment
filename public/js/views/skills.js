@@ -1,5 +1,5 @@
 import { h, s } from '../dom.js';
-import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
+import { analyseSkills, SKILL_LEVELS, SKILL_LEVEL_TEXT } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
 import { exportButtons } from '../export.js';
 
@@ -10,8 +10,6 @@ const HEADER_HEIGHT = 130;
 const RIGHT = 90;
 const GAP = '#a8322a';
 const MET = '#0f5f6e';
-
-const card = (label, value) => h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
 
 // Heatmap: skills in rows, teams in columns. A cell shows "current of needed". Red means that the team is below the
 // level it needs, the darker the larger the gap; teal means that the need is met; empty cells are not part of the sheet.
@@ -65,14 +63,22 @@ export function renderSkills(model) {
       h('li', {}, 'A cell shows the current level and the needed level.'),
       h('li', {}, 'Red means the team is below the level it needs. The darker, the larger the gap.'),
       h('li', {}, 'Teal means the need is met.'),
-      h('li', {}, 'A red dot marks a skill that only one person has.'),
-      h('li', {}, 'Skills are ordered by their total gap.')),
-    h('p', { class: 'muted' }, `Levels: ${SKILL_LEVELS.map((name, i) => `${i} ${name.toLowerCase()}`).join(', ')}.`));
+      h('li', {}, 'A red dot marks a single point of failure: a skill that only one person has.'),
+      h('li', {}, 'Skills are ordered by their total gap.')));
 
-  const cards = h('div', { class: 'panel' }, h('h3', {}, 'Summary'),
-    h('div', { class: 'cards cards-3' }, card('Gaps', result.gapCount), card('Total gap', result.totalGap), card('Single points', result.singlePoints.length)),
-    result.singlePoints.length > 0 && h('p', { class: 'muted' }, `Only one person has: ${result.singlePoints.join(', ')}.`));
+  const levels = h('div', { class: 'panel' }, h('h3', {}, 'Levels'),
+    h('table', { class: 'table' },
+      h('thead', {}, h('tr', {}, ...['Level', 'Name', 'Meaning'].map((t) => h('th', {}, t)))),
+      h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, h('strong', {}, name)), h('td', {}, SKILL_LEVEL_TEXT[i]))))),
+    h('p', { class: 'muted' }, 'The gap is the needed level minus the current level. A team above the needed level has no gap.'));
+
+  const gaps = h('div', { class: 'panel' }, h('h3', {}, 'Gaps'), h('div', { class: 'big-number' }, result.gapCount),
+    h('p', { class: 'muted' }, 'Combinations of skill and team below the needed level.'));
+  const total = h('div', { class: 'panel' }, h('h3', {}, 'Total gap'), h('div', { class: 'big-number' }, result.totalGap),
+    h('p', { class: 'muted' }, 'The sum of all gaps, in levels.'));
+  const single = h('div', { class: 'panel' }, h('h3', {}, 'Single points of failure'), h('div', { class: 'big-number' }, result.singlePoints.length),
+    h('p', { class: 'muted' }, result.singlePoints.length > 0 ? `Only one person has: ${result.singlePoints.join(', ')}.` : 'No skill depends on one person.'));
 
   return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Skills map'), exportButtons()),
-    h('div', { class: `split${result.teams.length > 6 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, legend, cards)));
+    h('div', { class: `split${result.teams.length > 6 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, legend, levels, gaps, total, single)));
 }
