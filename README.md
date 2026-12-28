@@ -50,6 +50,7 @@ Each organisation or participant has one Google Sheet, shared so that anyone wit
 | Organisation | Property, Value. Rows "Name" and "Initiative". |
 | Wait time | Step, Working (days), Waiting (days), Wait type. Wait type is empty, Cadence, Decision gate or Queue. |
 | Teams and dependencies | Team, Depends on, Type, Frequency, Risk. One row per dependency, type is Technical, Approval or Knowledge. Leave "Depends on" empty for a team without dependencies. |
+| Skills (optional) | Skill, Team, Current, Needed, People. One row per skill and team. Current and needed level from 0 (none) to 4 (expert). People is the number of people in the team who have the skill and can be left empty. Without this tab the skills map is not shown. |
 | Stakeholders | Stakeholder, Influence, Dependency, Alignment, Communication intensity. Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3. |
 
 Colours and positions of teams are chosen automatically. Errors name the tab and the row.

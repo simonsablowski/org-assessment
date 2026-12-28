@@ -2,7 +2,7 @@
 // This works from the browser without a backend. Parsing happens in parse.js.
 
 import { parseCsv } from './csv.js';
-import { parseAssessment, SheetError, TABS } from './parse.js';
+import { parseAssessment, SheetError, TABS, OPTIONAL_TABS } from './parse.js';
 
 // Accepts a sheet ID or a link such as https://docs.google.com/spreadsheets/d/<ID>/edit.
 export function extractSheetId(input) {
@@ -28,5 +28,7 @@ async function fetchTab(sheetId, tab) {
 
 export async function loadSheet(sheetId) {
   const entries = await Promise.all(Object.entries(TABS).map(async ([key, tab]) => [key, await fetchTab(sheetId, tab)]));
-  return parseAssessment(Object.fromEntries(entries));
+  // Optional tabs never stop the assessment from loading; a tab that cannot be read counts as missing.
+  const optional = await Promise.all(Object.entries(OPTIONAL_TABS).map(async ([key, tab]) => [key, await fetchTab(sheetId, tab).catch(() => null)]));
+  return parseAssessment(Object.fromEntries([...entries, ...optional]));
 }

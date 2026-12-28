@@ -19,6 +19,9 @@ export const TABS = {
   stakeholders: 'Stakeholders',
 };
 
+// Tabs that a sheet may leave out. Sheets made before the tab existed keep working.
+export const OPTIONAL_TABS = { skills: 'Skills' };
+
 export class SheetError extends Error {}
 
 // "Working (days)" and "working" are the same header.
@@ -167,6 +170,39 @@ function parseStakeholders(rows, initiative) {
   return { initiative, tiering: DEFAULT_TIERING, stakeholders };
 }
 
+// The Skills tab is optional. A sheet without it, or a tab whose first row has no "Skill" column, has no skills map.
+// (Google returns the first tab when a tab does not exist, so a missing tab shows up as a tab with other columns.)
+function parseSkills(rows) {
+  if (!rows || !(rows[0] ?? []).map(normalise).includes('skill')) return null;
+  const tab = OPTIONAL_TABS.skills;
+  const table = readTable(rows, tab, {
+    skill: { header: 'skill' },
+    team: { header: 'team' },
+    current: { header: 'current' },
+    needed: { header: 'needed' },
+    people: { header: 'people', required: false },
+  });
+  if (table.length === 0) return null;
+  if (table.length > LIMITS.skillRows) throw new SheetError(`The tab "${tab}" has ${table.length} rows, but the map shows at most ${LIMITS.skillRows}.`);
+
+  const parsed = table.map(({ row, values }) => {
+    if (values.skill === '') throw new SheetError(`Tab "${tab}", row ${row}: "Skill" is empty.`);
+    if (values.team === '') throw new SheetError(`Tab "${tab}", row ${row}: "Team" is empty.`);
+    return {
+      skill: values.skill,
+      team: values.team,
+      current: toNumber(values.current, tab, row, 'Current', { min: 0, max: 4 }),
+      needed: toNumber(values.needed, tab, row, 'Needed', { min: 0, max: 4 }),
+      people: values.people === '' ? null : toNumber(values.people, tab, row, 'People', { min: 0 }),
+    };
+  });
+  const skills = new Set(parsed.map((r) => r.skill)).size;
+  const teams = new Set(parsed.map((r) => r.team)).size;
+  if (skills > LIMITS.skills) throw new SheetError(`The tab "${tab}" names ${skills} skills, but the map shows at most ${LIMITS.skills}.`);
+  if (teams > LIMITS.skillTeams) throw new SheetError(`The tab "${tab}" names ${teams} teams, but the map shows at most ${LIMITS.skillTeams}.`);
+  return { rows: parsed };
+}
+
 export function parseAssessment(tabs) {
   const { name, initiative } = parseOrganisation(tabs.organisation);
   return {
@@ -174,5 +210,6 @@ export function parseAssessment(tabs) {
     waitTime: parseWaitTime(tabs.waitTime),
     teamDependencies: parseTeamDependencies(tabs.teamDependencies),
     stakeholderMap: parseStakeholders(tabs.stakeholders, initiative),
+    skills: parseSkills(tabs.skills),
   };
 }

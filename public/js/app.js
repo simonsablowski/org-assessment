@@ -4,11 +4,13 @@ import { renderStart } from './views/start.js';
 import { renderWaitTime } from './views/waitTime.js';
 import { renderDependencies } from './views/dependencies.js';
 import { renderStakeholders } from './views/stakeholders.js';
+import { renderSkills } from './views/skills.js';
 
 const routes = [
   { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
   { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.teamDependencies) },
   { path: 'stakeholders', label: 'Stakeholder map', render: (d) => renderStakeholders(d.stakeholderMap) },
+  { path: 'skills', label: 'Skills map', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
 ];
 
 const nav = document.querySelector('#nav');
@@ -18,9 +20,9 @@ const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('#menu-button');
 const params = new URLSearchParams(location.search);
 
-function currentRoute() {
+function currentRoute(available) {
   const path = location.hash.replace(/^#\/?/, '');
-  return routes.find((r) => r.path === path) ?? routes[0];
+  return available.find((r) => r.path === path) ?? available[0];
 }
 
 async function start() {
@@ -53,8 +55,9 @@ async function start() {
 
   const show = () => {
     setMenu(false);
-    const route = currentRoute();
-    nav.replaceChildren(...routes.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, r.label)), ...(startLink ? [startLink] : []));
+    const available = routes.filter((r) => r.available?.(data) ?? true);
+    const route = currentRoute(available);
+    nav.replaceChildren(...available.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, r.label)), ...(startLink ? [startLink] : []));
     main.replaceChildren(route.render(data));
   };
   window.addEventListener('hashchange', show);

@@ -89,3 +89,35 @@ test('sheet: more rows than the diagrams can show are rejected with a clear mess
   atLimit.waitTime = parseCsv('Step,Working,Waiting,Wait type\n' + rows(20, (i) => `S${i},1,1,`));
   assert.equal(parseAssessment(atLimit).waitTime.steps.length, 20);
 });
+
+test('skills: the optional tab is parsed, analysed and may be missing', async () => {
+  const { analyseSkills } = await import('../public/js/analysis/skills.js');
+  assert.equal(parseAssessment(tabs()).skills, null);
+  // Google returns the first tab for an unknown tab name, which must count as missing.
+  assert.equal(parseAssessment({ ...tabs(), skills: tabs().organisation }).skills, null);
+
+  const withSkills = {
+    ...tabs(),
+    skills: parseCsv('Skill,Team,Current,Needed,People\nKubernetes,Platform,3,3,1\nKubernetes,Web,1,2,0\nSecurity,Platform,1,3,2\nSecurity,Web,2,2,\nDesign,Web,4,2,3\n'),
+  };
+  const skills = parseAssessment(withSkills).skills;
+  assert.equal(skills.rows.length, 5);
+
+  const result = analyseSkills(skills);
+  assert.deepEqual(result.teams, ['Platform', 'Web']);
+  // Security has the largest gap (2), then Kubernetes (1), then Design (0).
+  assert.deepEqual(result.skills.map((s) => [s.name, s.gap]), [['Security', 2], ['Kubernetes', 1], ['Design', 0]]);
+  assert.equal(result.totalGap, 3);
+  assert.equal(result.gapCount, 2);
+  // Kubernetes: 1 + 0 people is a single point of failure. Security has an unknown value, so no total.
+  assert.deepEqual(result.singlePoints, ['Kubernetes']);
+  assert.equal(result.skills.find((s) => s.name === 'Security').people, null);
+  assert.equal(result.skills.find((s) => s.name === 'Design').cells.get('Web').gap, 0);
+});
+
+test('skills: invalid levels and limits are reported with tab and row', () => {
+  const bad = { ...tabs(), skills: parseCsv('Skill,Team,Current,Needed\nA,T,5,2\n') };
+  assert.throws(() => parseAssessment(bad), /Tab "Skills", row 2: "Current" must be between 0 and 4, but is 5/);
+  const rows = Array.from({ length: 21 }, (_, i) => `S${i},T,1,1`).join('\n');
+  assert.throws(() => parseAssessment({ ...tabs(), skills: parseCsv(`Skill,Team,Current,Needed\n${rows}\n`) }), /names 21 skills, but the map shows at most 20/);
+});
