@@ -151,7 +151,7 @@ export function renderSkills(model) {
 
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
-  const layout = h('div', { class: `split${result.teams.length > 6 ? ' split-wide' : ''}` }, chartArea, side);
+  const layout = h('div', { class: 'split' }, chartArea, side);
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');
   const show = (id) => {

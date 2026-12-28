@@ -8,7 +8,19 @@ export const DEFAULT_WAIT_TYPES = {
 };
 
 // How much the diagrams can show without overlap. The sheets are limited to these sizes as well.
-export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20, skillRows: 150, skills: 20, skillTeams: 12, touchpoints: 30 };
+export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20, skillRows: 150, skills: 20, skillTeams: 12, touchpoints: 30, domainRows: 20 };
+
+// The Cynefin domains, the approach that each one calls for and what that means for a decision, as described in the course.
+export const CYNEFIN_DOMAINS = {
+  Clear: { approach: 'Sense, categorise, respond', description: 'Cause and effect are obvious. Follow the established practice and delegate to a trained operator.' },
+  Complicated: { approach: 'Sense, analyse, respond', description: 'Cause and effect need analysis. Ask experts, and add a review that challenges them.' },
+  Complex: { approach: 'Run safe-to-fail experiments, sense, respond', description: 'Cause and effect only show in hindsight. Experiment first, because analysis does not reveal the answer.' },
+  Chaotic: { approach: 'Act, sense, respond', description: 'No cause and effect can be seen. Act at once to stabilise the situation before anything else.' },
+  Confused: { approach: 'Gather information, then choose a domain', description: 'It is unclear which domain applies. Diagnose before deciding.' },
+};
+
+// A decision gate in these domains is flagged.
+export const FLAGGED_DOMAINS = ['Complex', 'Chaotic'];
 
 // The formats of an alignment cadence and what they are for, as described in the course.
 export const CADENCE_FORMATS = {

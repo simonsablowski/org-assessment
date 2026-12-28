@@ -157,3 +157,30 @@ test('cadences: invalid format, tier, interval and step are reported with tab an
   const rows = Array.from({ length: 31 }, (_, i) => `T${i},Written update,7,,`).join('\n');
   assert.throws(() => parseAssessment(base(rows)), /has 31 touchpoints, but the chart shows at most 30/);
 });
+
+test('domains: the optional tab is parsed and decision gates in complex or chaotic domains are flagged', async () => {
+  const { analyseDomains } = await import('../public/js/analysis/domains.js');
+  assert.equal(parseAssessment(tabs()).domains, null);
+  assert.equal(parseAssessment({ ...tabs(), domains: tabs().organisation }).domains, null);
+
+  const waitTime = parseCsv('Step,Working,Waiting,Wait type\nTriage,0.5,4,Decision gate\nReview,1,3,Decision gate\nRelease,0.5,2,Queue\n');
+  const withDomains = { ...tabs(), waitTime, domains: parseCsv('Step,Domain,Note\ntriage,complex,Unclear problem\nReview,Clear,\n') };
+  const assessment = parseAssessment(withDomains);
+  assert.deepEqual(assessment.domains.rows.map((r) => [r.step, r.domain]), [['Triage', 'Complex'], ['Review', 'Clear']]);
+
+  const result = analyseDomains(assessment.domains, assessment.waitTime);
+  const byName = Object.fromEntries(result.domains.map((d) => [d.domain, d]));
+  assert.equal(byName.Complex.steps.length, 1);
+  assert.equal(byName.Unclassified.steps.length, assessment.waitTime.steps.length - 2);
+  assert.equal(result.classified, 2);
+  // Triage is a decision gate in the complex domain. Review is a gate in the clear domain, which is not flagged.
+  assert.deepEqual(result.flagged.map((f) => [f.step, f.domain, f.waiting]), [['Triage', 'Complex', 4]]);
+  assert.equal(result.flaggedWaiting, 4);
+});
+
+test('domains: unknown steps, domains and duplicates are reported with tab and row', () => {
+  const base = (rows) => ({ ...tabs(), domains: parseCsv(`Step,Domain\n${rows}\n`) });
+  assert.throws(() => parseAssessment(base('Deploy,Complex')), /Tab "Domains", row 2: "Step" must be a step of the tab "Wait time", but is "Deploy"/);
+  assert.throws(() => parseAssessment(base('Triage,Simple')), /"Domain" must be Clear, Complicated, Complex, Chaotic, Confused, but is "Simple"/);
+  assert.throws(() => parseAssessment(base('Triage,Complex\nTriage,Clear')), /Tab "Domains", row 3: The step "Triage" is listed twice/);
+});

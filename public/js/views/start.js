@@ -7,6 +7,7 @@ const FORMAT = [
   ['Teams and dependencies', 'Team, Depends on, Type, Frequency, Risk', 'One row per dependency. Type is Technical, Approval or Knowledge. Leave "Depends on" empty for a team without dependencies.'],
   ['Skills (optional)', 'Skill, Team, Current, Needed, People', 'One row per skill and team. Current and needed level from 0 (none) to 4: 1 knows the theory, 2 some experience, 3 can work autonomously, 4 can mentor others. People is optional: the number of people in the team who have the skill.'],
   ['Cadences (optional)', 'Touchpoint, Format, Interval, Tier, Participants, Purpose, Wait time step', 'One row per touchpoint of the alignment cadence. Format is Written update, Review meeting, Working session or Informal touchpoint. Interval is in days. Tier is empty or from 1 to 3. Wait time step is empty or the name of a step in the tab Wait time that waits for this touchpoint.'],
+  ['Domains (optional)', 'Step, Domain, Note', 'One row per step that has a Cynefin domain. Step is a step of the Wait time tab, domain is Clear, Complicated, Complex, Chaotic or Confused. Decision gates in the complex or chaotic domain are flagged on the wait time page. At most 20 rows.'],
   ['Stakeholders', 'Stakeholder, Influence, Dependency, Alignment, Communication intensity', 'Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3.'],
 ];
 

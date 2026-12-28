@@ -44,7 +44,7 @@ export function renderDependencies(model) {
     y: pad.y + (t.position.y / 100) * (height - 2 * pad.y),
   }]));
 
-  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', 'data-export-name': 'dependencies', style: `min-width:${Math.min(Math.round(width), 760)}px` });
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', 'data-export-name': 'dependencies', style: `min-width:${Math.min(Math.round(width), 760)}px;max-width:${Math.round(width)}px` });
   svg.append(s('defs', {},
     s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' },
       s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
@@ -156,7 +156,6 @@ export function renderDependencies(model) {
     description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
     side.replaceChildren(mode.legend, calc, total, teamsPanel);
-    layout.classList.toggle('split-wide', mode.wide);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
   for (const mode of modes) {

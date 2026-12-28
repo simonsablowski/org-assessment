@@ -2,6 +2,8 @@ import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead } from './page.js';
+import { analyseDomains } from '../analysis/domains.js';
+import { renderDomainChart, renderDomainLegend } from './domains.js';
 
 const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
 const WAIT_NEUTRAL = '#e6e6e6';
@@ -22,7 +24,7 @@ function renderChart(model, result, mode) {
   const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_NEUTRAL);
 
   const rows = { step: 10, working: 86, waiting: 132, timeline: 190 };
-  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: width > 960 ? `min-width:${width}px` : null });
+  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: width > 960 ? `min-width:${width}px;max-width:${width}px` : `max-width:${width}px` });
 
   for (const [label, y] of [['Step', rows.step + 30], ['Working', rows.working + 20], ['Waiting', rows.waiting + 20], ['Timeline', rows.timeline + 16]]) {
     svg.append(s('text', { x: 0, y, class: 'row-label' }, label));
@@ -64,6 +66,8 @@ const MODES = [
   { id: 'overview', label: 'Work and wait', description: 'Every step is split into time spent working and time spent waiting.' },
   { id: 'types', label: 'Wait types', description: 'Every wait is categorised as cadence, decision gate or queue.' },
 ];
+
+const DOMAIN_MODE = { id: 'domains', label: 'Domains', description: 'Every step has a Cynefin domain, and decision gates in the complex or chaotic domain are flagged.' };
 
 function renderOverviewCards(result) {
   return h('div', { class: 'cards cards-4' },
@@ -112,29 +116,36 @@ function renderLegend(model, result, mode) {
         h('td', {}, type === UNCATEGORISED ? 'A wait without a type in the sheet.' : `Waiting ${model.waitTypes[type].hint}.`))))))];
 }
 
-export function renderWaitTime(model) {
+export function renderWaitTime(model, domains = null) {
   const result = analyseWaitTime(model);
+  const domainResult = domains ? analyseDomains(domains, model) : null;
+  const modes = domains ? [...MODES, DOMAIN_MODE] : MODES;
   const chartArea = h('div', { class: 'chart-scroll' });
   const cards = h('div', {});
   const side = h('div', { class: 'side' });
-  // The chart is at least 960 px wide, so the legend boxes sit below it.
-  const body = h('div', { class: 'split split-wide' }, chartArea, cards, side);
+  const body = h('div', { class: 'split' }, h('div', {}, chartArea, cards), side);
   const description = h('p', { class: 'muted' });
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
 
   const show = (mode) => {
-    description.textContent = MODES.find((m) => m.id === mode).description;
+    description.textContent = modes.find((m) => m.id === mode).description;
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    if (mode === 'domains') {
+      chartArea.replaceChildren(renderDomainChart(domainResult, model.waitTypes));
+      cards.replaceChildren();
+      side.replaceChildren(...renderDomainLegend(domainResult, model.waitTypes));
+      return;
+    }
     chartArea.replaceChildren(renderChart(model, result, mode));
     cards.replaceChildren(mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
     side.replaceChildren(...renderLegend(model, result, mode));
   };
 
-  for (const mode of MODES) {
+  for (const mode of modes) {
     const button = h('button', { type: 'button', 'data-mode': mode.id }, mode.label);
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
   }
-  show(MODES[0].id);
+  show(modes[0].id);
   return h('section', {}, pageHead('Wait time analysis', body), toggle, description, body);
 }

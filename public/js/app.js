@@ -8,7 +8,7 @@ import { renderSkills } from './views/skills.js';
 import { renderCadences } from './views/cadences.js';
 
 const routes = [
-  { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
+  { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime, d.domains) },
   { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.teamDependencies) },
   { path: 'stakeholders', label: 'Stakeholder analysis', render: (d) => renderStakeholders(d.stakeholderMap) },
   { path: 'skills', label: 'Skills analysis', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
