@@ -2,10 +2,13 @@ import { s } from '../dom.js';
 import { buildMatrix } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
 
-const CELL = 44;
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
 const TOTAL_WIDTH = 56;
+// The cells grow while there are few teams, so that the matrix uses the space of the page (text sizes stay the same).
+const TARGET_WIDTH = 920;
+const MIN_CELL = 48;
+const MAX_CELL = 96;
 const TEAL = '#0f5f6e';
 const ALERT = '#a8322a';
 
@@ -14,6 +17,7 @@ const ALERT = '#a8322a';
 export function renderMatrix(result) {
   const matrix = buildMatrix(result);
   const n = matrix.teams.length;
+  const CELL = Math.max(MIN_CELL, Math.min(MAX_CELL, Math.floor((TARGET_WIDTH - LABEL_WIDTH - TOTAL_WIDTH) / n)));
   const gridX = LABEL_WIDTH;
   const gridY = HEADER_HEIGHT;
   const width = gridX + n * CELL + TOTAL_WIDTH + 8;
@@ -36,7 +40,7 @@ export function renderMatrix(result) {
   const framed = [];
   matrix.teams.forEach((team, row) => {
     const y = gridY + row * CELL;
-    svg.append(fittedText(team.name, { x: gridX - 10, y: y + CELL / 2, maxWidth: LABEL_WIDTH - 16, maxLines: 2, lineHeight: 15, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }));
+    svg.append(fittedText(team.name, { x: 0, y: y + CELL / 2, maxWidth: LABEL_WIDTH - 16, maxLines: 2, lineHeight: 15, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'start' }));
 
     matrix.cells[row].forEach((cell, column) => {
       const x = gridX + column * CELL;
@@ -69,7 +73,7 @@ export function renderMatrix(result) {
 
   // Totals below the columns: how much the other teams need from this team.
   const totalsY = gridY + n * CELL;
-  svg.append(s('text', { x: gridX - 10, y: totalsY + CELL / 2, 'text-anchor': 'end', 'dominant-baseline': 'central', class: 'row-label' }, 'Needed by others'));
+  svg.append(s('text', { x: 0, y: totalsY + CELL / 2, 'dominant-baseline': 'central', class: 'row-label' }, 'Needed by others'));
   matrix.columnTotals.forEach((value, column) => {
     svg.append(s('text', { x: gridX + column * CELL + CELL / 2, y: totalsY + CELL / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, value));
   });
