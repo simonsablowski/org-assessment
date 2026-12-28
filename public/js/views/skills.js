@@ -110,7 +110,7 @@ export function renderSkills(model) {
     {
       id: 'current', label: 'Current', description: 'The filled quarters of each circle show the level that a team has in a skill today.',
       chart: renderChart(result, 'current'),
-      cards: h('div', { class: 'cards cards-4' }, box('Single points of failure', result.singlePoints.length)),
+      cards: h('div', { class: 'cards cards-2' }, box('Single points of failure', result.singlePoints.length)),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },

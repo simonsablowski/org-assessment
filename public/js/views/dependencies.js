@@ -129,7 +129,7 @@ export function renderDependencies(model) {
     h('thead', {}, h('tr', {}, ...['Team', 'Outgoing', 'Incoming', 'Total'].map((t) => h('th', {}, t)))),
     h('tbody', {}, ...result.teams.map((t) => h('tr', {}, h('td', {}, t.name), h('td', {}, t.outgoing), h('td', {}, t.incoming), h('td', {}, h('strong', {}, t.total))))),
   );
-  const teamsPanel = h('div', { class: 'panel' }, h('h3', {}, 'Cost by team'), table,
+  const teamsPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Cost by team'), table,
     h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
 
   // The matrix shows the same data as a grid. Its chart and legend replace the diagram when the view is switched.
@@ -145,7 +145,7 @@ export function renderDependencies(model) {
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
   const layout = h('div', { class: 'split' });
-  const chartStack = h('div', { class: 'chart-stack' }, chartArea, total);
+  const chartStack = h('div', { class: 'chart-stack' }, chartArea, total, teamsPanel);
   const modes = [
     { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on, and its label shows frequency times risk.' },
     { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
@@ -156,7 +156,7 @@ export function renderDependencies(model) {
     const mode = modes.find((m) => m.id === id);
     description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
-    side.replaceChildren(mode.legend, calc, teamsPanel);
+    side.replaceChildren(mode.legend, calc);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
   for (const mode of modes) {

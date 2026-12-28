@@ -22,6 +22,7 @@ const routes = [
 
 const nav = document.querySelector('#nav');
 const main = document.querySelector('#view');
+for (const element of document.querySelectorAll('[data-icon]')) element.prepend(icon(element.dataset.icon));
 const versionLink = document.querySelector('#version');
 versionLink.textContent = `v${VERSION}`;
 versionLink.href = REPOSITORY;
