@@ -36,7 +36,6 @@ small { font-size: var(--fs-s); }
 .sidebar-foot { display: flex; flex-direction: column; gap: var(--s2); margin-top: auto; padding: var(--s4) 0 0 var(--s3); font-size: var(--fs-s); color: var(--muted); }
 .sidebar-foot a { text-decoration: none; font-weight: 600; }
 .sidebar-foot a:hover { text-decoration: underline; }
-.sidebar-foot .version { white-space: nowrap; margin-left: var(--s1); font-weight: 400; color: var(--muted); }
 .brand { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); padding: 0 var(--s2) var(--s4); }
 .brand h1 { margin: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 nav { display: flex; flex-direction: column; gap: var(--s1); }

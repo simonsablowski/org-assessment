@@ -25,7 +25,7 @@ const main = document.querySelector('#view');
 for (const element of document.querySelectorAll('[data-icon]')) element.prepend(icon(element.dataset.icon));
 const versionLink = document.querySelector('#version');
 versionLink.textContent = `v${VERSION}`;
-versionLink.href = REPOSITORY;
+document.querySelector('#version-link').href = REPOSITORY;
 
 // Every chart that a view puts on the page is cropped to its content. It is cropped again when the fonts have loaded,
 // because the width of the text changes then.
