@@ -123,7 +123,8 @@ export function renderStakeholders(model) {
     h('ul', { class: 'steps' },
       h('li', {}, 'Score = influence + dependency + alignment risk.'),
       h('li', {}, 'Alignment risk = 6 minus alignment.'),
-      h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)),
+      h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
+  const tierTable = () => h('div', { class: 'table-box' }, h('h3', {}, 'Scores'),
     h('table', { class: 'table' },
       h('thead', {}, h('tr', {}, ...['Tier', 'Stakeholder', 'Infl.', 'Dep.', 'Risk', 'Score'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...result.stakeholders.map((p) => h('tr', {},
@@ -141,14 +142,16 @@ export function renderStakeholders(model) {
     { id: 'tiers', label: 'Tiers', description: 'Every stakeholder is placed in its tier, which is calculated from influence, dependency and alignment risk.', chart: renderTiers(result), side: [tiersHow, tierPanel] },
   ];
   const chartArea = h('div', { class: 'chart-scroll' });
+  const below = h('div', {});
   const side = h('div', { class: 'side' });
-  const layout = h('div', { class: 'split' }, chartArea, side);
+  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, below), side);
   const description = describe('');
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
     description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
+    below.replaceChildren(tierTable());
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };

@@ -25,9 +25,9 @@ function pie(cx, cy, level, radius = RADIUS) {
     parts.push(s('path', { d: `M ${cx} ${cy} L ${cx} ${cy - radius} A ${radius} ${radius} 0 ${level > 2 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: MET }));
   }
   parts.push(
-    s('line', { x1: cx - radius, y1: cy, x2: cx + radius, y2: cy, stroke: INK, 'stroke-width': 0.9 }),
-    s('line', { x1: cx, y1: cy - radius, x2: cx, y2: cy + radius, stroke: INK, 'stroke-width': 0.9 }),
-    s('circle', { cx, cy, r: radius, fill: 'none', stroke: INK, 'stroke-width': 1.3 }),
+    s('line', { x1: cx - radius, y1: cy, x2: cx + radius, y2: cy, stroke: INK, 'stroke-width': 0.7 }),
+    s('line', { x1: cx, y1: cy - radius, x2: cx, y2: cy + radius, stroke: INK, 'stroke-width': 0.7 }),
+    s('circle', { cx, cy, r: radius, fill: 'none', stroke: INK, 'stroke-width': 1 }),
   );
   return parts;
 }
@@ -100,7 +100,8 @@ export function renderSkills(model) {
     h('table', { class: 'table' },
       h('thead', {}, h('tr', {}, ...['Level', '', 'Meaning'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, pieIcon(i)), h('td', {}, h('strong', {}, name)))))));
-  const single = panel('Single points of failure', h('div', { class: 'big-number' }, result.singlePoints.length),
+  const box = (label, value) => h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
+  const single = panel('Single points of failure',
     h('p', { class: 'muted' }, result.singlePoints.length > 0
       ? `Skills that only one person in a team has: ${result.singlePoints.map((p) => `${p.skill} (${p.team})`).join(', ')}.`
       : 'No team depends on one person for a skill.'));
@@ -109,6 +110,7 @@ export function renderSkills(model) {
     {
       id: 'current', label: 'Current', description: 'The filled quarters of each circle show the level that a team has in a skill today.',
       chart: renderChart(result, 'current'),
+      cards: h('div', { class: 'cards cards-4' }, box('Single points of failure', result.singlePoints.length)),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
@@ -134,16 +136,17 @@ export function renderSkills(model) {
     {
       id: 'gaps', label: 'Gaps', description: 'Every cell shows by how many levels a team is below the level it needs.',
       chart: renderChart(result, 'gaps'),
+      cards: h('div', { class: 'cards cards-3' }, box('Gaps', result.gapCount), box('Total gap', result.totalGap), box('Single points of failure', result.singlePoints.length)),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
             h('li', {}, 'The gap is the needed level minus the current level.'),
             h('li', {}, 'Red means the team is below the level it needs. The darker, the larger the gap.'),
             h('li', {}, 'Teal means the need is met. A team above the needed level has no gap.'),
-            h('li', {}, 'The last column adds up the gaps of a skill.'))),
+            h('li', {}, 'The last column adds up the gaps of a skill.'),
+            h('li', {}, 'Gaps counts the combinations of skill and team below the needed level.'),
+            h('li', {}, 'Total gap is the sum of all gaps, in levels.'))),
         levels,
-        panel('Gaps', h('div', { class: 'big-number' }, result.gapCount), h('p', { class: 'muted' }, 'Combinations of skill and team below the needed level.')),
-        panel('Total gap', h('div', { class: 'big-number' }, result.totalGap), h('p', { class: 'muted' }, 'The sum of all gaps, in levels.')),
         single,
       ],
     },
@@ -151,13 +154,15 @@ export function renderSkills(model) {
 
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
-  const layout = h('div', { class: 'split' }, chartArea, side);
+  const cards = h('div', {});
+  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, cards), side);
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
     description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
+    cards.replaceChildren(...(mode.cards ? [mode.cards] : []));
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };

@@ -52,11 +52,11 @@ function renderRhythm(result) {
     if (t.days.length > 30) {
       // Touchpoints that take place almost every day would only draw a smear of circles, so they are shown as a bar.
       svg.append(s('g', {}, s('title', {}, details),
-        s('rect', { x: axisX + 2, y: y + rowH / 2 - 8, width: weeks * weekW - 4, height: 16, rx: 8, fill: FORMAT_COLOURS[t.format], stroke: INK, 'stroke-width': 1.5 }),
+        s('rect', { x: axisX + 2, y: y + rowH / 2 - 8, width: weeks * weekW - 4, height: 16, rx: 8, fill: FORMAT_COLOURS[t.format], stroke: INK, 'stroke-width': 1 }),
         s('text', { x: axisX + (weeks * weekW) / 2, y: y + rowH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'row-label', fill: INK }, t.interval === 1 ? 'every day' : `every ${plural(t.interval, 'day')}`)));
     }
     for (const day of t.days.length > 30 ? [] : t.days) {
-      svg.append(s('g', {}, s('title', {}, details), s('circle', { cx: dayX(day), cy: y + rowH / 2, r: 7.5, fill: FORMAT_COLOURS[t.format], stroke: INK, 'stroke-width': 1.5 })));
+      svg.append(s('g', {}, s('title', {}, details), s('circle', { cx: dayX(day), cy: y + rowH / 2, r: 7.5, fill: FORMAT_COLOURS[t.format], stroke: INK, 'stroke-width': 1 })));
     }
     if (t.days.length === 0) svg.append(s('text', { x: axisX + 8, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label' }, `Every ${plural(t.interval, 'day')}`));
   });

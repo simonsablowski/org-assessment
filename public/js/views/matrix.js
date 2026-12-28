@@ -6,9 +6,9 @@ const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
 const TOTAL_WIDTH = 56;
 // The cells grow while there are few teams, so that the matrix uses the space of the page (text sizes stay the same).
-const TARGET_WIDTH = 920;
-const MIN_CELL = 48;
-const MAX_CELL = 96;
+const TARGET_WIDTH = 760;
+const MIN_CELL = 44;
+const MAX_CELL = 64;
 const TEAL = '#0f5f6e';
 const ALERT = '#a8322a';
 

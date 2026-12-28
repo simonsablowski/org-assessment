@@ -118,7 +118,7 @@ function legend(result, mode) {
       h('tbody', {}, ...result.flagged.map((d) => h('tr', {},
         h('td', {}, h('strong', {}, d.decision)),
         h('td', {}, d.domain),
-        h('td', {}, days(d.waiting)))))));
+        h('td', { style: 'white-space:nowrap' }, days(d.waiting)))))));
 
 
   const domains = panel('Domains', ...Object.entries(CYNEFIN_DOMAINS).map(([name, domain]) => h('div', { class: 'domain-entry' },
