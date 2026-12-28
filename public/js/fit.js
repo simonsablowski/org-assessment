@@ -16,6 +16,8 @@ export function fitChart(svg) {
   svg.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
 
   svg.style.minWidth = svg.style.maxWidth = `${Math.round(width)}px`;
+  // The boxes below the chart (if any) are as wide as the chart.
+  svg.closest('.chart-stack')?.style.setProperty('--chart-width', `${Math.round(width)}px`);
 }
 
 export const fitCharts = (root) => root.querySelectorAll('svg.chart').forEach(fitChart);

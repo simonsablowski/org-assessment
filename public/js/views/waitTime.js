@@ -118,7 +118,7 @@ export function renderWaitTime(model) {
   const chartArea = h('div', { class: 'chart-scroll' });
   const cards = h('div', {});
   const side = h('div', { class: 'side' });
-  const body = h('div', { class: 'split' }, h('div', {}, chartArea, cards), side);
+  const body = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, cards), side);
   const description = h('p', { class: 'muted' });
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
 

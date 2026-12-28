@@ -164,3 +164,6 @@ main { width: 100%; container-type: inline-size; padding: var(--s4) var(--s5) va
 section > p.muted { margin: 0 0 var(--s4); }
 .domain-entry { margin-bottom: var(--s2); }
 .domain-entry p { margin: 0; }
+
+/* The boxes below a chart are as wide as the chart. */
+.chart-stack { max-width: var(--chart-width, 100%); }
