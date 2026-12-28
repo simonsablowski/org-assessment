@@ -8,7 +8,7 @@ export const DEFAULT_WAIT_TYPES = {
 };
 
 // How much the diagrams can show without overlap. The sheets are limited to these sizes as well.
-export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20, skillRows: 150, skills: 20, skillTeams: 12, touchpoints: 30, domainRows: 20 };
+export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20, skillRows: 150, skills: 20, skillTeams: 12, touchpoints: 30, decisions: 20 };
 
 // The Cynefin domains, the approach that each one calls for and what that means for a decision, as described in the course.
 export const CYNEFIN_DOMAINS = {

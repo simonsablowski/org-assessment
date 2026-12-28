@@ -22,7 +22,7 @@ export const TABS = {
 };
 
 // Tabs that a sheet may leave out. Sheets made before the tab existed keep working.
-export const OPTIONAL_TABS = { skills: 'Skills', cadences: 'Cadences', domains: 'Domains' };
+export const OPTIONAL_TABS = { skills: 'Skills', cadences: 'Cadences', decisions: 'Decisions' };
 
 export class SheetError extends Error {}
 
@@ -246,29 +246,29 @@ function parseCadences(rows, waitTime) {
   return { formats, rows: parsed };
 }
 
-// The Domains tab is optional as well. Each row assigns a Cynefin domain to a step of the Wait time tab.
-function parseDomains(rows, waitTime) {
-  if (!rows || !(rows[0] ?? []).map(normalise).includes('domain')) return null;
-  const tab = OPTIONAL_TABS.domains;
+// The Decisions tab is optional as well. It describes one piece of work: each row is a decision that the work needs during
+// its lifetime, in order, with its Cynefin domain, its wait in days and the approval gates that it passes.
+function parseDecisions(rows) {
+  if (!rows || !(rows[0] ?? []).map(normalise).includes('decision')) return null;
+  const tab = OPTIONAL_TABS.decisions;
   const table = readTable(rows, tab, {
-    step: { header: 'step' },
+    decision: { header: 'decision' },
     domain: { header: 'domain' },
+    waiting: { header: 'waiting' },
+    approvals: { header: 'approvals', required: false },
     note: { header: 'note', required: false },
   });
   if (table.length === 0) return null;
-  if (table.length > LIMITS.domainRows) throw new SheetError(`The tab "${tab}" has ${table.length} rows, but the analysis shows at most ${LIMITS.domainRows}.`);
+  if (table.length > LIMITS.decisions) throw new SheetError(`The tab "${tab}" has ${table.length} decisions, but the chart shows at most ${LIMITS.decisions}.`);
 
   const names = Object.keys(CYNEFIN_DOMAINS);
-  const stepNames = new Map(waitTime.steps.map((step) => [normalise(step.name), step.name]));
-  const seen = new Set();
   const parsed = table.map(({ row, values }) => {
-    const step = stepNames.get(normalise(values.step));
-    if (!step) throw new SheetError(`Tab "${tab}", row ${row}: "Step" must be a step of the tab "${TABS.waitTime}", but is "${values.step}".`);
-    if (seen.has(step)) throw new SheetError(`Tab "${tab}", row ${row}: The step "${step}" is listed twice.`);
-    seen.add(step);
+    if (values.decision === '') throw new SheetError(`Tab "${tab}", row ${row}: "Decision" is empty.`);
     const domain = names.find((name) => normalise(name) === normalise(values.domain));
     if (!domain) throw new SheetError(`Tab "${tab}", row ${row}: "Domain" must be ${names.join(', ')}, but is "${values.domain}".`);
-    return { row, step, domain, note: values.note };
+    const approvals = values.approvals === '' ? 0 : toNumber(values.approvals, tab, row, 'Approvals', { min: 0, max: 5 });
+    if (!Number.isInteger(approvals)) throw new SheetError(`Tab "${tab}", row ${row}: "Approvals" must be a whole number, but is "${values.approvals}".`);
+    return { row, decision: values.decision, domain, waiting: toNumber(values.waiting, tab, row, 'Waiting', { min: 0 }), approvals, note: values.note };
   });
   return { rows: parsed };
 }
@@ -283,6 +283,6 @@ export function parseAssessment(tabs) {
     stakeholderMap: parseStakeholders(tabs.stakeholders, initiative),
     skills: parseSkills(tabs.skills),
     cadences: parseCadences(tabs.cadences, waitTime),
-    domains: parseDomains(tabs.domains, waitTime),
+    decisions: parseDecisions(tabs.decisions),
   };
 }

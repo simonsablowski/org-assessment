@@ -6,12 +6,14 @@ import { renderDependencies } from './views/dependencies.js';
 import { renderStakeholders } from './views/stakeholders.js';
 import { renderSkills } from './views/skills.js';
 import { renderCadences } from './views/cadences.js';
+import { renderDecisions } from './views/decisions.js';
 
 const routes = [
-  { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime, d.domains) },
+  { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
   { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.teamDependencies) },
   { path: 'stakeholders', label: 'Stakeholder analysis', render: (d) => renderStakeholders(d.stakeholderMap) },
   { path: 'skills', label: 'Skills analysis', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
+  { path: 'decisions', label: 'Decision analysis', render: (d) => renderDecisions(d.decisions), available: (d) => d.decisions !== null },
   { path: 'cadences', label: 'Cadence analysis', render: (d) => renderCadences(d.cadences, d.waitTime), available: (d) => d.cadences !== null },
 ];
 

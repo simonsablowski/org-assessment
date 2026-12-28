@@ -2,8 +2,6 @@ import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead } from './page.js';
-import { analyseDomains } from '../analysis/domains.js';
-import { renderDomainChart, renderDomainLegend } from './domains.js';
 
 const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
 const WAIT_NEUTRAL = '#e6e6e6';
@@ -67,8 +65,6 @@ const MODES = [
   { id: 'types', label: 'Wait types', description: 'Every wait is categorised as cadence, decision gate or queue.' },
 ];
 
-const DOMAIN_MODE = { id: 'domains', label: 'Domains', description: 'Every step has a Cynefin domain, and decision gates in the complex or chaotic domain are flagged.' };
-
 function renderOverviewCards(result) {
   return h('div', { class: 'cards cards-4' },
     card('Waiting', days(result.waiting), { class: 'card neutral' }),
@@ -116,10 +112,9 @@ function renderLegend(model, result, mode) {
         h('td', {}, type === UNCATEGORISED ? 'A wait without a type in the sheet.' : `Waiting ${model.waitTypes[type].hint}.`))))))];
 }
 
-export function renderWaitTime(model, domains = null) {
+export function renderWaitTime(model) {
   const result = analyseWaitTime(model);
-  const domainResult = domains ? analyseDomains(domains, model) : null;
-  const modes = domains ? [...MODES, DOMAIN_MODE] : MODES;
+  const modes = MODES;
   const chartArea = h('div', { class: 'chart-scroll' });
   const cards = h('div', {});
   const side = h('div', { class: 'side' });
@@ -130,12 +125,6 @@ export function renderWaitTime(model, domains = null) {
   const show = (mode) => {
     description.textContent = modes.find((m) => m.id === mode).description;
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    if (mode === 'domains') {
-      chartArea.replaceChildren(renderDomainChart(domainResult, model.waitTypes));
-      cards.replaceChildren();
-      side.replaceChildren(...renderDomainLegend(domainResult, model.waitTypes));
-      return;
-    }
     chartArea.replaceChildren(renderChart(model, result, mode));
     cards.replaceChildren(mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
     side.replaceChildren(...renderLegend(model, result, mode));

@@ -1,0 +1,161 @@
+import { h, s, days } from '../dom.js';
+import { CYNEFIN_DOMAINS } from '../defaults.js';
+import { analyseDecisions } from '../analysis/decisions.js';
+import { pageHead, describe } from './page.js';
+
+const DOMAIN_COLOURS = { Clear: '#dcefd5', Complicated: '#d6e9f8', Complex: '#fbecbd', Chaotic: '#fbd5d5', Confused: '#e6e6e6' };
+const DOMAIN_STROKES = { Clear: '#9cc58f', Complicated: '#86b4dc', Complex: '#d9b95a', Chaotic: '#d98a8a', Confused: '#b0b0b0' };
+const RED = '#a8322a';
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+// Splits a long label into at most two lines.
+function wrap(text, max = 34) {
+  const lines = [''];
+  for (const word of text.split(' ')) {
+    const last = lines.length - 1;
+    if (lines[last] === '' || (lines[last] + ' ' + word).length <= max) lines[last] = lines[last] === '' ? word : lines[last] + ' ' + word;
+    else if (lines.length < 2) lines.push(word);
+    else lines[last] += ' ' + word;
+  }
+  if (lines[1] && lines[1].length > max + 4) lines[1] = lines[1].slice(0, max + 3) + '…';
+  return lines;
+}
+
+// A "nice" distance between the day labels of the axis.
+function tickStep(total) {
+  for (const step of [1, 2, 5, 10, 20, 50, 100]) if (total / step <= 10) return step;
+  return 200;
+}
+
+// One row per decision in the order of the lifetime of the work. A bar starts when the previous decision was made.
+function renderSequence(result) {
+  const labelW = 250;
+  const width = 800;
+  const barX = labelW + 8;
+  const barW = width - barX - 130;
+  const rowH = 36;
+  const top = 28;
+  const height = top + result.decisions.length * rowH + 8;
+  const total = Math.max(result.totalWaiting, 1);
+  const x = (day) => barX + (day / total) * barW;
+  const svg = s('svg', {
+    viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Decisions in sequence', class: 'chart',
+    'data-export-name': 'decisions-sequence', style: `min-width:640px;max-width:${width}px`,
+  });
+
+  const step = tickStep(total);
+  for (let day = 0; day <= total; day += step) {
+    svg.append(s('line', { x1: x(day), y1: top - 6, x2: x(day), y2: height - 8, stroke: '#e3e3e3' }));
+    svg.append(s('text', { x: x(day), y: top - 12, class: 'row-label', 'text-anchor': 'middle' }, String(day)));
+  }
+
+  result.decisions.forEach((decision, i) => {
+    const y = top + i * rowH;
+    const lines = wrap(decision.decision);
+    lines.forEach((line, n) => svg.append(s('text', { x: labelW, y: y + (lines.length === 1 ? 22 : 16 + n * 13), class: 'row-label', 'text-anchor': 'end' }, line)));
+    svg.append(s('rect', {
+      x: x(decision.start), y: y + 6, width: Math.max((decision.waiting / total) * barW, 2), height: 24, rx: 6,
+      fill: DOMAIN_COLOURS[decision.domain], stroke: decision.flagged ? RED : DOMAIN_STROKES[decision.domain], 'stroke-width': decision.flagged ? 2.5 : 1,
+    }));
+    const end = x(decision.start + decision.waiting);
+    const label = `${days(decision.waiting)}${decision.approvals > 0 ? `, ${plural(decision.approvals, 'approval')}` : ''}`;
+    svg.append(s('text', { x: end + 8, y: y + 22, class: 'row-label' }, label));
+  });
+  return svg;
+}
+
+// One row per domain with the total time that its decisions wait.
+function renderDomains(result) {
+  const labelW = 110;
+  const width = 800;
+  const barX = labelW + 8;
+  const barW = width - barX - 150;
+  const rowH = 48;
+  const max = Math.max(1, ...result.domains.map((d) => d.waiting));
+  const svg = s('svg', {
+    viewBox: `0 0 ${width} ${result.domains.length * rowH + 16}`, role: 'img', 'aria-label': 'Waiting time by Cynefin domain', class: 'chart',
+    'data-export-name': 'decisions-domains', style: `min-width:640px;max-width:${width}px`,
+  });
+  result.domains.forEach((item, i) => {
+    const y = 8 + i * rowH;
+    svg.append(s('text', { x: 0, y: y + 22, class: 'step-name' }, item.domain));
+    svg.append(s('rect', { x: barX, y: y + 6, width: barW, height: 28, rx: 6, fill: '#f4f7f8' }));
+    if (item.waiting > 0) {
+      svg.append(s('rect', {
+        x: barX, y: y + 6, width: (item.waiting / max) * barW, height: 28, rx: 6,
+        fill: DOMAIN_COLOURS[item.domain], stroke: item.flagged > 0 ? RED : DOMAIN_STROKES[item.domain], 'stroke-width': item.flagged > 0 ? 2.5 : 1,
+      }));
+    }
+    svg.append(s('text', { x: barX + barW + 12, y: y + 20, class: 'step-name' }, days(item.waiting)));
+    svg.append(s('text', { x: barX + barW + 12, y: y + 34, class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
+  });
+  return svg;
+}
+
+const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, title), ...content);
+const swatch = (domain) => h('span', { class: 'swatch', style: `background:${DOMAIN_COLOURS[domain]};border-color:${DOMAIN_STROKES[domain]}` });
+
+function legend(result, mode) {
+  const how = panel('How to read the chart', h('ul', { class: 'steps' },
+    ...[...(mode === 'sequence'
+      ? [
+        'A row is a decision that the work needs, in the order of its lifetime.',
+        'The bar starts when the previous decision was made, and its length is the time that the decision waits.',
+        'The colour of the bar shows the Cynefin domain of the decision.',
+      ]
+      : [
+        'A row is a Cynefin domain, and the bar is the total time that its decisions wait.',
+        'The label shows how many decisions the domain has and its share of the total waiting time.',
+      ]),
+    'A red outline marks a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
+
+  const flagged = panel('Decisions that do not fit',
+    h('div', { class: 'big-number' }, result.flagged.length),
+    h('p', { class: 'muted' }, result.flagged.length === 0
+      ? 'No complex or chaotic decision passes an approval gate.'
+      : `${days(result.flaggedWaiting)} of waiting in a domain that needs experiments or immediate action.`),
+    result.flagged.length > 0 && h('table', { class: 'table' },
+      h('tbody', {}, ...result.flagged.map((d) => h('tr', {},
+        h('td', {}, h('strong', {}, d.decision)),
+        h('td', {}, d.domain),
+        h('td', {}, days(d.waiting)))))));
+
+  const waiting = panel('Waiting for decisions',
+    h('div', { class: 'big-number' }, days(result.totalWaiting)),
+    h('p', { class: 'muted' }, `${plural(result.decisions.length, 'decision')} and ${plural(result.approvals, 'approval gate')} in the lifetime of the work.`));
+
+  const domains = panel('Domains', ...Object.entries(CYNEFIN_DOMAINS).map(([name, domain]) => h('div', { class: 'domain-entry' },
+    swatch(name), ' ', h('strong', {}, name), `: ${domain.approach}`,
+    h('p', { class: 'muted' }, domain.description))));
+
+  return [how, flagged, waiting, domains];
+}
+
+export function renderDecisions(model) {
+  const result = analyseDecisions(model);
+  const modes = [
+    { id: 'sequence', label: 'Sequence', description: 'Every decision that the work needs is shown in the order of its lifetime, with its Cynefin domain and its wait.', chart: () => renderSequence(result) },
+    { id: 'domains', label: 'Domains', description: 'The waiting time of all decisions is added up per Cynefin domain.', chart: () => renderDomains(result) },
+  ];
+  const chartArea = h('div', { class: 'chart-scroll' });
+  const side = h('div', { class: 'side' });
+  const layout = h('div', { class: 'split' }, chartArea, side);
+  const description = describe('');
+  const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+
+  const show = (id) => {
+    const mode = modes.find((m) => m.id === id);
+    description.textContent = mode.description;
+    chartArea.replaceChildren(mode.chart());
+    side.replaceChildren(...legend(result, id));
+    for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
+  };
+  for (const mode of modes) {
+    const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
+    button.addEventListener('click', () => show(mode.id));
+    toggle.append(button);
+  }
+  show('sequence');
+  return h('section', {}, pageHead('Decision analysis', layout), toggle, description, layout);
+}

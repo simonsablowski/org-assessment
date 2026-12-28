@@ -158,29 +158,37 @@ test('cadences: invalid format, tier, interval and step are reported with tab an
   assert.throws(() => parseAssessment(base(rows)), /has 31 touchpoints, but the chart shows at most 30/);
 });
 
-test('domains: the optional tab is parsed and decision gates in complex or chaotic domains are flagged', async () => {
-  const { analyseDomains } = await import('../public/js/analysis/domains.js');
-  assert.equal(parseAssessment(tabs()).domains, null);
-  assert.equal(parseAssessment({ ...tabs(), domains: tabs().organisation }).domains, null);
+test('decisions: the optional tab is parsed and complex or chaotic decisions with an approval gate are flagged', async () => {
+  const { analyseDecisions } = await import('../public/js/analysis/decisions.js');
+  assert.equal(parseAssessment(tabs()).decisions, null);
+  assert.equal(parseAssessment({ ...tabs(), decisions: tabs().organisation }).decisions, null);
 
-  const waitTime = parseCsv('Step,Working,Waiting,Wait type\nTriage,0.5,4,Decision gate\nReview,1,3,Decision gate\nRelease,0.5,2,Queue\n');
-  const withDomains = { ...tabs(), waitTime, domains: parseCsv('Step,Domain,Note\ntriage,complex,Unclear problem\nReview,Clear,\n') };
-  const assessment = parseAssessment(withDomains);
-  assert.deepEqual(assessment.domains.rows.map((r) => [r.step, r.domain]), [['Triage', 'Complex'], ['Review', 'Clear']]);
+  const withDecisions = {
+    ...tabs(),
+    decisions: parseCsv('Decision,Domain,Waiting (days),Approvals,Note\nPrioritise,complex,8,1,Steering\nChoose a design,Complicated,5,,\nApprove the spend,Clear,6,1,\nRoll back,Chaotic,1,0,\n'),
+  };
+  const assessment = parseAssessment(withDecisions);
+  assert.deepEqual(assessment.decisions.rows.map((r) => [r.decision, r.domain, r.waiting, r.approvals]), [['Prioritise', 'Complex', 8, 1], ['Choose a design', 'Complicated', 5, 0], ['Approve the spend', 'Clear', 6, 1], ['Roll back', 'Chaotic', 1, 0]]);
 
-  const result = analyseDomains(assessment.domains, assessment.waitTime);
-  const byName = Object.fromEntries(result.domains.map((d) => [d.domain, d]));
-  assert.equal(byName.Complex.steps.length, 1);
-  assert.equal(byName.Unclassified.steps.length, assessment.waitTime.steps.length - 2);
-  assert.equal(result.classified, 2);
-  // Triage is a decision gate in the complex domain. Review is a gate in the clear domain, which is not flagged.
-  assert.deepEqual(result.flagged.map((f) => [f.step, f.domain, f.waiting]), [['Triage', 'Complex', 4]]);
-  assert.equal(result.flaggedWaiting, 4);
+  const result = analyseDecisions(assessment.decisions);
+  assert.deepEqual(result.decisions.map((d) => d.start), [0, 8, 13, 19]);
+  assert.equal(result.totalWaiting, 20);
+  assert.equal(result.approvals, 2);
+  // Prioritise is complex and passes a gate. Approve the spend is clear and Roll back is chaotic without a gate.
+  assert.deepEqual(result.flagged.map((d) => d.decision), ['Prioritise']);
+  assert.equal(result.flaggedWaiting, 8);
+  const byDomain = Object.fromEntries(result.domains.map((d) => [d.domain, d]));
+  assert.equal(byDomain.Complex.waiting, 8);
+  assert.equal(byDomain.Confused.count, 0);
+  assert.equal(Math.round(byDomain.Clear.share * 100), 30);
 });
 
-test('domains: unknown steps, domains and duplicates are reported with tab and row', () => {
-  const base = (rows) => ({ ...tabs(), domains: parseCsv(`Step,Domain\n${rows}\n`) });
-  assert.throws(() => parseAssessment(base('Deploy,Complex')), /Tab "Domains", row 2: "Step" must be a step of the tab "Wait time", but is "Deploy"/);
-  assert.throws(() => parseAssessment(base('Triage,Simple')), /"Domain" must be Clear, Complicated, Complex, Chaotic, Confused, but is "Simple"/);
-  assert.throws(() => parseAssessment(base('Triage,Complex\nTriage,Clear')), /Tab "Domains", row 3: The step "Triage" is listed twice/);
+test('decisions: invalid domain, numbers and limits are reported with tab and row', () => {
+  const base = (rows) => ({ ...tabs(), decisions: parseCsv(`Decision,Domain,Waiting,Approvals\n${rows}\n`) });
+  assert.throws(() => parseAssessment(base('A,Simple,2,')), /Tab "Decisions", row 2: "Domain" must be Clear, Complicated, Complex, Chaotic, Confused, but is "Simple"/);
+  assert.throws(() => parseAssessment(base('A,Clear,-1,')), /"Waiting" must be/);
+  assert.throws(() => parseAssessment(base('A,Clear,2,1.5')), /"Approvals" must be a whole number/);
+  assert.throws(() => parseAssessment(base(',Clear,2,')), /Tab "Decisions", row 2: "Decision" is empty/);
+  const rows = Array.from({ length: 21 }, (_, n) => `D${n},Clear,1,`).join('\n');
+  assert.throws(() => parseAssessment(base(rows)), /has 21 decisions, but the chart shows at most 20/);
 });
