@@ -1,7 +1,7 @@
 import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
-import { exportButtons } from '../export.js';
+import { pageHead } from './page.js';
 
 const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
 const WAIT_NEUTRAL = '#e6e6e6';
@@ -89,16 +89,45 @@ function renderTypeCards(model, result) {
     }));
 }
 
+const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, title), ...content);
+
+// The boxes below the chart. The wait types only matter in the view that colours the waits.
+function renderLegend(model, result, mode) {
+  const how = panel('How to read the chart',
+    h('ul', { class: 'steps' },
+      h('li', {}, 'A column is a step of the process, in the order in which the work flows.'),
+      h('li', {}, 'The dark bar is the time spent working on the step, the bar above it the time spent waiting before the step.'),
+      h('li', {}, 'The timeline at the bottom shows the whole lead time in the same colours.'),
+      mode === 'types' && h('li', {}, 'The colour of a wait shows its type.'),
+      h('li', {}, 'Flow efficiency is the working time divided by the lead time.')));
+  if (mode !== 'types') return [how];
+
+  const types = Object.keys(model.waitTypes);
+  if (result.waitByType[UNCATEGORISED]) types.push(UNCATEGORISED);
+  return [how, panel('Wait types',
+    h('table', { class: 'table' },
+      h('tbody', {}, ...types.map((type) => h('tr', {},
+        h('td', {}, h('span', { class: 'swatch', style: `background:${TYPE_COLOURS[type]}` })),
+        h('td', {}, h('strong', {}, model.waitTypes[type]?.name ?? 'Uncategorised')),
+        h('td', {}, type === UNCATEGORISED ? 'A wait without a type in the sheet.' : `Waiting ${model.waitTypes[type].hint}.`))))))];
+}
+
 export function renderWaitTime(model) {
   const result = analyseWaitTime(model);
-  const body = h('div', {});
+  const chartArea = h('div', { class: 'chart-scroll' });
+  const cards = h('div', {});
+  const side = h('div', { class: 'side' });
+  // The chart is at least 960 px wide, so the legend boxes sit below it.
+  const body = h('div', { class: 'split split-wide' }, chartArea, cards, side);
   const description = h('p', { class: 'muted' });
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
 
   const show = (mode) => {
     description.textContent = MODES.find((m) => m.id === mode).description;
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    body.replaceChildren(h('div', { class: 'chart-scroll' }, renderChart(model, result, mode)), mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
+    chartArea.replaceChildren(renderChart(model, result, mode));
+    cards.replaceChildren(mode === 'types' ? renderTypeCards(model, result) : renderOverviewCards(result));
+    side.replaceChildren(...renderLegend(model, result, mode));
   };
 
   for (const mode of MODES) {
@@ -107,5 +136,5 @@ export function renderWaitTime(model) {
     toggle.append(button);
   }
   show(MODES[0].id);
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Wait time analysis'), exportButtons()), toggle, description, body);
+  return h('section', {}, pageHead('Wait time analysis', body), toggle, description, body);
 }
