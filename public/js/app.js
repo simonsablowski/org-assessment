@@ -9,6 +9,7 @@ import { renderCadences } from './views/cadences.js';
 import { renderDecisions } from './views/decisions.js';
 import { fitCharts } from './fit.js';
 import { icon } from './icons.js';
+import { VERSION, REPOSITORY } from './version.js';
 
 const routes = [
   { path: 'wait-time', label: 'Wait time', icon: 'clock', render: (d) => renderWaitTime(d.waitTime) },
@@ -21,6 +22,9 @@ const routes = [
 
 const nav = document.querySelector('#nav');
 const main = document.querySelector('#view');
+const versionLink = document.querySelector('#version');
+versionLink.textContent = `v${VERSION}`;
+versionLink.href = REPOSITORY;
 
 // Every chart that a view puts on the page is cropped to its content. It is cropped again when the fonts have loaded,
 // because the width of the text changes then.
