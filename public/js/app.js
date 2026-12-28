@@ -7,6 +7,7 @@ import { renderStakeholders } from './views/stakeholders.js';
 import { renderSkills } from './views/skills.js';
 import { renderCadences } from './views/cadences.js';
 import { renderDecisions } from './views/decisions.js';
+import { fitCharts } from './fit.js';
 
 const routes = [
   { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
@@ -19,6 +20,11 @@ const routes = [
 
 const nav = document.querySelector('#nav');
 const main = document.querySelector('#view');
+
+// Every chart that a view puts on the page is cropped to its content. It is cropped again when the fonts have loaded,
+// because the width of the text changes then.
+new MutationObserver(() => fitCharts(main)).observe(main, { childList: true, subtree: true });
+document.fonts?.ready.then(() => fitCharts(main));
 const title = document.querySelector('#title');
 const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('#menu-button');

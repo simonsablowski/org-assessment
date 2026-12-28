@@ -76,9 +76,9 @@ main { width: 100%; container-type: inline-size; padding: var(--s4) var(--s5) va
 .banner { margin-top: var(--s4); padding: var(--s3) var(--s4); background: #ececec; border-radius: 10px; text-align: center; overflow-wrap: break-word; }
 .banner.error { background: #fbd5d5; }
 
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: var(--s5); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s5); align-items: start; }
 /* The legend sits beside the chart while the page has room for both, and below it on narrower pages. */
-@container (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 1110px) { .split { grid-template-columns: minmax(0, 1fr); } }
 .side { display: grid; gap: var(--s3); }
 .panel { border: 1px solid #222; padding: var(--s3) var(--s3); overflow-wrap: break-word; }
 .big-number { font-size: var(--fs-xl); font-weight: 700; color: #a8322a; line-height: 1.3; }

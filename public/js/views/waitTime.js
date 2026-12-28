@@ -11,9 +11,9 @@ const TEAL = '#0f5f6e';
 function renderChart(model, result, mode) {
   const steps = model.steps;
   // The chart grows with the number of steps, and scrolls sideways when it is wider than the page.
-  const width = Math.max(960, 90 + steps.length * 106);
-  const labelWidth = 90;
-  const gap = 10;
+  const width = Math.max(720, 72 + steps.length * 84);
+  const labelWidth = 72;
+  const gap = 8;
   const colWidth = (width - labelWidth - gap * steps.length) / steps.length;
   const colX = (i) => labelWidth + gap + i * (colWidth + gap);
   const timelineX = labelWidth + gap;

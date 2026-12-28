@@ -26,8 +26,8 @@ function baseChart(width, height, mode) {
 // Timeline of the next 13 weeks: one row per touchpoint, one circle per occurrence, coloured by format.
 function renderRhythm(result) {
   const labelX = 56;
-  const axisX = 270;
-  const weekW = 40;
+  const axisX = 240;
+  const weekW = 36;
   const weeks = HORIZON_DAYS / 7;
   const rowH = 34;
   const top = 36;
@@ -98,8 +98,8 @@ function renderTiers(result, formats) {
 
 // Waits that are linked to a touchpoint: the wait compared with the rhythm of the touchpoint.
 function renderWaiting(result) {
-  const labelW = 300;
-  const barW = 360;
+  const labelW = 230;
+  const barW = 330;
   const rowH = 46;
   const top = 8;
   const width = labelW + barW + 150;
