@@ -21,7 +21,7 @@ export function renderMatrix(result) {
 
   const svg = s('svg', {
     viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency matrix', class: 'chart',
-    'data-export-name': 'dependency-matrix', style: `min-width:${Math.min(Math.round(width), 640)}px`,
+    'data-export-name': 'dependency-matrix', style: `min-width:${Math.min(Math.round(width), 640)}px;max-width:${Math.round(width)}px`,
   });
 
   // Column headers: the team that is depended on, written at an angle above its column.

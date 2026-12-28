@@ -19,7 +19,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function baseChart(width, height, mode) {
   return s('svg', {
     viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Cadence analysis', class: 'chart',
-    'data-export-name': `cadences-${mode}`, style: `min-width:${Math.min(width, 640)}px`,
+    'data-export-name': `cadences-${mode}`, style: `min-width:${Math.min(width, 640)}px;max-width:${width}px`,
   });
 }
 

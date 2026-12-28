@@ -45,7 +45,7 @@ function renderChart(result, mode) {
 
   const svg = s('svg', {
     viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Skills analysis', class: 'chart', 'data-export-name': `skills-${mode}`,
-    style: `min-width:${Math.min(width, 640)}px`,
+    style: `min-width:${Math.min(width, 640)}px;max-width:${width}px`,
   });
 
   result.teams.forEach((team, column) => {
@@ -82,7 +82,7 @@ function renderChart(result, mode) {
       }
       // A red dot in the corner marks a skill that only one person in this team has.
       if (cell.singlePoint && mode !== 'needed') {
-        group.append(s('circle', { cx: x + CELL_W - 10, cy: y + 10, r: 6, fill: GAP }), s('text', { x: x + CELL_W - 10, y: y + 10, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1'));
+        group.append(s('circle', { cx: x + CELL_W - 9, cy: y + 9, r: 8, fill: GAP }), s('text', { x: x + CELL_W - 9, y: y + 9, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1'));
       }
       svg.append(group);
     });
