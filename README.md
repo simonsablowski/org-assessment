@@ -48,7 +48,7 @@ Each organisation or participant has one Google Sheet, shared so that anyone wit
 | Tab | Columns |
 | --- | --- |
 | Organisation | Property, Value. Rows "Name" and "Initiative". |
-| Wait time | Step, Working (days), Waiting (days), Wait type, Complete and accurate (%). Wait type is empty, Cadence, Decision gate or Queue. Complete and accurate is optional, a number from 0 to 100 that states how many items arrive at the step without need for rework; when it is filled in, the chart shows an extra row and an overall value. |
+| Wait time | Step, Working (days), Waiting (days), Wait type. Wait type is empty, Cadence, Decision gate or Queue. |
 | Teams and dependencies | Team, Depends on, Type, Frequency, Risk. One row per dependency, type is Technical, Approval or Knowledge. Leave "Depends on" empty for a team without dependencies. |
 | Stakeholders | Stakeholder, Influence, Dependency, Alignment, Communication intensity. Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3. |
 

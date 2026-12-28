@@ -21,17 +21,11 @@ function renderChart(model, result, mode) {
   const dayX = (day) => timelineX + (day / result.leadTime) * timelineWidth;
   const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_NEUTRAL);
 
-  // The row with the share of items that are complete and accurate only appears when the sheet has such values.
-  const hasQuality = steps.some((step) => typeof step.completeAccurate === 'number');
-  const rows = { step: 10, working: 86, waiting: 132, quality: 178, timeline: hasQuality ? 236 : 190 };
-  const svg = s('svg', { viewBox: `0 0 ${width} ${hasQuality ? 286 : 240}`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: width > 960 ? `min-width:${width}px` : null });
+  const rows = { step: 10, working: 86, waiting: 132, timeline: 190 };
+  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: width > 960 ? `min-width:${width}px` : null });
 
   for (const [label, y] of [['Step', rows.step + 30], ['Working', rows.working + 20], ['Waiting', rows.waiting + 20], ['Timeline', rows.timeline + 16]]) {
     svg.append(s('text', { x: 0, y, class: 'row-label' }, label));
-  }
-
-  if (hasQuality) {
-    svg.append(s('text', { x: 0, class: 'row-label' }, s('tspan', { x: 0, y: rows.quality + 14 }, 'Complete and'), s('tspan', { x: 0, y: rows.quality + 29 }, 'accurate')));
   }
 
   steps.forEach((step, i) => {
@@ -46,13 +40,6 @@ function renderChart(model, result, mode) {
       s('rect', { x, y: rows.waiting, width: colWidth, height: 34, rx: 8, fill: waitColour(type) }),
       s('text', { x: mid, y: rows.waiting + 23, 'text-anchor': 'middle', class: 'cell-waiting' }, step.waiting),
     );
-    if (hasQuality) {
-      const value = step.completeAccurate;
-      svg.append(
-        s('rect', { x, y: rows.quality, width: colWidth, height: 34, rx: 8, fill: '#fff', stroke: '#b9cfd4', 'stroke-width': 1.5 }),
-        s('text', { x: mid, y: rows.quality + 23, 'text-anchor': 'middle', class: 'cell-quality' }, typeof value === 'number' ? `${value}%` : '–'),
-      );
-    }
   });
 
   for (const seg of result.segments) {
@@ -79,13 +66,11 @@ const MODES = [
 ];
 
 function renderOverviewCards(result) {
-  const quality = result.completeAccurate;
-  return h('div', { class: `cards ${quality ? 'cards-5' : 'cards-4'}` },
+  return h('div', { class: 'cards cards-4' },
     card('Waiting', days(result.waiting), { class: 'card neutral' }),
     card('Working', days(result.working), { class: 'card neutral' }),
     card('Lead time', days(result.leadTime), { class: 'card neutral' }),
     card('Flow efficiency', `${Math.round(result.flowEfficiency * 100)}%`, { class: 'card neutral' }),
-    quality && card('Complete and accurate overall', `${Math.round(quality.rolled)}%`, { class: 'card neutral', title: `Product of the values of ${quality.steps} steps. Lowest: ${quality.lowest.name} (${quality.lowest.completeAccurate}%).` }),
   );
 }
 
