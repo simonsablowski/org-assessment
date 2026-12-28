@@ -3,6 +3,7 @@ import { analyseDependencies } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
 import { exportButtons } from '../export.js';
+import { renderMatrix } from './matrix.js';
 
 const NODE = { w: 140, h: 56 };
 const LABEL = { w: 50, h: 15 };
@@ -105,14 +106,14 @@ export function renderDependencies(model) {
   const placed = placeLabels(labels.map((l) => l.candidates), boxes);
   labels.forEach((l, i) => svg.append(s('text', { x: placed[i].x, y: placed[i].y + 4, 'text-anchor': 'middle', class: 'dep-label' }, l.text)));
 
-  const legend = h('div', { class: 'panel' },
+  const diagramLegend = h('div', { class: 'panel' },
     h('h3', {}, 'Legend'),
     ...Object.entries(STYLES).map(([type, style]) => h('div', { class: 'legend-row' },
       h('svg', { class: 'legend-line', viewBox: '0 0 60 8' }),
       h('span', {}, style.label, ' ', h('small', {}, `(${result.byType[type] ?? 0})`)))),
   );
   // Legend lines are SVG, built separately because h() creates HTML elements.
-  legend.querySelectorAll('svg').forEach((el, i) => {
+  diagramLegend.querySelectorAll('svg').forEach((el, i) => {
     const type = Object.keys(STYLES)[i];
     const svgEl = s('svg', { class: 'legend-line', viewBox: '0 0 60 8' },
       s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-dasharray': STYLES[type].dash }));
@@ -131,6 +132,38 @@ export function renderDependencies(model) {
   const teamsPanel = h('div', { class: 'panel' }, h('h3', {}, 'Cost by team'), table,
     h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
 
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Dependency analysis'), exportButtons()),
-    h('div', { class: `split${count > 8 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, legend, calc, total, teamsPanel)));
+  // The matrix shows the same data as a grid. Its chart and legend replace the diagram when the view is switched.
+  const matrixView = renderMatrix(result);
+  const matrixLegend = h('div', { class: 'panel' }, h('h3', {}, 'How to read the matrix'),
+    h('ul', { class: 'steps' },
+      h('li', {}, 'A row depends on a column.'),
+      h('li', {}, 'A darker cell means a higher coordination cost.'),
+      h('li', {}, 'A red frame marks two teams that depend on each other.'),
+      h('li', {}, 'Teams are ordered by total cost.')),
+    matrixView.matrix.mutualPairs > 0 && h('p', { class: 'muted' }, `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`));
+
+  const chartArea = h('div', { class: 'chart-scroll' });
+  const side = h('div', { class: 'side' });
+  const layout = h('div', { class: 'split' });
+  const modes = [
+    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8 },
+    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8 },
+  ];
+  const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+  const show = (id) => {
+    const mode = modes.find((m) => m.id === id);
+    chartArea.replaceChildren(mode.chart);
+    side.replaceChildren(mode.legend, calc, total, teamsPanel);
+    layout.classList.toggle('split-wide', mode.wide);
+    for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
+  };
+  for (const mode of modes) {
+    const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
+    button.addEventListener('click', () => show(mode.id));
+    toggle.append(button);
+  }
+  layout.append(chartArea, side);
+  show('diagram');
+
+  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Dependency analysis'), exportButtons()), toggle, layout);
 }

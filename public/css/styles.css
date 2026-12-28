@@ -141,3 +141,9 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
   .card { padding: .6rem .75rem; }
 
 }
+
+/* Dependency matrix. */
+.matrix-head { font-size: 12px; font-weight: 600; fill: #222; }
+.matrix-self { fill: #eef2f3; stroke: #d5e0e3; }
+.matrix-value { font-size: 14px; font-weight: 700; }
+.matrix-total { font-size: 14px; font-weight: 700; fill: #222; }
