@@ -1,5 +1,5 @@
 import { h, s } from '../dom.js';
-import { analyseSkills, SKILL_LEVELS, SKILL_LEVEL_TEXT } from '../analysis/skills.js';
+import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
 import { exportButtons } from '../export.js';
 
@@ -7,21 +7,44 @@ const CELL_W = 64;
 const CELL_H = 44;
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
-const RIGHT = 90;
 const GAP = '#a8322a';
 const MET = '#0f5f6e';
+const RADIUS = 16;
+const INK = '#222';
 
-// Heatmap: skills in rows, teams in columns. A cell shows "current of needed". Red means that the team is below the
-// level it needs, the darker the larger the gap; teal means that the need is met; empty cells are not part of the sheet.
-export function renderSkills(model) {
-  const result = analyseSkills(model);
+// A circle that is divided into four quarters. The level says how many quarters are filled, clockwise from the top:
+// level 0 is empty, level 4 is full.
+function pie(cx, cy, level, radius = RADIUS) {
+  const parts = [s('circle', { cx, cy, r: radius, fill: '#fff' })];
+  if (level >= 4) {
+    parts.push(s('circle', { cx, cy, r: radius, fill: MET }));
+  } else if (level > 0) {
+    const angle = (level / 4) * 2 * Math.PI;
+    const x = cx + radius * Math.sin(angle);
+    const y = cy - radius * Math.cos(angle);
+    parts.push(s('path', { d: `M ${cx} ${cy} L ${cx} ${cy - radius} A ${radius} ${radius} 0 ${level > 2 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: MET }));
+  }
+  parts.push(
+    s('line', { x1: cx - radius, y1: cy, x2: cx + radius, y2: cy, stroke: INK, 'stroke-width': 1.2 }),
+    s('line', { x1: cx, y1: cy - radius, x2: cx, y2: cy + radius, stroke: INK, 'stroke-width': 1.2 }),
+    s('circle', { cx, cy, r: radius, fill: 'none', stroke: INK, 'stroke-width': 2 }),
+  );
+  return parts;
+}
+
+// The same circle as a small icon for the table of levels.
+const pieIcon = (level) => s('svg', { class: 'pie-icon', viewBox: '0 0 40 40', width: 32, height: 32, role: 'img', 'aria-label': SKILL_LEVELS[level] }, ...pie(20, 20, level, 17));
+
+// One chart in three variants: what is there (current levels), what is needed (needed levels) and the gaps between them.
+function renderChart(result, mode) {
   const gridX = LABEL_WIDTH;
   const gridY = HEADER_HEIGHT;
-  const width = gridX + result.teams.length * CELL_W + RIGHT;
+  const showGap = mode === 'gaps';
+  const width = gridX + result.teams.length * CELL_W + (showGap ? 90 : 24);
   const height = gridY + result.skills.length * CELL_H + 8;
 
   const svg = s('svg', {
-    viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Skills map', class: 'chart', 'data-export-name': 'skills',
+    viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Skills analysis', class: 'chart', 'data-export-name': `skills-${mode}`,
     style: `min-width:${Math.min(width, 640)}px`,
   });
 
@@ -30,12 +53,12 @@ export function renderSkills(model) {
     svg.append(s('g', { transform: `translate(${x} ${gridY - 8}) rotate(-50)` },
       fittedText(team, { x: 0, y: 0, maxWidth: 150, maxLines: 1, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'start' })));
   });
-  svg.append(s('text', { x: gridX + result.teams.length * CELL_W + 14, y: gridY - 12, class: 'row-label' }, 'Gap'));
+  if (showGap) svg.append(s('text', { x: gridX + result.teams.length * CELL_W + 14, y: gridY - 12, class: 'row-label' }, 'Gap'));
 
   result.skills.forEach((skill, row) => {
     const y = gridY + row * CELL_H;
     svg.append(fittedText(skill.name, { x: gridX - 12, y: y + CELL_H / 2, maxWidth: LABEL_WIDTH - 36, maxLines: 2, lineHeight: 15, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }));
-    if (skill.singlePoint) {
+    if (skill.singlePoint && mode !== 'needed') {
       svg.append(s('g', {}, s('title', {}, 'Only one person in the organisation has this skill'),
         s('circle', { cx: 12, cy: y + CELL_H / 2, r: 7, fill: GAP }),
         s('text', { x: 12, y: y + CELL_H / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1')));
@@ -47,38 +70,100 @@ export function renderSkills(model) {
         svg.append(s('rect', { x, y, width: CELL_W, height: CELL_H, class: 'matrix-self' }));
         return;
       }
-      const strength = cell.gap > 0 ? 0.25 + 0.75 * (cell.gap / 4) : 0.12;
-      const dark = cell.gap > 0 ? strength > 0.5 : false;
-      const details = `${team}: ${SKILL_LEVELS[cell.current]} (${cell.current}) now, ${SKILL_LEVELS[cell.needed]} (${cell.needed}) needed${cell.people === null ? '' : `, ${cell.people} ${cell.people === 1 ? 'person' : 'people'}`}`;
-      svg.append(s('g', {}, s('title', {}, `${skill.name} - ${details}`),
-        s('rect', { x, y, width: CELL_W, height: CELL_H, fill: cell.gap > 0 ? GAP : MET, 'fill-opacity': strength, stroke: '#d5e0e3', 'stroke-width': 1 }),
-        s('text', { x: x + CELL_W / 2, y: y + CELL_H / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: dark ? '#fff' : '#222' }, `${cell.current} / ${cell.needed}`)));
+      const people = cell.people === null ? '' : `, ${cell.people} ${cell.people === 1 ? 'person' : 'people'}`;
+      const details = `${team}: ${SKILL_LEVELS[cell.current]} (${cell.current}) now, ${SKILL_LEVELS[cell.needed]} (${cell.needed}) needed${people}`;
+      const group = s('g', {}, s('title', {}, `${skill.name} - ${details}`));
+      if (showGap) {
+        const strength = cell.gap > 0 ? 0.25 + 0.75 * (cell.gap / 4) : 0.12;
+        group.append(
+          s('rect', { x, y, width: CELL_W, height: CELL_H, fill: cell.gap > 0 ? GAP : MET, 'fill-opacity': strength, stroke: '#d5e0e3', 'stroke-width': 1 }),
+          s('text', { x: x + CELL_W / 2, y: y + CELL_H / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: cell.gap > 0 && strength > 0.5 ? '#fff' : '#222' }, cell.gap > 0 ? `-${cell.gap}` : '0'),
+        );
+      } else {
+        group.append(
+          s('rect', { x, y, width: CELL_W, height: CELL_H, fill: '#fff', stroke: '#d5e0e3', 'stroke-width': 1 }),
+          ...pie(x + CELL_W / 2, y + CELL_H / 2, mode === 'there' ? cell.current : cell.needed),
+        );
+      }
+      svg.append(group);
     });
-    svg.append(s('text', { x: gridX + result.teams.length * CELL_W + 14, y: y + CELL_H / 2, 'dominant-baseline': 'central', class: 'matrix-total' }, skill.gap));
+    if (showGap) svg.append(s('text', { x: gridX + result.teams.length * CELL_W + 14, y: y + CELL_H / 2, 'dominant-baseline': 'central', class: 'matrix-total' }, skill.gap));
   });
+  return svg;
+}
 
-  const legend = h('div', { class: 'panel' }, h('h3', {}, 'How to read the map'),
-    h('ul', { class: 'steps' },
-      h('li', {}, 'A row is a skill, a column is a team.'),
-      h('li', {}, 'A cell shows the current level and the needed level.'),
-      h('li', {}, 'Red means the team is below the level it needs. The darker, the larger the gap.'),
-      h('li', {}, 'Teal means the need is met.'),
-      h('li', {}, 'A red dot marks a single point of failure: a skill that only one person has.'),
-      h('li', {}, 'Skills are ordered by their total gap.')));
+const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, title), ...content);
 
-  const levels = h('div', { class: 'panel' }, h('h3', {}, 'Levels'),
+export function renderSkills(model) {
+  const result = analyseSkills(model);
+
+  const levels = panel('Levels',
     h('table', { class: 'table' },
-      h('thead', {}, h('tr', {}, ...['Level', 'Name', 'Meaning'].map((t) => h('th', {}, t)))),
-      h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, h('strong', {}, name)), h('td', {}, SKILL_LEVEL_TEXT[i]))))),
-    h('p', { class: 'muted' }, 'The gap is the needed level minus the current level. A team above the needed level has no gap.'));
-
-  const gaps = h('div', { class: 'panel' }, h('h3', {}, 'Gaps'), h('div', { class: 'big-number' }, result.gapCount),
-    h('p', { class: 'muted' }, 'Combinations of skill and team below the needed level.'));
-  const total = h('div', { class: 'panel' }, h('h3', {}, 'Total gap'), h('div', { class: 'big-number' }, result.totalGap),
-    h('p', { class: 'muted' }, 'The sum of all gaps, in levels.'));
-  const single = h('div', { class: 'panel' }, h('h3', {}, 'Single points of failure'), h('div', { class: 'big-number' }, result.singlePoints.length),
+      h('thead', {}, h('tr', {}, ...['Level', '', 'Meaning'].map((t) => h('th', {}, t)))),
+      h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, pieIcon(i)), h('td', {}, h('strong', {}, name)))))));
+  const single = panel('Single points of failure', h('div', { class: 'big-number' }, result.singlePoints.length),
     h('p', { class: 'muted' }, result.singlePoints.length > 0 ? `Only one person has: ${result.singlePoints.join(', ')}.` : 'No skill depends on one person.'));
 
-  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Skills map'), exportButtons()),
-    h('div', { class: `split${result.teams.length > 6 ? ' split-wide' : ''}` }, h('div', { class: 'chart-scroll' }, svg), h('div', { class: 'side' }, legend, levels, gaps, total, single)));
+  const modes = [
+    {
+      id: 'there', label: 'What is there',
+      chart: renderChart(result, 'there'),
+      side: [
+        panel('How to read the chart',
+          h('ul', { class: 'steps' },
+            h('li', {}, 'A row is a skill, a column is a team.'),
+            h('li', {}, 'The filled quarters of the circle show the level that the team has today.'),
+            h('li', {}, 'A red dot marks a single point of failure: a skill that only one person has.'),
+            h('li', {}, 'Skills are ordered by their total gap.'))),
+        levels, single,
+      ],
+    },
+    {
+      id: 'needed', label: 'What is needed',
+      chart: renderChart(result, 'needed'),
+      side: [
+        panel('How to read the chart',
+          h('ul', { class: 'steps' },
+            h('li', {}, 'A row is a skill, a column is a team.'),
+            h('li', {}, 'The filled quarters of the circle show the level that the team needs for its work in the next six to twelve months.'),
+            h('li', {}, 'Skills are ordered by their total gap.'))),
+        levels,
+      ],
+    },
+    {
+      id: 'gaps', label: 'Gaps',
+      chart: renderChart(result, 'gaps'),
+      side: [
+        panel('How to read the chart',
+          h('ul', { class: 'steps' },
+            h('li', {}, 'The gap is the needed level minus the current level.'),
+            h('li', {}, 'Red means the team is below the level it needs. The darker, the larger the gap.'),
+            h('li', {}, 'Teal means the need is met. A team above the needed level has no gap.'),
+            h('li', {}, 'The last column adds up the gaps of a skill.'))),
+        levels,
+        panel('Gaps', h('div', { class: 'big-number' }, result.gapCount), h('p', { class: 'muted' }, 'Combinations of skill and team below the needed level.')),
+        panel('Total gap', h('div', { class: 'big-number' }, result.totalGap), h('p', { class: 'muted' }, 'The sum of all gaps, in levels.')),
+        single,
+      ],
+    },
+  ];
+
+  const chartArea = h('div', { class: 'chart-scroll' });
+  const side = h('div', { class: 'side' });
+  const layout = h('div', { class: `split${result.teams.length > 6 ? ' split-wide' : ''}` }, chartArea, side);
+  const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
+  const show = (id) => {
+    const mode = modes.find((m) => m.id === id);
+    chartArea.replaceChildren(mode.chart);
+    side.replaceChildren(...mode.side);
+    for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
+  };
+  for (const mode of modes) {
+    const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
+    button.addEventListener('click', () => show(mode.id));
+    toggle.append(button);
+  }
+  show('there');
+
+  return h('section', {}, h('div', { class: 'page-head' }, h('h2', {}, 'Skills analysis'), exportButtons()), toggle, layout);
 }

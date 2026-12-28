@@ -1,19 +1,10 @@
-// Skills map analysis.
+// Skills analysis.
 // Every row says how strong a team is in a skill (current) and how strong it needs to be (needed), both from 0 to 4.
-// Levels 1 to 4 follow the four-point scale of the course (Novice, Practitioner, Expert, Master/Teacher); 0 means that
-// nobody in the team has the skill.
+// The five levels use the wording of the course slide on skills mapping.
 // The gap is needed minus current, and only counts when it is positive. People is optional: the number of people
 // in the team who have the skill. A skill that only one person in the whole organisation has is a single point of failure.
 
-export const SKILL_LEVELS = ['None', 'Novice', 'Practitioner', 'Expert', 'Master/Teacher'];
-
-export const SKILL_LEVEL_TEXT = [
-  'Nobody in the team has the skill.',
-  'Is learning the skill and works with guidance.',
-  'Applies the skill independently in everyday work.',
-  'Handles complex and unusual cases and is the person others ask.',
-  'Sets the standard and can teach the skill to others.',
-];
+export const SKILL_LEVELS = ['No clue', 'Knows the theory', 'Some experience', 'Can work autonomously', 'Can mentor others'];
 
 export function analyseSkills(model) {
   const teams = [...new Set(model.rows.map((row) => row.team))];

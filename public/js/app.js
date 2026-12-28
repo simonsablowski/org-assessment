@@ -10,7 +10,7 @@ const routes = [
   { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
   { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.teamDependencies) },
   { path: 'stakeholders', label: 'Stakeholder map', render: (d) => renderStakeholders(d.stakeholderMap) },
-  { path: 'skills', label: 'Skills map', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
+  { path: 'skills', label: 'Skills analysis', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
 ];
 
 const nav = document.querySelector('#nav');

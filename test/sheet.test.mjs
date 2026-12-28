@@ -119,5 +119,5 @@ test('skills: invalid levels and limits are reported with tab and row', () => {
   const bad = { ...tabs(), skills: parseCsv('Skill,Team,Current,Needed\nA,T,5,2\n') };
   assert.throws(() => parseAssessment(bad), /Tab "Skills", row 2: "Current" must be between 0 and 4, but is 5/);
   const rows = Array.from({ length: 21 }, (_, i) => `S${i},T,1,1`).join('\n');
-  assert.throws(() => parseAssessment({ ...tabs(), skills: parseCsv(`Skill,Team,Current,Needed\n${rows}\n`) }), /names 21 skills, but the map shows at most 20/);
+  assert.throws(() => parseAssessment({ ...tabs(), skills: parseCsv(`Skill,Team,Current,Needed\n${rows}\n`) }), /names 21 skills, but the chart shows at most 20/);
 });
