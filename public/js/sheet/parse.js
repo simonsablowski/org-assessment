@@ -17,7 +17,7 @@ import { layoutTeams } from '../layout.js';
 export const TABS = {
   organisation: 'Organisation',
   waitTime: 'Wait time',
-  teamDependencies: 'Teams and dependencies',
+  teamDependencies: 'Dependencies',
   stakeholders: 'Stakeholders',
 };
 
