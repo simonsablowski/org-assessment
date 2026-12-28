@@ -123,7 +123,7 @@ export function renderDependencies(model) {
   const calc = h('div', { class: 'panel' }, h('h3', {}, 'Calculation'), h('p', {}, model.formula),
     h('p', { class: 'muted' }, `Frequency: ${model.scales.frequency}. Risk: ${model.scales.risk}.`));
 
-  const total = h('div', { class: 'panel' }, h('h3', {}, 'Total coordination cost'), h('div', { class: 'big-number' }, result.totalCost));
+  const total = h('div', { class: 'cards cards-2' }, h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, 'Total coordination cost'), h('div', { class: 'card-value' }, result.totalCost)));
 
   const table = h('table', { class: 'table' },
     h('thead', {}, h('tr', {}, ...['Team', 'Outgoing', 'Incoming', 'Total'].map((t) => h('th', {}, t)))),
@@ -145,6 +145,7 @@ export function renderDependencies(model) {
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
   const layout = h('div', { class: 'split' });
+  const chartStack = h('div', { class: 'chart-stack' }, chartArea, total);
   const modes = [
     { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on, and its label shows frequency times risk.' },
     { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
@@ -155,7 +156,7 @@ export function renderDependencies(model) {
     const mode = modes.find((m) => m.id === id);
     description.textContent = mode.description;
     chartArea.replaceChildren(mode.chart);
-    side.replaceChildren(mode.legend, calc, total, teamsPanel);
+    side.replaceChildren(mode.legend, calc, teamsPanel);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
   for (const mode of modes) {
@@ -163,7 +164,7 @@ export function renderDependencies(model) {
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
   }
-  layout.append(chartArea, side);
+  layout.append(chartStack, side);
   show('diagram');
 
   return h('section', {}, pageHead('Dependency analysis', layout), toggle, description, layout);

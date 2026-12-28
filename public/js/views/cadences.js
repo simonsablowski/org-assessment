@@ -123,7 +123,6 @@ function renderWaiting(result) {
 }
 
 const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, title), ...content);
-const number = (title, value, note) => panel(title, h('div', { class: 'big-number' }, value), h('p', { class: 'muted' }, note));
 
 export function renderCadences(model, waitTime) {
   const result = analyseCadences(model, waitTime);
@@ -169,13 +168,13 @@ export function renderCadences(model, waitTime) {
     modes.push({
       id: 'waiting', label: 'Waiting', description: 'Every wait time step that waits for a touchpoint is compared with the rhythm of that touchpoint.',
       chart: renderWaiting(result),
+      cards: h('div', { class: 'cards cards-4' }, box('Waits longer than a cycle', result.longerThanCycle)),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a wait time step that waits for a touchpoint.'),
             h('li', {}, 'The light bar is the longest possible wait: a full cycle of the touchpoint. The black line is the average wait, half a cycle.'),
             h('li', {}, 'The coloured bar is the wait that was measured. Red means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'))),
-        number('Waits longer than a cycle', result.longerThanCycle, 'Waits that something other than the cadence holds up.'),
       ],
     });
   }

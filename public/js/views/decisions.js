@@ -111,7 +111,6 @@ function legend(result, mode) {
     'A red outline marks a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
 
   const flagged = panel('Decisions that do not fit',
-    h('div', { class: 'big-number' }, result.flagged.length),
     h('p', { class: 'muted' }, result.flagged.length === 0
       ? 'No complex or chaotic decision passes an approval gate.'
       : `${days(result.flaggedWaiting)} of waiting in a domain that needs experiments or immediate action.`),
@@ -121,26 +120,29 @@ function legend(result, mode) {
         h('td', {}, d.domain),
         h('td', {}, days(d.waiting)))))));
 
-  const waiting = panel('Waiting for decisions',
-    h('div', { class: 'big-number' }, days(result.totalWaiting)),
-    h('p', { class: 'muted' }, `${plural(result.decisions.length, 'decision')} and ${plural(result.approvals, 'approval gate')} in the lifetime of the work.`));
 
   const domains = panel('Domains', ...Object.entries(CYNEFIN_DOMAINS).map(([name, domain]) => h('div', { class: 'domain-entry' },
     swatch(name), ' ', h('strong', {}, name), `: ${domain.approach}`,
     h('p', { class: 'muted' }, domain.description))));
 
-  return [how, flagged, waiting, domains];
+  return [how, flagged, domains];
 }
 
 export function renderDecisions(model) {
   const result = analyseDecisions(model);
+  const box = (label, value) => h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
+  const summary = h('div', { class: 'cards cards-4' },
+    box('Decisions that do not fit', result.flagged.length),
+    box('Waiting for decisions', days(result.totalWaiting)),
+    box('Decisions', result.decisions.length),
+    box('Approval gates', result.approvals));
   const modes = [
     { id: 'sequence', label: 'Sequence', description: 'Every decision that the work needs is shown in the order of its lifetime, with its Cynefin domain and its wait.', chart: () => renderSequence(result) },
     { id: 'domains', label: 'Domains', description: 'The waiting time of all decisions is added up per Cynefin domain.', chart: () => renderDomains(result) },
   ];
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
-  const layout = h('div', { class: 'split' }, chartArea, side);
+  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, summary), side);
   const description = describe('');
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
 
