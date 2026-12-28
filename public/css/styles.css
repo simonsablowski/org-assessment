@@ -149,3 +149,5 @@ main { width: 100%; max-width: 1180px; padding: 1.5rem 2rem 3rem; }
 .matrix-total { font-size: 14px; font-weight: 700; fill: #222; }
 
 .skill-mark { font-size: 10px; font-weight: 700; fill: #fff; }
+
+.swatch { display: inline-block; width: 1.1rem; height: 1.1rem; border: 1.5px solid #222; border-radius: 50%; vertical-align: middle; }

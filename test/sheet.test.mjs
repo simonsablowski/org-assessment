@@ -122,3 +122,38 @@ test('skills: invalid levels and limits are reported with tab and row', () => {
   const rows = Array.from({ length: 21 }, (_, i) => `S${i},T,1,1`).join('\n');
   assert.throws(() => parseAssessment({ ...tabs(), skills: parseCsv(`Skill,Team,Current,Needed\n${rows}\n`) }), /names 21 skills, but the chart shows at most 20/);
 });
+
+test('cadences: the optional tab is parsed, linked to wait time steps and analysed', async () => {
+  const { analyseCadences } = await import('../public/js/analysis/cadences.js');
+  assert.equal(parseAssessment(tabs()).cadences, null);
+  assert.equal(parseAssessment({ ...tabs(), cadences: tabs().organisation }).cadences, null);
+
+  const withCadences = {
+    ...tabs(),
+    cadences: parseCsv('Touchpoint,Format,Interval (days),Tier,Participants,Purpose,Wait time step\nSteering,review meeting,28,1,Sponsor,Decide,Triage\nDaily review slot,Working session,1,,Team,Review code,review\nStatus note,Written update,7,2,,,\n'),
+  };
+  const assessment = parseAssessment(withCadences);
+  assert.equal(assessment.cadences.rows.length, 3);
+  assert.equal(assessment.cadences.rows[0].format, 'Review meeting');
+  assert.equal(assessment.cadences.rows[1].step, 'Review');
+
+  const result = analyseCadences(assessment.cadences, assessment.waitTime);
+  // Tier 1 first, then tier 2, then touchpoints without tier.
+  assert.deepEqual(result.touchpoints.map((t) => t.touchpoint), ['Steering', 'Status note', 'Daily review slot']);
+  assert.equal(result.touchpoints[0].days.length, 3); // days 28, 56 and 84 of 91
+  assert.deepEqual(result.tiers.map((t) => [t.tier, t.count]), [[1, 1], [2, 1], [null, 1]]);
+  assert.equal(result.perMonth, Math.round((30 / 28 + 30 / 7 + 30) * 10) / 10);
+  // Triage waits 4 days for a touchpoint every 28 days: within the cycle. Review waits 3.5 days for a daily slot: longer.
+  assert.deepEqual(result.waits.map((w) => [w.step, w.waiting, w.longerThanCycle]), [['Triage', 4, false], ['Review', 3.5, true]]);
+  assert.equal(result.longerThanCycle, 1);
+});
+
+test('cadences: invalid format, tier, interval and step are reported with tab and row', () => {
+  const base = (rows) => ({ ...tabs(), cadences: parseCsv(`Touchpoint,Format,Interval,Tier,Wait time step\n${rows}\n`) });
+  assert.throws(() => parseAssessment(base('A,Meeting,7,,')), /Tab "Cadences", row 2: "Format" must be Written update, Review meeting, Working session, Informal touchpoint, but is "Meeting"/);
+  assert.throws(() => parseAssessment(base('A,Written update,0,,')), /"Interval" must be between 1 and 366, but is 0/);
+  assert.throws(() => parseAssessment(base('A,Written update,7,4,')), /"Tier" must be between 1 and 3, but is 4/);
+  assert.throws(() => parseAssessment(base('A,Written update,7,,Deploy')), /"Wait time step" must be empty or a step of the tab "Wait time", but is "Deploy"/);
+  const rows = Array.from({ length: 31 }, (_, i) => `T${i},Written update,7,,`).join('\n');
+  assert.throws(() => parseAssessment(base(rows)), /has 31 touchpoints, but the chart shows at most 30/);
+});

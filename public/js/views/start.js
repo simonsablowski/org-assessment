@@ -6,6 +6,7 @@ const FORMAT = [
   ['Wait time', 'Step, Working, Waiting, Wait type', 'One row per step, in order. Working and waiting are in days. Wait type is empty, Cadence, Decision gate or Queue.'],
   ['Teams and dependencies', 'Team, Depends on, Type, Frequency, Risk', 'One row per dependency. Type is Technical, Approval or Knowledge. Leave "Depends on" empty for a team without dependencies.'],
   ['Skills (optional)', 'Skill, Team, Current, Needed, People', 'One row per skill and team. Current and needed level from 0 (none) to 4: 1 knows the theory, 2 some experience, 3 can work autonomously, 4 can mentor others. People is optional: the number of people in the team who have the skill.'],
+  ['Cadences (optional)', 'Touchpoint, Format, Interval, Tier, Participants, Purpose, Wait time step', 'One row per touchpoint of the alignment cadence. Format is Written update, Review meeting, Working session or Informal touchpoint. Interval is in days. Tier is empty or from 1 to 3. Wait time step is empty or the name of a step in the tab Wait time that waits for this touchpoint.'],
   ['Stakeholders', 'Stakeholder, Influence, Dependency, Alignment, Communication intensity', 'Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3.'],
 ];
 

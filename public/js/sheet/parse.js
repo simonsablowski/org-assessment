@@ -8,6 +8,7 @@ import {
   DEFAULT_DEPENDENCY_METHOD,
   DEPENDENCY_TYPES,
   LIMITS,
+  CADENCE_FORMATS,
   TEAM_COLOURS,
 } from '../defaults.js';
 import { layoutTeams } from '../layout.js';
@@ -20,7 +21,7 @@ export const TABS = {
 };
 
 // Tabs that a sheet may leave out. Sheets made before the tab existed keep working.
-export const OPTIONAL_TABS = { skills: 'Skills' };
+export const OPTIONAL_TABS = { skills: 'Skills', cadences: 'Cadences' };
 
 export class SheetError extends Error {}
 
@@ -203,13 +204,56 @@ function parseSkills(rows) {
   return { rows: parsed };
 }
 
+// The Cadences tab is optional as well. Each row is a touchpoint of the alignment cadence.
+function parseCadences(rows, waitTime) {
+  if (!rows || !(rows[0] ?? []).map(normalise).includes('touchpoint')) return null;
+  const tab = OPTIONAL_TABS.cadences;
+  const table = readTable(rows, tab, {
+    touchpoint: { header: 'touchpoint' },
+    format: { header: 'format' },
+    interval: { header: 'interval' },
+    tier: { header: 'tier', required: false },
+    participants: { header: 'participants', required: false },
+    purpose: { header: 'purpose', required: false },
+    step: { header: 'wait time step', required: false },
+  });
+  if (table.length === 0) return null;
+  if (table.length > LIMITS.touchpoints) throw new SheetError(`The tab "${tab}" has ${table.length} touchpoints, but the chart shows at most ${LIMITS.touchpoints}.`);
+
+  const formats = Object.keys(CADENCE_FORMATS);
+  const stepNames = new Map(waitTime.steps.map((step) => [normalise(step.name), step.name]));
+  const parsed = table.map(({ row, values }) => {
+    if (values.touchpoint === '') throw new SheetError(`Tab "${tab}", row ${row}: "Touchpoint" is empty.`);
+    const format = formats.find((name) => normalise(name) === normalise(values.format));
+    if (!format) throw new SheetError(`Tab "${tab}", row ${row}: "Format" must be ${formats.join(', ')}, but is "${values.format}".`);
+    let step = null;
+    if (values.step !== '') {
+      step = stepNames.get(normalise(values.step)) ?? null;
+      if (!step) throw new SheetError(`Tab "${tab}", row ${row}: "Wait time step" must be empty or a step of the tab "${TABS.waitTime}", but is "${values.step}".`);
+    }
+    return {
+      row,
+      touchpoint: values.touchpoint,
+      format,
+      interval: toNumber(values.interval, tab, row, 'Interval', { min: 1, max: 366 }),
+      tier: values.tier === '' ? null : toNumber(values.tier, tab, row, 'Tier', { min: 1, max: 3 }),
+      participants: values.participants,
+      purpose: values.purpose,
+      step,
+    };
+  });
+  return { formats, rows: parsed };
+}
+
 export function parseAssessment(tabs) {
   const { name, initiative } = parseOrganisation(tabs.organisation);
+  const waitTime = parseWaitTime(tabs.waitTime);
   return {
     organisation: { name },
-    waitTime: parseWaitTime(tabs.waitTime),
+    waitTime,
     teamDependencies: parseTeamDependencies(tabs.teamDependencies),
     stakeholderMap: parseStakeholders(tabs.stakeholders, initiative),
     skills: parseSkills(tabs.skills),
+    cadences: parseCadences(tabs.cadences, waitTime),
   };
 }

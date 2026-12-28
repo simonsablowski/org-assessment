@@ -8,7 +8,15 @@ export const DEFAULT_WAIT_TYPES = {
 };
 
 // How much the diagrams can show without overlap. The sheets are limited to these sizes as well.
-export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20, skillRows: 150, skills: 20, skillTeams: 12 };
+export const LIMITS = { steps: 20, dependencies: 40, teams: 16, stakeholders: 20, skillRows: 150, skills: 20, skillTeams: 12, touchpoints: 30 };
+
+// The formats of an alignment cadence and what they are for, as described in the course.
+export const CADENCE_FORMATS = {
+  'Written update': 'Keeps stakeholders informed without requiring synchronous time.',
+  'Review meeting': 'A synchronous session in which stakeholders engage with work in progress or with decisions that need their input.',
+  'Working session': 'Involves stakeholders actively in shaping the work, not just reviewing it.',
+  'Informal touchpoint': 'A brief conversation in the margins of other meetings that gives early signals before concerns become formal objections.',
+};
 
 export const DEFAULT_TIERING = { tier1MinScore: 11, tier2MinScore: 8 };
 
