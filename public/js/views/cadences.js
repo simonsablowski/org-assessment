@@ -168,7 +168,7 @@ export function renderCadences(model, waitTime) {
     modes.push({
       id: 'waiting', label: 'Waiting', description: 'Every wait time step that waits for a touchpoint is compared with the rhythm of that touchpoint.',
       chart: renderWaiting(result),
-      cards: h('div', { class: 'cards cards-4' }, box('Waits longer than a cycle', result.longerThanCycle)),
+      cards: h('div', { class: 'cards cards-2' }, box('Waits longer than a cycle', result.longerThanCycle)),
       side: [
         panel('How to read the chart',
           h('ul', { class: 'steps' },
