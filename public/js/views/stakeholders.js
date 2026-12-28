@@ -13,7 +13,7 @@ function renderTiers(result) {
   const gap = 16;
   const colW = (width - 2 * gap) / 3;
   const chipH = 36;
-  const top = 56;
+  const top = 40;
   const tiers = [1, 2, 3].map((tier) => ({ tier, people: result.stakeholders.filter((p) => p.tier === tier).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)) }));
   const rows = Math.max(1, ...tiers.map((t) => t.people.length));
   const height = top + rows * (chipH + 8) + 8;
@@ -24,7 +24,6 @@ function renderTiers(result) {
     svg.append(
       s('rect', { x, y: 0, width: colW, height, rx: 8, fill: '#f4f7f8' }),
       s('text', { x: x + 12, y: 26, class: 'step-name' }, `Tier ${tier}`),
-      s('text', { x: x + 12, y: 44, class: 'row-label' }, `${people.length} ${people.length === 1 ? 'stakeholder' : 'stakeholders'}`),
     );
     people.forEach((p, n) => {
       const y = top + n * (chipH + 8);
@@ -97,6 +96,20 @@ export function renderStakeholders(model) {
     );
   });
 
+  // Crop the chart to its content, so that there is no empty space around it.
+  const boxes = [{ x: c - 265 * scale, y: c - 265 * scale, w: 530 * scale, h: 530 * scale }];
+  placed.forEach((p, i) => {
+    boxes.push({ x: p.x - p.radius, y: p.y - p.radius, w: 2 * p.radius, h: 2 * p.radius });
+    boxes.push({ x: spots[i].x - LABEL.w / 2, y: spots[i].y - LABEL.h / 2, w: LABEL.w, h: LABEL.h });
+  });
+  const pad = 8;
+  const minX = Math.min(...boxes.map((b) => b.x)) - pad;
+  const minY = Math.min(...boxes.map((b) => b.y)) - pad;
+  const maxX = Math.max(...boxes.map((b) => b.x + b.w)) + pad;
+  const maxY = Math.max(...boxes.map((b) => b.y + b.h)) + pad;
+  svg.setAttribute('viewBox', `${minX} ${minY} ${maxX - minX} ${maxY - minY}`);
+  svg.setAttribute('style', `min-width:${Math.min(Math.round(maxX - minX), 640)}px;max-width:${Math.round(maxX - minX)}px`);
+
   const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Centre. '), 'The initiative sits in the middle.'),
@@ -107,7 +120,10 @@ export function renderStakeholders(model) {
 
   const { tier1MinScore, tier2MinScore } = model.tiering;
   const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
-    h('p', { class: 'muted' }, `Score = influence + dependency + alignment risk (6 minus alignment). Tier 1 from ${tier1MinScore}, tier 2 from ${tier2MinScore}, otherwise tier 3.`),
+    h('ul', { class: 'steps' },
+      h('li', {}, 'Score = influence + dependency + alignment risk.'),
+      h('li', {}, 'Alignment risk = 6 minus alignment.'),
+      h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)),
     h('table', { class: 'table' },
       h('thead', {}, h('tr', {}, ...['Tier', 'Stakeholder', 'Infl.', 'Dep.', 'Risk', 'Score'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...result.stakeholders.map((p) => h('tr', {},
