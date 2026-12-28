@@ -8,14 +8,15 @@ import { renderSkills } from './views/skills.js';
 import { renderCadences } from './views/cadences.js';
 import { renderDecisions } from './views/decisions.js';
 import { fitCharts } from './fit.js';
+import { icon } from './icons.js';
 
 const routes = [
-  { path: 'wait-time', label: 'Wait time analysis', render: (d) => renderWaitTime(d.waitTime) },
-  { path: 'dependencies', label: 'Dependency analysis', render: (d) => renderDependencies(d.teamDependencies) },
-  { path: 'stakeholders', label: 'Stakeholder analysis', render: (d) => renderStakeholders(d.stakeholderMap) },
-  { path: 'skills', label: 'Skills analysis', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
-  { path: 'decisions', label: 'Decision analysis', render: (d) => renderDecisions(d.decisions), available: (d) => d.decisions !== null },
-  { path: 'cadences', label: 'Cadence analysis', render: (d) => renderCadences(d.cadences, d.waitTime), available: (d) => d.cadences !== null },
+  { path: 'wait-time', label: 'Wait time', icon: 'clock', render: (d) => renderWaitTime(d.waitTime) },
+  { path: 'dependencies', label: 'Dependencies', icon: 'network', render: (d) => renderDependencies(d.teamDependencies) },
+  { path: 'stakeholders', label: 'Stakeholders', icon: 'users', render: (d) => renderStakeholders(d.stakeholderMap) },
+  { path: 'skills', label: 'Skills', icon: 'pie', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
+  { path: 'decisions', label: 'Decisions', icon: 'decision', render: (d) => renderDecisions(d.decisions), available: (d) => d.decisions !== null },
+  { path: 'cadences', label: 'Cadences', icon: 'calendar', render: (d) => renderCadences(d.cadences, d.waitTime), available: (d) => d.cadences !== null },
 ];
 
 const nav = document.querySelector('#nav');
@@ -67,7 +68,7 @@ async function start() {
     setMenu(false);
     const available = routes.filter((r) => r.available?.(data) ?? true);
     const route = currentRoute(available);
-    nav.replaceChildren(...available.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, r.label)), ...(startLink ? [startLink] : []));
+    nav.replaceChildren(...available.map((r) => h('a', { href: `#/${r.path}`, 'aria-current': r === route ? 'page' : null }, icon(r.icon), r.label)), ...(startLink ? [startLink] : []));
     main.replaceChildren(route.render(data));
   };
   window.addEventListener('hashchange', show);

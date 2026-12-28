@@ -1,25 +1,41 @@
 import { h } from '../dom.js';
 import { exportButtons } from '../export.js';
 
-// Remembered while the visitor moves between pages.
-let legendHidden = false;
+// The layout whose legend drawer is open (there is at most one).
+let openLayout = null;
+let openButton = null;
 
-// The row with the page title and the buttons on its right. When a layout is given, a button hides and shows the legend
-// boxes beside the chart, and the chart uses the whole width while they are hidden.
+function closeDrawer() {
+  if (!openLayout) return;
+  openLayout.classList.remove('legend-open');
+  openButton?.setAttribute('aria-expanded', 'false');
+  openLayout = null;
+  openButton = null;
+}
+
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
+document.addEventListener('click', (event) => {
+  if (openLayout && !openLayout.querySelector('.side').contains(event.target) && !openButton.contains(event.target)) closeDrawer();
+});
+
+// The row with the page title and the buttons on its right. When a layout is given, a "Legend" button slides the legend
+// boxes in from the right edge, and a close button, the Escape key or a click outside closes them again.
 export function pageHead(title, layout) {
   const tools = h('div', { class: 'page-tools' });
   if (layout) {
-    const button = h('button', { type: 'button', class: 'export-button' });
-    const apply = () => {
-      layout.classList.toggle('legend-hidden', legendHidden);
-      button.textContent = legendHidden ? 'Show legend' : 'Hide legend';
-      button.setAttribute('aria-pressed', String(legendHidden));
-    };
+    const button = h('button', { type: 'button', class: 'export-button', 'aria-expanded': 'false' }, 'Legend');
+    const close = h('button', { type: 'button', class: 'drawer-close', 'aria-label': 'Close legend' }, '\u00d7');
+    close.addEventListener('click', closeDrawer);
+    layout.append(close);
     button.addEventListener('click', () => {
-      legendHidden = !legendHidden;
-      apply();
+      const wasOpen = openLayout === layout;
+      closeDrawer();
+      if (wasOpen) return;
+      layout.classList.add('legend-open');
+      button.setAttribute('aria-expanded', 'true');
+      openLayout = layout;
+      openButton = button;
     });
-    apply();
     tools.append(button);
   }
   tools.append(exportButtons());
