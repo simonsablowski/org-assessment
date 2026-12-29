@@ -2,6 +2,8 @@
 
 This guide is for facilitators who run an organisational assessment with the ORG app, and for course participants who assess their own organisation. It lists every question that needs to be asked, in the order in which the questions should be asked, and it says exactly how each answer is entered into the Google Sheet. If the questions are asked as written and the answers are entered as described, the sheet is complete and the app shows all six analyses without error messages.
 
+We also offer to support you with this assessment as a service. More information: https://maven.com/desimone-sablowski/o/6d3427
+
 ## How to use this guide
 
 Read the preparation chapter before the first session. Then work through chapters 1 to 8 in order. The order matters, because later tabs refer to names that earlier tabs create: the Cadences tab uses the step names of the Wait time tab, the Skills tab uses the team names of the Dependencies tab, and the Decisions tab grows out of the decision gates found in the Wait time tab.
@@ -40,7 +42,7 @@ The answers are only as good as the people who give them. Invite the following p
 - Someone who knows the stakeholders and the decisions, for example the sponsor or a programme lead.
 - For the dependency questions, one person from every team that is named. If this is not possible, mark the answers of the missing teams as "to be confirmed" in a separate notes document.
 
-A group of three to eight people works best. Reserve three hours in total. The guide can be split into two sessions: chapters 1 to 4 in the first session, chapters 5 to 8 in the second.
+A group of three to eight people works best. Reserve one full day. The chapters take between four and five and a half hours in total, and the rest of the day is needed for breaks, for longer discussions and for corrections to the data. The guide can also be split into two half-day sessions: chapters 1 to 4 in the first session, chapters 5 to 8 in the second.
 
 ### Materials
 
