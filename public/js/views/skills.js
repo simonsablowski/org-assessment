@@ -89,7 +89,7 @@ export function renderSkills(model) {
         h('tbody', {}, ...result.singlePoints.map((p) => h('tr', {}, h('td', {}, p.skill), h('td', {}, p.team))))));
   const mode = {
     description: 'Teal quarters show the level that a team has today, and red quarters show the levels that are still missing to reach the level it needs.',
-    cards: h('div', { class: 'cards cards-3' }, box('Gaps', result.gapCount), box('Total gap', result.totalGap), box('Single points of failure', result.singlePoints.length)),
+    cards: h('div', { class: 'cards cards-2' }, box('Total gap', result.totalGap), box('Single points of failure', result.singlePoints.length)),
     side: [
       legendPanel('How to read the chart', [
         ['Cell', 'A row is a skill and a column is a team.'],
