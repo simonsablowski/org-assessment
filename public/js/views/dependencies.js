@@ -134,7 +134,7 @@ export function renderDependencies(model) {
   const teamsPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Cost by team'), table);
   // The calculation behind every line: frequency times risk.
   const linksPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Dependencies'),
-    h('table', { class: 'table table-fixed' },
+    h('table', { class: 'table table-fixed table-compact' },
       h('thead', {}, h('tr', {}, h('th', {}, 'From'), h('th', {}, 'Depends on'), h('th', { class: 'num' }, 'Freq.'), h('th', { class: 'num' }, 'Risk'), h('th', { class: 'num' }, 'Cost'))),
       h('tbody', {}, ...[...result.dependencies].sort((p, q) => q.cost - p.cost).map((d) => h('tr', {},
         h('td', {}, d.team), h('td', {}, d.dependsOn), h('td', { class: 'num' }, d.frequency), h('td', { class: 'num' }, d.risk), h('td', { class: 'num' }, h('strong', {}, d.cost)))))));

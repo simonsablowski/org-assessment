@@ -105,6 +105,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .table-fixed { table-layout: fixed; }
 .table-fixed th { white-space: nowrap; }
 .table-fixed .num { width: 112px; text-align: right; }
+.table-compact .num { width: 64px; }
 .table-fixed .narrow { width: 64px; }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
 
