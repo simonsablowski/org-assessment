@@ -23,6 +23,10 @@ Then open http://localhost:5173.
 
 The dependency page has a toggle between the diagram and a matrix of the same data. Rows are the teams that depend, columns the teams they depend on, and the cell colour shows the coordination cost. A red frame marks two teams that depend on each other. The matrix needs no extra data in the sheet.
 
+## Facilitation guide
+
+[docs/facilitation-guide.md](docs/facilitation-guide.md) lists every question to ask a client, in order, and says how each answer is entered in the Google Sheet.
+
 ## Export
 
 Every analysis page has a "Save chart as PNG" button. The image shows the chart that is currently displayed, cropped to the drawing with an even margin, on a white background and at twice the size. The file name contains the organisation and the analysis, for example `acme-dependencies.png`. The Nunito font is embedded in the image; it is loaded from Google Fonts when the chart is saved for the first time, and without a connection the image uses a fallback font.
