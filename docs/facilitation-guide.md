@@ -164,7 +164,7 @@ Tab **Wait time**, one row per step, in the order of the flow.
 
 ### Purpose
 
-The decision analysis shows every decision that one piece of work needs during its lifetime, how long it waits for it, how many approval gates it passes, and which Cynefin domain the decision belongs to. Decisions in the complex or chaotic domain that must pass an approval gate are flagged, because analysis and sign-off do not work there and experiments are the better answer.
+The decision analysis shows every decision that one piece of work needs during its lifetime, how long it waits for it, how many approval gates it passes, and which Cynefin domain the decision belongs to. Decisions in the complex or chaotic domain that must pass an approval gate are flagged, because analysis and sign-off do not work there. Complex decisions need safe-to-fail experiments, and chaotic decisions need decisive action first.
 
 ### Questions
 
@@ -467,7 +467,7 @@ Ask these questions page by page and write the answers in a separate notes docum
 3. Which type of wait is the largest, Cadence, Decision gate or Queue? What would change if this type were halved?
 
 **Decisions.**
-4. Which decisions are flagged as not fitting? What would an experiment look like instead of an approval?
+4. Which decisions are flagged as not fitting? What would an experiment (complex) or a decisive action (chaotic) look like instead of an approval?
 5. How much of the waiting time is waiting for decisions?
 
 **Dependencies.**

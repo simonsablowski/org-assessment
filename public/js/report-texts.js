@@ -33,9 +33,9 @@ export const ANALYSIS_TEXTS = {
     ],
   },
   decisions: {
-    purpose: 'The decision analysis shows every decision that one piece of work needs during its lifetime, how long it waits for it, how many approval gates it passes, and which Cynefin domain the decision belongs to. Decisions in the complex or chaotic domain that must pass an approval gate are flagged, because analysis and sign-off do not work there and experiments are the better answer.',
+    purpose: 'The decision analysis shows every decision that one piece of work needs during its lifetime, how long it waits for it, how many approval gates it passes, and which Cynefin domain the decision belongs to. Decisions in the complex or chaotic domain that must pass an approval gate are flagged, because analysis and sign-off do not work there. Complex decisions need safe-to-fail experiments, and chaotic decisions need decisive action first.',
     questions: [
-      'Which decisions are flagged as not fitting? What would an experiment look like instead of an approval?',
+      'Which decisions are flagged as not fitting? What would an experiment (complex) or a decisive action (chaotic) look like instead of an approval?',
       'How much of the waiting time is waiting for decisions?',
     ],
   },
