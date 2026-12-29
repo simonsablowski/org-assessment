@@ -419,7 +419,7 @@ The score is influence plus dependency plus alignment risk. Tier 1 starts at a s
 
 ### Purpose
 
-The cadence analysis lists every recurring touchpoint between the team and its stakeholders, shows the rhythm, shows which stakeholder tier is contacted how often, and compares the rhythm with the wait times from chapter 2. A step that waits longer than the cycle of its touchpoint is flagged.
+The cadence analysis lists every recurring touchpoint between the team and its stakeholders, shows the rhythm, shows which stakeholder tier is contacted how often, and compares the rhythm with the waiting times in the Wait time tab. A step that waits longer than the cycle of its touchpoint is flagged.
 
 ### Say this first
 
