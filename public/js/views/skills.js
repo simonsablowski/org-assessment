@@ -1,4 +1,5 @@
 import { h, s } from '../dom.js';
+import { legendPanel } from '../legend.js';
 import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
@@ -71,10 +72,9 @@ export function renderSkills(model) {
       h('thead', {}, h('tr', {}, ...['Level', '', 'Meaning'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, pieIcon(i)), h('td', {}, h('strong', {}, name)))))));
   const box = (label, value) => h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
-  const single = panel('Single points of failure',
-    h('p', { class: 'muted' }, result.singlePoints.length > 0
-      ? `Skills that only one person in a team has: ${result.singlePoints.map((p) => `${p.skill} (${p.team})`).join(', ')}.`
-      : 'No team depends on one person for a skill.'));
+  const single = legendPanel('Single points of failure', result.singlePoints.length > 0
+    ? result.singlePoints.map((p) => [p.skill, p.team])
+    : [['None', 'No team depends on one person for a skill.']]);
 
   const gapRows = result.skills.filter((skill) => skill.gap > 0);
   const gapTable = h('div', { class: 'table-box' }, h('h3', {}, 'Largest gaps'),
@@ -89,13 +89,13 @@ export function renderSkills(model) {
     description: 'Teal quarters show the level that a team has today, and red quarters show the levels that are still missing to reach the level it needs.',
     cards: h('div', { class: 'cards cards-3' }, box('Gaps', result.gapCount), box('Total gap', result.totalGap), box('Single points of failure', result.singlePoints.length)),
     side: [
-      panel('How to read the chart',
-        h('ul', { class: 'steps' },
-          h('li', {}, 'A row is a skill, a column is a team.'),
-          h('li', {}, 'The teal quarters of the circle show the level that the team has today.'),
-          h('li', {}, 'The red quarters show the levels that are missing to reach the level that the team needs. A circle without red meets its need.'),
-          h('li', {}, 'A red dot in a cell marks a single point of failure: a skill that only one person in that team has.'),
-          h('li', {}, 'Skills are ordered by their total gap.'))),
+      legendPanel('How to read the chart', [
+        ['Cell', 'A row is a skill and a column is a team.'],
+        ['Teal', 'The level that the team has today.'],
+        ['Red', 'The levels that are missing to reach the level that the team needs. A circle without red meets its need.'],
+        ['Red dot', 'A single point of failure: a skill that only one person in that team has.'],
+        ['Order', 'Skills are ordered by their total gap.'],
+      ]),
       levels, single,
     ],
   };

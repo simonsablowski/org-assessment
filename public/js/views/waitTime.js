@@ -1,4 +1,5 @@
 import { h, s, days } from '../dom.js';
+import { legendPanel } from '../legend.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead } from './page.js';
@@ -86,13 +87,14 @@ const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, ti
 
 // The boxes below the chart. The wait types only matter in the view that colours the waits.
 function renderLegend(model, result, mode) {
-  const how = panel('How to read the chart',
-    h('ul', { class: 'steps' },
-      h('li', {}, 'A row is a step of the process, in the order in which the work flows.'),
-      h('li', {}, 'The grey bar is the time spent waiting before the step, the teal bar the time spent working on it.'),
-      h('li', {}, 'The ribbon at the top shows the whole lead time in the same colours.'),
-      mode === 'types' && h('li', {}, 'The colour of a wait shows its type.'),
-      h('li', {}, 'Flow efficiency is the working time divided by the lead time.')));
+  const how = legendPanel('How to read the chart', [
+    ['Row', 'A step of the process, in the order in which the work flows.'],
+    ['Grey bar', 'The time spent waiting before the step.'],
+    ['Teal bar', 'The time spent working on the step.'],
+    ['Ribbon', 'The whole lead time at the top, in the same colours.'],
+    mode === 'types' && ['Colour', 'The type of a wait.'],
+    ['Efficiency', 'Flow efficiency is the working time divided by the lead time.'],
+  ]);
   if (mode !== 'types') return [how];
 
   const types = Object.keys(model.waitTypes);

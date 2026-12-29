@@ -246,3 +246,9 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   .report-figure, .report .table-box, .report-purpose, .report-questions, .report-findings, .report .panel { break-inside: avoid; }
   .report .chart-scroll { overflow: visible; }
 }
+
+/* The boxes of the legend side panel list their information in rows, with the terms in the first column. */
+.panel .table th, .panel .table td { vertical-align: top; }
+.legend-table .legend-term { white-space: nowrap; width: 1%; }
+.legend-table .muted { margin: 0; }
+.legend-wrap .legend-term { white-space: normal; width: auto; }

@@ -1,4 +1,5 @@
 import { h, s } from '../dom.js';
+import { legendPanel } from '../legend.js';
 import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
@@ -143,11 +144,12 @@ export function renderCadences(model, waitTime) {
       id: 'rhythm', label: 'Rhythm', description: 'Every circle is one occurrence of a touchpoint with stakeholders in the next 13 weeks.',
       chart: renderRhythm(result), cards: summary(),
       side: [
-        panel('How to read the chart',
-          h('ul', { class: 'steps' },
-            h('li', {}, 'A row is a touchpoint, a circle is one occurrence in the next 13 weeks.'),
-            h('li', {}, 'The colour of the circle shows the format.'),
-            h('li', {}, 'Touchpoints are grouped by the tier of the stakeholders, tier 1 first.'))),
+        legendPanel('How to read the chart', [
+          ['Row', 'A touchpoint.'],
+          ['Circle', 'One occurrence of the touchpoint in the next 13 weeks.'],
+          ['Colour', 'The format of the touchpoint.'],
+          ['Groups', 'Touchpoints are grouped by the tier of the stakeholders, tier 1 first.'],
+        ]),
         formatsPanel,
       ],
     },
@@ -155,13 +157,14 @@ export function renderCadences(model, waitTime) {
       id: 'tiers', hidden: true, label: 'By tier', description: 'The grid counts the touchpoints of each stakeholder tier by format and shows how often the tier is contacted.',
       chart: renderTiers(result, model.formats), cards: summary(),
       side: [
-        panel('How to read the chart',
-          h('ul', { class: 'steps' },
-            h('li', {}, 'A row is a stakeholder tier, a column is a format.'),
-            h('li', {}, 'A cell counts the touchpoints. The darker, the more.'),
-            h('li', {}, 'Tier 1 stakeholders have high decision power and high resistance and need the most intensive cadence.'),
-            h('li', {}, 'Tier 2 stakeholders benefit from regular lightweight updates.'),
-            h('li', {}, 'Tier 3 stakeholders can be served with periodic updates and a clear channel to reach out.'))),
+        legendPanel('How to read the chart', [
+          ['Row', 'A stakeholder tier.'],
+          ['Column', 'A format.'],
+          ['Cell', 'The number of touchpoints. The darker, the more.'],
+          ['Tier 1', 'High decision power and high resistance. These stakeholders need the most intensive cadence.'],
+          ['Tier 2', 'These stakeholders benefit from regular lightweight updates.'],
+          ['Tier 3', 'These stakeholders can be served with periodic updates and a clear channel to reach out.'],
+        ]),
       ],
     },
   ];
@@ -171,11 +174,12 @@ export function renderCadences(model, waitTime) {
       chart: renderWaiting(result),
       cards: h('div', { class: 'cards cards-2' }, box('Waits longer than a cycle', result.longerThanCycle)),
       side: [
-        panel('How to read the chart',
-          h('ul', { class: 'steps' },
-            h('li', {}, 'A row is a wait time step that waits for a touchpoint.'),
-            h('li', {}, 'The light bar is the longest possible wait: a full cycle of the touchpoint. The black line is the average wait, half a cycle.'),
-            h('li', {}, 'The coloured bar is the wait that was measured. Red means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'))),
+        legendPanel('How to read the chart', [
+          ['Row', 'A wait time step that waits for a touchpoint.'],
+          ['Light bar', 'The longest possible wait: a full cycle of the touchpoint.'],
+          ['Black line', 'The average wait, half a cycle.'],
+          ['Coloured bar', 'The wait that was measured. Red means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'],
+        ]),
       ],
     });
   }

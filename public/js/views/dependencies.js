@@ -1,4 +1,5 @@
 import { h, s } from '../dom.js';
+import { legendPanel } from '../legend.js';
 import { analyseDependencies } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
@@ -110,22 +111,16 @@ export function renderDependencies(model) {
     s('rect', { x: placed[i].x - PILL.w / 2, y: placed[i].y - PILL.h / 2, width: PILL.w, height: PILL.h, rx: PILL.h / 2, class: 'dep-pill' }),
     s('text', { x: placed[i].x, y: placed[i].y, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'dep-label' }, l.text))));
 
-  const diagramLegend = h('div', { class: 'panel' },
-    h('h3', {}, 'Legend'),
-    ...Object.entries(STYLES).map(([type, style]) => h('div', { class: 'legend-row' },
-      h('svg', { class: 'legend-line', viewBox: '0 0 60 8' }),
-      h('span', {}, style.label, ' ', h('small', {}, `(${result.byType[type] ?? 0})`)))),
-  );
-  // Legend lines are SVG, built separately because h() creates HTML elements.
-  diagramLegend.querySelectorAll('svg').forEach((el, i) => {
-    const type = Object.keys(STYLES)[i];
-    const svgEl = s('svg', { class: 'legend-line', viewBox: '0 0 60 8' },
-      s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-width': LEGEND_WIDTH, 'stroke-dasharray': STYLES[type].dash(LEGEND_WIDTH) }));
-    el.replaceWith(svgEl);
-  });
+  // The lines of the legend are SVG, built with s() because h() creates HTML elements.
+  const lineSample = (type) => s('svg', { class: 'legend-line', viewBox: '0 0 60 8' },
+    s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-width': LEGEND_WIDTH, 'stroke-dasharray': STYLES[type].dash(LEGEND_WIDTH) }));
+  const diagramLegend = legendPanel('Legend', Object.entries(STYLES).map(([type, style]) => [lineSample(type), `${style.label} (${result.byType[type] ?? 0})`]));
 
-  const calc = h('div', { class: 'panel' }, h('h3', {}, 'Calculation'), h('p', {}, model.formula),
-    h('p', { class: 'muted' }, `Frequency: ${model.scales.frequency}. Risk: ${model.scales.risk}.`));
+  const calc = legendPanel('Calculation', [
+    ['Formula', model.formula],
+    ['Frequency', model.scales.frequency],
+    ['Risk', model.scales.risk],
+  ]);
 
   const total = h('div', { class: 'cards cards-2' }, h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, 'Total coordination cost'), h('div', { class: 'card-value' }, result.totalCost)));
 
@@ -147,13 +142,13 @@ export function renderDependencies(model) {
 
   // The matrix shows the same data as a grid. Its chart and legend replace the diagram when the view is switched.
   const matrixView = renderMatrix(result);
-  const matrixLegend = h('div', { class: 'panel' }, h('h3', {}, 'How to read the matrix'),
-    h('ul', { class: 'steps' },
-      h('li', {}, 'A row depends on a column.'),
-      h('li', {}, 'A darker cell means a higher coordination cost, and the number is the cost.'),
-      h('li', {}, 'A red outline marks two teams that depend on each other.'),
-      h('li', {}, 'Teams are ordered by total cost.')),
-    matrixView.matrix.mutualPairs > 0 && h('p', { class: 'muted' }, `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`));
+  const matrixLegend = legendPanel('How to read the matrix', [
+    ['Cell', 'A row depends on a column.'],
+    ['Colour', 'A darker cell means a higher coordination cost, and the number is the cost.'],
+    ['Red outline', 'Two teams that depend on each other.'],
+    ['Order', 'Teams are ordered by total cost.'],
+    matrixView.matrix.mutualPairs > 0 && ['Pairs', `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`],
+  ]);
 
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });

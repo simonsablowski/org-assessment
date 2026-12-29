@@ -1,4 +1,5 @@
 import { h, s, days } from '../dom.js';
+import { legendPanel } from '../legend.js';
 import { CYNEFIN_DOMAINS } from '../defaults.js';
 import { analyseDecisions } from '../analysis/decisions.js';
 import { pageHead, describe } from './page.js';
@@ -92,37 +93,35 @@ function renderDomains(result) {
   return svg;
 }
 
-const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, title), ...content);
 const swatch = (domain) => h('span', { class: 'swatch', style: `background:${DOMAIN_COLOURS[domain]};border-color:${strokeFor(DOMAIN_COLOURS[domain])}` });
 
 function legend(result, mode) {
-  const how = panel('How to read the chart', h('ul', { class: 'steps' },
-    ...[...(mode === 'sequence'
+  const how = legendPanel('How to read the chart', [
+    ...(mode === 'sequence'
       ? [
-        'A row is a decision that the work needs, in the order of its lifetime.',
-        'The bar starts when the previous decision was made, and its length is the time that the decision waits.',
-        'The colour of the bar shows the Cynefin domain of the decision.',
+        ['Row', 'A decision that the work needs, in the order of its lifetime.'],
+        ['Bar', 'The bar starts when the previous decision was made, and its length is the time that the decision waits.'],
+        ['Colour', 'The Cynefin domain of the decision.'],
       ]
       : [
-        'A row is a Cynefin domain, and the bar is the total time that its decisions wait.',
-        'The label shows how many decisions the domain has and its share of the total waiting time.',
+        ['Row', 'A Cynefin domain. The bar is the total time that its decisions wait.'],
+        ['Label', 'The number of decisions in the domain and its share of the total waiting time.'],
       ]),
-    'A red outline around a bar flags a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
+    ['Red outline', 'A decision in the complex or chaotic domain that passes an approval gate.'],
+  ]);
 
-  const flagged = panel('Decisions that do not fit',
-    h('p', { class: 'muted' }, result.flagged.length === 0
-      ? 'No complex or chaotic decision passes an approval gate.'
-      : `${days(result.flaggedWaiting)} of waiting in a domain that needs experiments or immediate action.`),
-    result.flagged.length > 0 && h('table', { class: 'table' },
-      h('tbody', {}, ...result.flagged.map((d) => h('tr', {},
-        h('td', {}, h('strong', {}, d.decision)),
-        h('td', {}, d.domain),
-        h('td', { style: 'white-space:nowrap' }, days(d.waiting)))))));
+  const flagged = legendPanel('Decisions that do not fit', result.flagged.length === 0
+    ? [['None', 'No complex or chaotic decision passes an approval gate.']]
+    : [
+      ...result.flagged.map((d) => [d.decision, d.domain, h('span', { style: 'white-space:nowrap' }, days(d.waiting))]),
+      ['Total', '', h('span', { style: 'white-space:nowrap' }, h('strong', {}, days(result.flaggedWaiting)))],
+    ], { wrapTerms: true });
 
 
-  const domains = panel('Domains', ...Object.entries(CYNEFIN_DOMAINS).map(([name, domain]) => h('div', { class: 'domain-entry' },
-    swatch(name), ' ', h('strong', {}, name), `: ${domain.approach}`,
-    h('p', { class: 'muted' }, domain.description))));
+  const domains = legendPanel('Domains', Object.entries(CYNEFIN_DOMAINS).map(([name, domain]) => [
+    [swatch(name), ' ', h('strong', {}, name)],
+    [domain.approach, h('div', { class: 'muted' }, domain.description)],
+  ]));
 
   return [how, flagged, domains];
 }

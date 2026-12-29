@@ -1,4 +1,5 @@
 import { h, s } from '../dom.js';
+import { legendPanel } from '../legend.js';
 import { analyseStakeholders } from '../analysis/stakeholders.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
@@ -94,19 +95,23 @@ export function renderStakeholders(model) {
   svg.setAttribute('viewBox', `${minX} ${minY} ${maxX - minX} ${maxY - minY}`);
   svg.setAttribute('style', `min-width:${Math.min(Math.round(maxX - minX), 640)}px;max-width:${Math.round(maxX - minX)}px`);
 
-  const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
-    h('ul', { class: 'steps' },
-      h('li', {}, h('strong', {}, 'Centre. '), 'The initiative sits in the middle.'),
-      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more decision power.'),
-      h('li', {}, h('strong', {}, 'Distance. '), 'A shorter distance means stronger support.'),
-      h('li', {}, h('strong', {}, 'Lines. '), 'A thicker line means more frequent and closer contact with the stakeholder.'),
-      h('li', {}, h('strong', {}, 'Colour. '), 'The colour shows the tier.')));
+  const how = legendPanel('How to read the chart', [
+    ['Centre', 'The initiative sits in the middle.'],
+    ['Size', 'A larger circle means more decision power.'],
+    ['Distance', 'A shorter distance means stronger support.'],
+    ['Lines', 'A thicker line means more frequent and closer contact with the stakeholder.'],
+    ['Colour', 'The colour shows the tier.'],
+  ]);
 
   const { tier1MinScore, tier2MinScore } = model.tiering;
-  const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
-    h('ul', { class: 'steps' },
-      h('li', {}, 'Score = decision power + need + resistance. Low support means high resistance (6 minus support).'),
-      h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
+  const tierBadge = (tier) => h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[tier]};border-color:${TIER_STROKES[tier]}` }, tier);
+  const tierPanel = legendPanel('Tiers', [
+    ['Score', 'Decision power + need + resistance'],
+    ['Resistance', '6 minus support, so low support means high resistance'],
+    [tierBadge(1), `From a score of ${tier1MinScore}`],
+    [tierBadge(2), `From a score of ${tier2MinScore}`],
+    [tierBadge(3), `Below ${tier2MinScore}`],
+  ]);
   const tierTable = () => h('div', { class: 'table-box' }, h('h3', {}, 'Scores'),
     h('table', { class: 'table table-fixed table-compact' },
       h('thead', {}, h('tr', {}, h('th', { class: 'narrow' }, 'Tier'), h('th', {}, 'Stakeholder'), ...['Power', 'Need', 'Support', 'Contact', 'Resist.', 'Score'].map((t) => h('th', { class: 'num' }, t)))),
@@ -114,11 +119,11 @@ export function renderStakeholders(model) {
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
         h('td', {}, p.name), h('td', { class: 'num' }, p.influence), h('td', { class: 'num' }, p.dependency), h('td', { class: 'num' }, p.alignment), h('td', { class: 'num' }, p.communicationIntensity), h('td', { class: 'num' }, p.alignmentRisk), h('td', { class: 'num' }, h('strong', {}, p.score)))))));
 
-  const tiersHow = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
-    h('ul', { class: 'steps' },
-      h('li', {}, 'A column is a tier, and tier 1 stakeholders need the most attention.'),
-      h('li', {}, 'Within a tier the stakeholder with the highest score comes first.'),
-      h('li', {}, 'The colours are the same as in the overview.')));
+  const tiersHow = legendPanel('How to read the chart', [
+    ['Column', 'A column is a tier, and tier 1 stakeholders need the most attention.'],
+    ['Order', 'Within a tier the stakeholder with the highest score comes first.'],
+    ['Colour', 'The colours are the same as in the overview.'],
+  ]);
 
   const modes = [
     { id: 'overview', label: 'Overview', description: 'Stakeholders are placed around the initiative: a larger circle means more decision power and a shorter distance means stronger support.', chart: svg, side: [how, tierPanel] },
