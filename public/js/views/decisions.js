@@ -31,7 +31,7 @@ function tickStep(total) {
 // One row per decision in the order of the lifetime of the work. A bar starts when the previous decision was made.
 function renderSequence(result) {
   const labelW = 290;
-  const width = 960;
+  const width = 780;
   const barX = labelW + 8;
   const barW = width - barX - 150;
   const rowH = 48;
@@ -68,7 +68,7 @@ function renderSequence(result) {
 // One row per domain with the total time that its decisions wait.
 function renderDomains(result) {
   const labelW = 110;
-  const width = 960;
+  const width = 780;
   const barX = labelW + 8;
   const barW = width - barX - 150;
   const rowH = 56;
