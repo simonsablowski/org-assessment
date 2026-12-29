@@ -41,7 +41,7 @@ export function renderMatrix(result) {
   const framed = [];
   matrix.teams.forEach((team, row) => {
     const y = gridY + row * CELL;
-    svg.append(fittedText(team.name, { x: 0, y: y + CELL / 2, maxWidth: LABEL_WIDTH - 16, maxLines: 2, lineHeight: 15, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'start' }));
+    svg.append(fittedText(team.name, { x: 0, y: y + CELL / 2, maxWidth: LABEL_WIDTH - 16, maxLines: 2, lineHeight: 16, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'start' }));
 
     matrix.cells[row].forEach((cell, column) => {
       const x = gridX + column * CELL;

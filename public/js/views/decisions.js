@@ -34,8 +34,8 @@ function renderSequence(result) {
   const width = 960;
   const barX = labelW + 8;
   const barW = width - barX - 150;
-  const rowH = 44;
-  const top = 28;
+  const rowH = 48;
+  const top = 32;
   const height = top + result.decisions.length * rowH + 8;
   const total = Math.max(result.totalWaiting, 1);
   const x = (day) => barX + (day / total) * barW;
@@ -53,15 +53,15 @@ function renderSequence(result) {
   result.decisions.forEach((decision, i) => {
     const y = top + i * rowH;
     const lines = wrap(decision.decision);
-    lines.forEach((line, n) => svg.append(s('text', { x: 0, y: y + (lines.length === 1 ? 25 : 19 + n * 13), class: 'row-label', 'text-anchor': 'start' }, line)));
+    lines.forEach((line, n) => svg.append(s('text', { x: 0, y: y + rowH / 2 + (n - (lines.length - 1) / 2) * 16, 'dominant-baseline': 'central', class: 'row-label', 'text-anchor': 'start' }, line)));
     svg.append(s('rect', {
-      x: x(decision.start), y: y + 6, width: Math.max((decision.waiting / total) * barW, 2), height: 28, rx: 6,
+      x: x(decision.start), y: y + 8, width: Math.max((decision.waiting / total) * barW, 2), height: 32, rx: 8,
       fill: DOMAIN_COLOURS[decision.domain], stroke: strokeFor(DOMAIN_COLOURS[decision.domain]), 'stroke-width': 1,
     }));
-    if (decision.flagged) svg.append(s('rect', { x: x(decision.start) - 9, y: y + 6, width: 4, height: 28, rx: 2, fill: RED }));
+    if (decision.flagged) svg.append(s('rect', { x: x(decision.start) - 8, y: y + 8, width: 4, height: 32, rx: 2, fill: RED }));
     const end = x(decision.start + decision.waiting);
     const label = `${days(decision.waiting)}${decision.approvals > 0 ? `, ${plural(decision.approvals, 'approval')}` : ''}`;
-    svg.append(s('text', { x: end + 8, y: y + 25, class: 'row-label', style: decision.flagged ? `fill:${RED}` : null }, decision.flagged ? `${label}, does not fit` : label));
+    svg.append(s('text', { x: end + 8, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label', style: decision.flagged ? `fill:${RED}` : null }, decision.flagged ? `${label}, does not fit` : label));
   });
   return svg;
 }
@@ -81,16 +81,16 @@ function renderDomains(result) {
   result.domains.forEach((item, i) => {
     const y = 8 + i * rowH;
     svg.append(s('text', { x: 0, y: y + 26, class: 'step-name' }, item.domain));
-    svg.append(s('rect', { x: barX, y: y + 6, width: barW, height: 32, rx: 6, fill: '#f4f7f8' }));
+    svg.append(s('rect', { x: barX, y: y + 8, width: barW, height: 32, rx: 8, fill: '#f4f7f8' }));
     if (item.waiting > 0) {
       svg.append(s('rect', {
-        x: barX, y: y + 6, width: (item.waiting / max) * barW, height: 32, rx: 6,
+        x: barX, y: y + 8, width: (item.waiting / max) * barW, height: 32, rx: 8,
         fill: DOMAIN_COLOURS[item.domain], stroke: strokeFor(DOMAIN_COLOURS[item.domain]), 'stroke-width': 1,
       }));
-      if (item.flagged > 0) svg.append(s('rect', { x: barX - 9, y: y + 6, width: 4, height: 32, rx: 2, fill: RED }));
+      if (item.flagged > 0) svg.append(s('rect', { x: barX - 8, y: y + 8, width: 4, height: 32, rx: 2, fill: RED }));
     }
     svg.append(s('text', { x: barX + barW + 12, y: y + 22, class: 'step-name' }, days(item.waiting)));
-    svg.append(s('text', { x: barX + barW + 12, y: y + 38, class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
+    svg.append(s('text', { x: barX + barW + 12, y: y + 24, 'dominant-baseline': 'central', class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
   });
   return svg;
 }

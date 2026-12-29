@@ -30,8 +30,8 @@ function renderRhythm(result) {
   const axisX = 240;
   const weekW = 36;
   const weeks = HORIZON_DAYS / 7;
-  const rowH = 34;
-  const top = 36;
+  const rowH = 32;
+  const top = 40;
   const width = axisX + weeks * weekW + 16;
   const svg = baseChart(width, top + result.touchpoints.length * rowH + 8, 'rhythm');
   const dayX = (day) => axisX + (day / HORIZON_DAYS) * weeks * weekW;
@@ -101,7 +101,7 @@ function renderTiers(result, formats) {
 function renderWaiting(result) {
   const labelW = 230;
   const barW = 330;
-  const rowH = 46;
+  const rowH = 48;
   const top = 8;
   const width = labelW + barW + 150;
   const svg = baseChart(width, top + result.waits.length * rowH + 8, 'waiting');

@@ -5,7 +5,7 @@ import { pageHead, describe } from './page.js';
 import { PROBLEM, TEAL, TEAL_LIGHT } from '../palette.js';
 
 const CELL_W = 76;
-const CELL_H = 44;
+const CELL_H = 48;
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 44;
 const GAP = PROBLEM;
@@ -56,7 +56,7 @@ function renderChart(result, mode) {
 
   result.skills.forEach((skill, row) => {
     const y = gridY + row * CELL_H;
-    svg.append(fittedText(skill.name, { x: gridX - 12, y: y + CELL_H / 2, maxWidth: LABEL_WIDTH - 36, maxLines: 2, lineHeight: 15, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }));
+    svg.append(fittedText(skill.name, { x: gridX - 12, y: y + CELL_H / 2, maxWidth: LABEL_WIDTH - 36, maxLines: 2, lineHeight: 16, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }));
     result.teams.forEach((team, column) => {
       const cell = skill.cells.get(team);
       const x = gridX + column * CELL_W;
