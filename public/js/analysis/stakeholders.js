@@ -1,5 +1,5 @@
 // Stakeholder tiering.
-// Score = influence + dependency + alignment risk, where alignment risk = 6 - alignment.
+// Score = decision power (influence) + our need (dependency) + resistance (alignmentRisk), where resistance = 6 - support (alignment).
 // A higher score means the stakeholder needs more attention.
 
 export function analyseStakeholders(model) {

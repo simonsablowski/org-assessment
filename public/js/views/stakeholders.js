@@ -72,11 +72,11 @@ export function renderStakeholders(model) {
     fittedText(model.initiative, { x: c, y: c, maxWidth: 88, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
   );
 
-  // The name sits inside its circle. A larger circle means more influence.
+  // The name sits inside its circle. A larger circle means more decision power.
   placed.forEach((p) => {
     svg.append(
       s('g', {},
-        s('title', {}, `${p.name}: influence ${p.influence}, dependency ${p.dependency}, alignment ${p.alignment}, tier ${p.tier}`),
+        s('title', {}, `${p.name}: decision power ${p.influence}, need ${p.dependency}, support ${p.alignment}, contact ${p.communicationIntensity}, tier ${p.tier}`),
         s('circle', { cx: p.x, cy: p.y, r: p.radius, fill: TIER_COLOURS[p.tier], stroke: TIER_STROKES[p.tier], 'stroke-width': 1.5 }),
         fittedText(p.name, { x: p.x, y: p.y, maxWidth: p.radius * 2 - 16, maxLines: 2, lineHeight: 16, font: FONTS.bubbleName, class: 'bubble-name' }),
       ),
@@ -97,22 +97,22 @@ export function renderStakeholders(model) {
   const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Centre. '), 'The initiative sits in the middle.'),
-      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more influence, which is the power over the decision.'),
-      h('li', {}, h('strong', {}, 'Distance. '), 'A shorter distance means stronger alignment and support.'),
-      h('li', {}, h('strong', {}, 'Lines. '), 'A thicker line means more intensive communication.'),
+      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more decision power, which is the power over the decision.'),
+      h('li', {}, h('strong', {}, 'Distance. '), 'A shorter distance means stronger support.'),
+      h('li', {}, h('strong', {}, 'Lines. '), 'A thicker line means more contact.'),
       h('li', {}, h('strong', {}, 'Colour. '), 'The colour shows the tier.'),
       h('li', {}, h('strong', {}, 'Name. '), 'The name of the stakeholder is written inside the circle.')));
 
   const { tier1MinScore, tier2MinScore } = model.tiering;
   const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
     h('ul', { class: 'steps' },
-      h('li', {}, 'Influence is the power over the decision, dependency is what the work needs from them, and alignment is their attitude today.'),
-      h('li', {}, 'Score = influence + dependency + alignment risk.'),
-      h('li', {}, 'Alignment risk = 6 minus alignment.'),
+      h('li', {}, 'Decision power is the power over the decision, need is what the work needs from them, and support is their attitude today.'),
+      h('li', {}, 'Score = decision power + need + resistance.'),
+      h('li', {}, 'Resistance = 6 minus support.'),
       h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
   const tierTable = () => h('div', { class: 'table-box' }, h('h3', {}, 'Scores'),
     h('table', { class: 'table table-fixed table-compact' },
-      h('thead', {}, h('tr', {}, h('th', { class: 'narrow' }, 'Tier'), h('th', {}, 'Stakeholder'), ...['Infl.', 'Dep.', 'Risk', 'Score'].map((t) => h('th', { class: 'num' }, t)))),
+      h('thead', {}, h('tr', {}, h('th', { class: 'narrow' }, 'Tier'), h('th', {}, 'Stakeholder'), ...['Power', 'Need', 'Resist.', 'Score'].map((t) => h('th', { class: 'num' }, t)))),
       h('tbody', {}, ...result.stakeholders.map((p) => h('tr', {},
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
         h('td', {}, p.name), h('td', { class: 'num' }, p.influence), h('td', { class: 'num' }, p.dependency), h('td', { class: 'num' }, p.alignmentRisk), h('td', { class: 'num' }, h('strong', {}, p.score)))))));
@@ -124,8 +124,8 @@ export function renderStakeholders(model) {
       h('li', {}, 'The colours are the same as in the overview.')));
 
   const modes = [
-    { id: 'overview', label: 'Overview', description: 'Stakeholders are placed around the initiative: a larger circle means more influence and a shorter distance means stronger alignment.', chart: svg, side: [how, tierPanel] },
-    { id: 'tiers', hidden: true, label: 'Tiers', description: 'Every stakeholder is placed in its tier, which is calculated from influence, dependency and alignment risk.', chart: renderTiers(result), side: [tiersHow, tierPanel] },
+    { id: 'overview', label: 'Overview', description: 'Stakeholders are placed around the initiative: a larger circle means more decision power and a shorter distance means stronger support.', chart: svg, side: [how, tierPanel] },
+    { id: 'tiers', hidden: true, label: 'Tiers', description: 'Every stakeholder is placed in its tier, which is calculated from decision power, need and resistance.', chart: renderTiers(result), side: [tiersHow, tierPanel] },
   ];
   const chartArea = h('div', { class: 'chart-scroll' });
   const below = h('div', {});

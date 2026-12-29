@@ -402,7 +402,7 @@ The example sheet has 17 rows. These are six of them.
 
 ### Purpose
 
-The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier follows from the score, which is influence plus dependency plus alignment risk. Tier 1 stakeholders need the most attention.
+The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier follows from the score, which is decision power plus our need plus resistance. Tier 1 stakeholders need the most attention.
 
 ### Part A: the list
 
@@ -416,44 +416,44 @@ The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier f
 
 ### Part B: the four scores
 
-Influence, dependency and alignment are three different things. Show the table below before the first question, and ask the test question when the group is unsure which score to give.
+Decision power, our need and support are three different things. Show the table below before the first question, and ask the test question when the group is unsure which score to give.
 
 | Aspect | What it measures | Test |
 | --- | --- | --- |
-| Influence | Their power over the decision. It does not matter whether we need anything from them. | Could they stop or change the initiative if they wanted to? |
-| Dependency | What we need from them to do the work: input, time, access or a task only they can do. | Does our work wait if they are unavailable? |
-| Alignment | Their attitude today, based on what they said or did. | Would they speak for or against the initiative? |
+| Decision power | Their power over the decision. It does not matter whether we need anything from them. | Could they stop or change the initiative if they wanted to? |
+| Our need | What we need from them to do the work: input, time, access or a task only they can do. | Does our work wait if they are unavailable? |
+| Support | Their attitude today, based on what they said or did. | Would they speak for or against the initiative? |
 
-The three scores can differ a lot. In the example, the Finance controller has high influence and low dependency, because they can stop the plans but the team can work for weeks without them. The Support lead has low influence and high dependency, because they cannot decide anything but the launch cannot happen without the support scripts they write. The Sponsor is high on both, because they decide and also provide the budget and the access to leadership.
+The three scores can differ a lot. In the example, the Finance controller has high decision power and low need, because they can stop the plans but the team can work for weeks without them. The Support lead has low decision power and high need, because they cannot decide anything but the launch cannot happen without the support scripts they write. The Sponsor is high on both, because they decide and also provide the budget and the access to leadership.
 
 Ask the questions below for every stakeholder. Read the scales out loud for the first stakeholder and keep them on the screen.
 
-4. **Influence (1 to 5).** How much can this stakeholder influence the success of the initiative?
+4. **Decision power (1 to 5).** How much power does this stakeholder have over the decision about this initiative?
    - 1: None. They have no say in the decision.
    - 2: Small. They are consulted, but their view rarely changes the outcome.
    - 3: Medium. They shape the decision with their advice, but others take it.
    - 4: High. They can change the plans or the scope.
    - 5: Decisive. They can approve or stop the initiative.
-5. **Dependency (1 to 5).** How much does the initiative depend on this stakeholder?
+5. **Our need (1 to 5).** How much do we need this stakeholder to do the work?
    - 1: Not at all. We could continue without them.
    - 2: A little. We need them for small things.
    - 3: Moderately. We need their input or support regularly.
    - 4: Strongly. Important parts of the work wait for them.
    - 5: Completely. Nothing works without them.
-6. **Alignment (1 to 5).** How much does this stakeholder support the initiative today?
+6. **Support (1 to 5).** How much does this stakeholder support the initiative today?
    - 1: Opposed. They actively work against it.
    - 2: Sceptical. They have serious concerns.
    - 3: Neutral or undecided.
    - 4: Supportive.
    - 5: Committed. They actively promote it.
    a. *What did they say or do in the last month that makes you think so?*
-7. **Communication intensity (0 to 3).** How much do we communicate with this stakeholder today?
+7. **Contact (0 to 3).** How much are we in contact with this stakeholder today?
    - 0: Not at all.
    - 1: Occasionally, when something comes up.
    - 2: Regularly, on a fixed rhythm.
    - 3: Intensively, with direct involvement in the work.
 
-Alignment is entered as support, and the app turns it into a risk (6 minus alignment). A low alignment therefore produces a high score. Make sure the group understands this: 5 means "strong support".
+Support is entered as it is, and the app turns it into resistance (6 minus support). Low support therefore produces a high score. Make sure the group understands this: 5 means "strong support".
 
 ### Enter in the sheet
 
@@ -462,18 +462,18 @@ Tab **Stakeholders**, one row per stakeholder, at most 20 rows.
 | Column | What to enter |
 | --- | --- |
 | Stakeholder | The role name or the name of the group |
-| Influence | 1 to 5 |
-| Dependency | 1 to 5 |
-| Alignment | 1 to 5 |
-| Communication intensity | 0 to 3 |
+| Decision power | 1 to 5 |
+| Our need | 1 to 5 |
+| Support | 1 to 5 |
+| Contact | 0 to 3 |
 
 ### How the tier is calculated
 
-The score is influence plus dependency plus alignment risk. Tier 1 starts at a score of 11, tier 2 at a score of 8, and tier 3 is below that. Do not show the score thresholds before the scores are given, because people then give numbers that produce the tier they expect.
+The score is decision power plus our need plus resistance. Tier 1 starts at a score of 11, tier 2 at a score of 8, and tier 3 is below that. Do not show the score thresholds before the scores are given, because people then give numbers that produce the tier they expect.
 
 ### Example
 
-| Stakeholder | Influence | Dependency | Alignment | Communication intensity |
+| Stakeholder | Decision power | Our need | Support | Contact |
 | --- | --- | --- | --- | --- |
 | Sponsor | 5 | 5 | 4 | 3 |
 | Platform lead | 4 | 4 | 3 | 2 |
@@ -484,10 +484,10 @@ The score is influence plus dependency plus alignment risk. Tier 1 starts at a s
 
 ### Watch out for
 
-- Alignment is the most sensitive value. Ask for evidence, not opinions.
-- If a stakeholder gets the same value for influence and dependency, ask one extra question: Is that because they decide, or because we need something from them?
-- A stakeholder with high influence and low communication intensity is the most important finding of this chapter. Note it.
-- People often give everybody a 5. Ask for the one stakeholder who has the most influence, give that stakeholder a 5, and rate the others relative to that one.
+- Support is the most sensitive value. Ask for evidence, not opinions.
+- If a stakeholder gets the same value for decision power and need, ask one extra question: Is that because they decide, or because we need something from them?
+- A stakeholder with high decision power and little contact is the most important finding of this chapter. Note it.
+- People often give everybody a 5. Ask for the one stakeholder who has the most decision power, give that stakeholder a 5, and rate the others relative to that one.
 
 ## Chapter 7: Cadences
 
@@ -596,7 +596,7 @@ Ask these questions page by page and write the answers in a separate notes docum
 10. Which single points of failure worry the group the most?
 
 **Stakeholders.**
-11. Is any tier 1 stakeholder low on alignment? What do we do about it?
+11. Is any tier 1 stakeholder low on support? What do we do about it?
 12. Is any tier 1 stakeholder missing from the communication rhythm?
 
 **Cadences.**
@@ -623,7 +623,7 @@ Ask these questions page by page and write the answers in a separate notes docum
 | Decisions | 7 | Decisions, order, waiting, approvals, domain, note |
 | Dependencies | 12 | Teams, names, dependencies, type, frequency, risk, agreement, note |
 | Skills | 5 | Skills, teams, needed level, current level, people |
-| Stakeholders | 7 | List, role names, influence, dependency, alignment, communication intensity |
+| Stakeholders | 7 | List, role names, decision power, need, support, contact |
 | Cadences | 9 | Touchpoints, names, format, interval, tier, participants, purpose, step |
 
 ## Appendix: quick reference of permitted values
@@ -635,7 +635,7 @@ Ask these questions page by page and write the answers in a separate notes docum
 | Dependencies, Frequency and Risk | 1, 2, 3 |
 | Skills, Current and Needed | 0, 1, 2, 3, 4 |
 | Decisions, Domain | Clear, Complicated, Complex, Chaotic, Confused |
-| Stakeholders, Influence, Dependency, Alignment | 1, 2, 3, 4, 5 |
-| Stakeholders, Communication intensity | 0, 1, 2, 3 |
+| Stakeholders, Decision power, Our need, Support | 1, 2, 3, 4, 5 |
+| Stakeholders, Contact | 0, 1, 2, 3 |
 | Cadences, Format | Written update, Review meeting, Working session, Informal touchpoint |
 | Cadences, Tier | 1, 2, 3, or empty |

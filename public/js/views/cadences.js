@@ -159,7 +159,7 @@ export function renderCadences(model, waitTime) {
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a stakeholder tier, a column is a format.'),
             h('li', {}, 'A cell counts the touchpoints. The darker, the more.'),
-            h('li', {}, 'Tier 1 stakeholders have high influence and high risk and need the most intensive cadence.'),
+            h('li', {}, 'Tier 1 stakeholders have high decision power and high resistance and need the most intensive cadence.'),
             h('li', {}, 'Tier 2 stakeholders benefit from regular lightweight updates.'),
             h('li', {}, 'Tier 3 stakeholders can be served with periodic updates and a clear channel to reach out.'))),
       ],

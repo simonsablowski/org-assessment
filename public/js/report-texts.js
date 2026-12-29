@@ -19,9 +19,9 @@ export const ANALYSIS_TEXTS = {
     ],
   },
   stakeholders: {
-    purpose: 'The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier follows from the score, which is influence plus dependency plus alignment risk. Tier 1 stakeholders need the most attention.',
+    purpose: 'The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier follows from the score, which is decision power plus our need plus resistance. Tier 1 stakeholders need the most attention.',
     questions: [
-      'Is any tier 1 stakeholder low on alignment? What do we do about it?',
+      'Is any tier 1 stakeholder low on support? What do we do about it?',
       'Is any tier 1 stakeholder missing from the communication rhythm?',
     ],
   },
@@ -80,9 +80,9 @@ export const SCALES = {
   ],
 
   stakeholderAspects: [
-    ['Influence', 'Their power over the decision. It does not matter whether we need anything from them.'],
-    ['Dependency', 'What we need from them to do the work: input, time, access or a task only they can do.'],
-    ['Alignment', 'Their attitude today, based on what they said or did.'],
+    ['Decision power', 'Their power over the decision. It does not matter whether we need anything from them.'],
+    ['Our need', 'What we need from them to do the work: input, time, access or a task only they can do.'],
+    ['Support', 'Their attitude today, based on what they said or did.'],
   ],
   influence: [
     ['1', 'None. They have no say in the decision.'],

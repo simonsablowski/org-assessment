@@ -8,7 +8,7 @@ const FORMAT = [
   ['Skills (optional)', 'Skill, Team, Current, Needed, People', 'One row per skill and team. Current and needed level from 0 (none) to 4: 1 awareness, 2 practised, 3 independent, 4 mentor. The level of a team is the level of its best person. People is optional: the number of people in the team who have the skill.'],
   ['Cadences (optional)', 'Touchpoint, Format, Interval, Tier, Participants, Purpose, Wait time step', 'One row per touchpoint of the alignment cadence. Format is Written update, Review meeting, Working session or Informal touchpoint. Interval is in days. Tier is empty or from 1 to 3. Wait time step is empty or the name of a step in the tab Wait time that waits for this touchpoint.'],
   ['Decisions (optional)', 'Decision, Domain, Waiting, Approvals, Note', 'One row per decision that one piece of work needs during its lifetime, in order. Domain is the Cynefin domain: Clear, Complicated, Complex, Chaotic or Confused. Waiting is in days and approvals is the number of approval gates. Complex or chaotic decisions with an approval gate are flagged. At most 20 rows.'],
-  ['Stakeholders', 'Stakeholder, Influence, Dependency, Alignment, Communication intensity', 'Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3. '],
+  ['Stakeholders', 'Stakeholder, Decision power, Our need, Support, Contact', 'Decision power, our need and support from 1 to 5, contact from 0 to 3. Decision power is the power over the decision, our need is what the work needs from them, support is their attitude today.'],
 ];
 
 export function renderStart() {
