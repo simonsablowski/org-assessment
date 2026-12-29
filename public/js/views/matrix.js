@@ -1,20 +1,19 @@
 import { s } from '../dom.js';
 import { buildMatrix } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
-import { PROBLEM } from '../palette.js';
-import { pie, have, PIE_RADIUS } from '../pie.js';
+import { PROBLEM, TEAL as TEAL_COLOUR, INK as INK_COLOUR } from '../palette.js';
 
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
 const TOTAL_WIDTH = 56;
 // The cells grow while there are few teams, so that the matrix uses the space of the page (text sizes stay the same).
 const TARGET_WIDTH = 760;
-const MIN_CELL = 56;
-const MAX_CELL = 72;
+const MIN_CELL = 44;
+const MAX_CELL = 64;
 const ALERT = PROBLEM;
 
 // Matrix of the dependencies: rows depend on columns. The colour of a cell shows the coordination cost,
-// an orange ring marks two teams that depend on each other.
+// an orange outline marks two teams that depend on each other.
 export function renderMatrix(result) {
   const matrix = buildMatrix(result);
   const n = matrix.teams.length;
@@ -38,6 +37,7 @@ export function renderMatrix(result) {
   svg.append(s('text', { x: gridX + (n * CELL) / 2, y: 14, 'text-anchor': 'middle', class: 'row-label' }, 'Depends on'));
   svg.append(s('text', { x: 0, y: gridY - 12, class: 'row-label' }, 'Team'));
 
+  const framed = [];
   matrix.teams.forEach((team, row) => {
     const y = gridY + row * CELL;
     svg.append(fittedText(team.name, { x: 0, y: y + CELL / 2, maxWidth: LABEL_WIDTH - 16, maxLines: 2, lineHeight: 16, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'start' }));
@@ -53,18 +53,21 @@ export function renderMatrix(result) {
       if (cell) {
         const details = cell.items.map((d) => `${d.type}, ${d.frequency} × ${d.risk} = ${d.cost}`).join('; ');
         group.append(s('title', {}, `${team.name} depends on ${matrix.teams[column].name}: ${details}${cell.mutual ? ' (they depend on each other)' : ''}`));
-        // The teal share of the circle is the cost relative to the highest cost, and the number is the cost.
-        const cx = x + CELL / 2;
-        const cy = y + CELL / 2 - 8;
-        group.append(...pie(cx, cy, [have(Math.max(0.4, (cell.cost / matrix.maxCost) * 4))]));
-        if (cell.mutual) group.append(s('circle', { cx, cy, r: PIE_RADIUS + 4, fill: 'none', stroke: ALERT, 'stroke-width': 2 }));
-        group.append(s('text', { x: cx, y: y + CELL - 11, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value' }, cell.cost));
+        // The darker the teal, the higher the cost relative to the highest cost.
+        const strength = Math.max(0.15, cell.cost / matrix.maxCost);
+        group.append(
+          s('rect', { x, y, width: CELL, height: CELL, fill: TEAL_COLOUR, 'fill-opacity': 0.15 + 0.7 * strength, stroke: '#d5e0e3', 'stroke-width': 1 }),
+          s('text', { x: x + CELL / 2, y: y + CELL / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: strength > 0.55 ? '#fff' : INK_COLOUR }, cell.cost));
+        // Two teams that depend on each other get an orange outline, drawn last so that no neighbour covers it.
+        if (cell.mutual) framed.push(s('rect', { x: x + 1, y: y + 1, width: CELL - 2, height: CELL - 2, fill: 'none', stroke: ALERT, 'stroke-width': 2 }));
       }
       svg.append(group);
     });
 
     svg.append(s('text', { x: gridX + n * CELL + 10, y: y + CELL / 2, 'dominant-baseline': 'central', class: 'matrix-total' }, matrix.rowTotals[row]));
   });
+
+  svg.append(...framed);
 
   // Totals below the columns: how much the other teams need from this team.
   const totalsY = gridY + n * CELL;

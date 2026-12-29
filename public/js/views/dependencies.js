@@ -144,8 +144,8 @@ export function renderDependencies(model) {
   const matrixLegend = h('div', { class: 'panel' }, h('h3', {}, 'How to read the matrix'),
     h('ul', { class: 'steps' },
       h('li', {}, 'A row depends on a column.'),
-      h('li', {}, 'The teal share of a circle shows the coordination cost compared with the highest cost, and the number is the cost.'),
-      h('li', {}, 'An orange ring marks two teams that depend on each other.'),
+      h('li', {}, 'A darker cell means a higher coordination cost, and the number is the cost.'),
+      h('li', {}, 'An orange outline marks two teams that depend on each other.'),
       h('li', {}, 'Teams are ordered by total cost.')),
     matrixView.matrix.mutualPairs > 0 && h('p', { class: 'muted' }, `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`));
 
@@ -155,7 +155,7 @@ export function renderDependencies(model) {
   const chartStack = h('div', { class: 'chart-stack' }, chartArea, total, teamsPanel, linksPanel);
   const modes = [
     { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on. A thicker line and a higher number mean a higher coordination cost.' },
-    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the filled part of a circle shows the coordination cost of everything that the row needs from the column.' },
+    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
   ];
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');

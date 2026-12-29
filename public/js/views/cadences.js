@@ -2,7 +2,6 @@ import { h, s } from '../dom.js';
 import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
-import { pie, have } from '../pie.js';
 import { pageHead, describe } from './page.js';
 import { ENTITIES, INK as INK_COLOUR, PROBLEM, TEAL as TEAL_COLOUR, strokeFor } from '../palette.js';
 
@@ -69,7 +68,7 @@ function renderRhythm(result) {
 function renderTiers(result, formats) {
   const labelW = 90;
   const cellW = 160;
-  const cellH = 64;
+  const cellH = 48;
   const head = 52;
   const width = labelW + formats.length * cellW + 2 * 80 + 8;
   const svg = baseChart(width, head + result.tiers.length * cellH + 8, 'tiers');
@@ -89,9 +88,8 @@ function renderTiers(result, formats) {
       const n = tier.formats[format];
       const x = labelW + column * cellW;
       svg.append(s('g', {},
-        s('rect', { x, y, width: cellW, height: cellH, fill: '#fff', stroke: '#d5e0e3' }),
-        ...(n > 0 ? [...pie(x + cellW / 2, y + cellH / 2 - 8, [have(Math.max(0.4, (n / max) * 4))]),
-          s('text', { x: x + cellW / 2, y: y + cellH - 11, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value' }, n)] : [])));
+        s('rect', { x, y, width: cellW, height: cellH, fill: n > 0 ? TEAL : '#fff', 'fill-opacity': n > 0 ? 0.15 + 0.7 * (n / max) : 1, stroke: '#d5e0e3' }),
+        n > 0 && s('text', { x: x + cellW / 2, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: n / max > 0.55 ? '#fff' : INK }, n)));
     });
     svg.append(s('text', { x: labelW + formats.length * cellW + 40, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, tier.count));
     svg.append(s('text', { x: labelW + formats.length * cellW + 120, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, tier.perMonth));
