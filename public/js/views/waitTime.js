@@ -109,7 +109,7 @@ export function renderWaitTime(model) {
   const result = analyseWaitTime(model);
   const modes = MODES;
   const chartArea = h('div', { class: 'chart-scroll' });
-  const cards = h('div', {});
+  const cards = h('div', { class: 'summary-col' });
   const side = h('div', { class: 'side' });
   const body = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, cards), side);
   const description = h('p', { class: 'muted' });

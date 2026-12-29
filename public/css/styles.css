@@ -184,3 +184,11 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 .table-box { width: 640px; max-width: 100%; margin-top: var(--s4); padding: var(--s3); background: var(--surface); border-radius: 14px; }
 .table-box h3 { color: var(--teal); }
 .chart-stack { max-width: 100%; }
+/* On wide screens the summary boxes stand in a column beside the chart; everything else spans the full width below it. */
+@media (min-width: 1100px) {
+  .chart-stack:not(.stacked) { display: grid; grid-template-columns: minmax(0, max-content) 240px; column-gap: var(--s4); justify-content: start; align-items: start; }
+  .chart-stack:not(.stacked) > * { grid-column: 1 / -1; }
+  .chart-stack:not(.stacked) > .chart-scroll { grid-column: 1; grid-row: 1; }
+  .chart-stack:not(.stacked) > .cards, .chart-stack:not(.stacked) > .summary-col { grid-column: 2; grid-row: 1; }
+  .chart-stack:not(.stacked) .cards { grid-template-columns: 240px; margin-top: 0; }
+}

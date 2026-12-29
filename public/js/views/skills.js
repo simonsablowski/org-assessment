@@ -100,6 +100,6 @@ export function renderSkills(model) {
     ],
   };
 
-  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, renderChart(result), mode.cards, gapTable), h('div', { class: 'side' }, ...mode.side));
+  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, h('div', { class: 'chart-scroll' }, renderChart(result)), mode.cards, gapTable), h('div', { class: 'side' }, ...mode.side));
   return h('section', {}, pageHead('Skills analysis', layout), describe(mode.description), layout);
 }

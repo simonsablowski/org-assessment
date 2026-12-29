@@ -182,7 +182,7 @@ export function renderCadences(model, waitTime) {
 
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
-  const cards = h('div', {});
+  const cards = h('div', { class: 'summary-col' });
   const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, chartArea, cards), side);
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');

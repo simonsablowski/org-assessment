@@ -17,7 +17,17 @@ export function fitChart(svg) {
 
   svg.style.minWidth = svg.style.maxWidth = `${Math.round(width)}px`;
   // The boxes below the chart (if any) are as wide as the chart.
-  svg.closest('.chart-stack')?.style.setProperty('--chart-width', `${Math.round(width)}px`);
+  arrange(svg.closest('.chart-stack'));
 }
+
+// The summary boxes stand beside the chart when the chart and a 240 px column fit next to each other, and below it otherwise.
+export function arrange(stack) {
+  const svg = stack?.querySelector('svg.chart');
+  if (!svg) return;
+  const chartWidth = parseFloat(svg.style.minWidth) || svg.getBoundingClientRect().width;
+  stack.classList.toggle('stacked', chartWidth + 24 + 240 > stack.clientWidth);
+}
+
+window.addEventListener('resize', () => document.querySelectorAll('.chart-stack').forEach(arrange));
 
 export const fitCharts = (root) => root.querySelectorAll('svg.chart').forEach(fitChart);
