@@ -49,10 +49,14 @@ export function renderStakeholders(model) {
 
   const people = [...model.stakeholders].sort((a, b) => a.id.localeCompare(b.id));
   const tiers = new Map(result.stakeholders.map((p) => [p.id, p]));
+  const OUTER = 272 * scale;
+  // All distances are stretched by one factor, so that the circle of the stakeholder who is farthest out touches the outer ring.
+  const bubble = (person) => 30 + person.influence * 3;
+  const stretch = Math.min(...people.map((person) => (OUTER - bubble(person)) / radiusFor(person.alignment)));
   const placed = people.map((person, i) => {
     const angle = (-90 + (360 / people.length) * i + 20) * (Math.PI / 180);
-    const r = radiusFor(person.alignment);
-    return { ...person, ...tiers.get(person.id), x: c + r * Math.cos(angle), y: c + r * Math.sin(angle), radius: 30 + person.influence * 3 };
+    const r = radiusFor(person.alignment) * stretch;
+    return { ...person, ...tiers.get(person.id), x: c + r * Math.cos(angle), y: c + r * Math.sin(angle), radius: bubble(person) };
   });
 
   for (const p of placed) {
@@ -64,8 +68,8 @@ export function renderStakeholders(model) {
   }
 
   svg.append(
-    s('rect', { x: c - 60, y: c - 18, width: 120, height: 36, rx: 8, class: 'centre-box' }),
-    fittedText(model.initiative, { x: c, y: c, maxWidth: 108, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
+    s('circle', { cx: c, cy: c, r: 52, class: 'centre-box' }),
+    fittedText(model.initiative, { x: c, y: c, maxWidth: 88, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
   );
 
   // The name sits inside its circle. A larger circle means more influence.
