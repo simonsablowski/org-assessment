@@ -17,7 +17,7 @@ Questions in italics are optional probes. Use them when the first answer is vagu
 
 ## The example in this guide
 
-The examples in the chapters, and the example sheet, follow one organisation. Example Shop runs a web shop and wants to launch subscription plans: customers can subscribe to a product and pay every month or every year. The piece of work that we follow is one request for a new plan, for example a yearly plan, from the first idea to the release in production. Five teams are involved: Storefront, Auth & Permissions, Billing, Notifications and Data & Reporting.
+The examples in the chapters, and the example sheet, follow one organisation. Example shop runs a web shop and wants to launch subscription plans: customers can subscribe to a product and pay every month or every year. The piece of work that we follow is one request for a new plan, for example a yearly plan, from the first idea to the release in production. Five teams are involved: Storefront, Auth & Permissions, Billing, Notifications and Data & Reporting.
 
 Every chapter shows the rows of this example after the entering instructions. The complete example sheet can be opened [as a sheet](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit) or [in the app](https://simonsablowski.github.io/org-assessment/?organisation=example). The questions also give examples from other kinds of organisations, such as an insurance company or a hospital. These do not have to fit the example initiative. Use the ones that are close to the work of your client.
 
@@ -89,7 +89,7 @@ The name is shown in the header of the app. The initiative is shown in the centr
 
 | Property | Value |
 | --- | --- |
-| Name | Example Shop |
+| Name | Example shop |
 | Initiative | Subscription plans |
 
 ### Watch out for
