@@ -361,7 +361,7 @@ The level of a team is the level of its best person. How many people have the sk
 3. For each skill and team: what is the level that the best person in the team needs to have, so that the team can deliver this initiative without waiting for others?
 4. For each skill and team: what is the level that the team has today? Use the level of the best person in the team.
    a. *If you needed this today, could that person do it without help from outside?*
-   b. *If the team cannot agree between two levels, enter the lower one and write the reason in a note.*
+   b. *If the team cannot agree between two levels, enter the lower one.*
 5. For each skill and team: how many people in the team have this skill at level 2 or higher? (If this is not known, leave the answer empty.)
    a. *A value of 1 means that the team depends on one person. Note it. The app marks such cases as a single point of failure.*
 
