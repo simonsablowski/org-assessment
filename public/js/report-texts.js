@@ -72,12 +72,13 @@ export const SCALES = {
     ['3', 'High: the other team often delays the work, or the work is blocked until it delivers'],
   ],
   skillLevels: [
-    ['0', 'None: the team does not have this skill'],
-    ['1', 'Knows the theory'],
-    ['2', 'Has some experience'],
-    ['3', 'Can work autonomously'],
-    ['4', 'Can mentor others'],
+    ['0 None', 'Nobody in the team has this skill.'],
+    ['1 Awareness', 'At least one person understands the basics but has not applied them in this team\'s work.'],
+    ['2 Practised', 'At least one person has applied it in real work, with support from others.'],
+    ['3 Independent', 'At least one person can do it alone and to the standard the work needs.'],
+    ['4 Mentor', 'At least one person can also teach it to others and review their work.'],
   ],
+
   alignment: [
     ['1', 'Opposed. They actively work against it.'],
     ['2', 'Sceptical. They have serious concerns.'],

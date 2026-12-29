@@ -342,13 +342,15 @@ The skills analysis compares the skill level that every team has today with the 
 
 Read the scale out loud and show it on the screen.
 
-| Level | Meaning |
-| --- | --- |
-| 0 | None: the team does not have this skill |
-| 1 | Knows the theory |
-| 2 | Has some experience |
-| 3 | Can work autonomously |
-| 4 | Can mentor others |
+| Level | Label | Meaning |
+| --- | --- | --- |
+| 0 | None | Nobody in the team has this skill. |
+| 1 | Awareness | At least one person understands the basics but has not applied them in this team's work. |
+| 2 | Practised | At least one person has applied it in real work, with support from others. |
+| 3 | Independent | At least one person can do it alone and to the standard the work needs. |
+| 4 | Mentor | At least one person can also teach it to others and review their work. |
+
+The level of a team is the level of its best person. How many people have the skill is entered separately in the People column.
 
 ### Questions
 
@@ -356,10 +358,10 @@ Read the scale out loud and show it on the screen.
    a. *What caused the delays or the rework in the past?*
    b. *Which skills are mentioned in the dependencies of chapter 4 as knowledge dependencies?*
 2. For each skill, which of the teams from chapter 4 need it? (A skill does not have to be assigned to every team.)
-3. For each skill and team: what is the level that the team needs in order to deliver this initiative without waiting for others?
-4. For each skill and team: what is the level that the team has today? Use the level of the team as a whole, not of the best person.
-   a. *If you needed this today, could the team do it without help from outside?*
-   b. *If the most experienced person were on holiday, what level would the team have?*
+3. For each skill and team: what is the level that the best person in the team needs to have, so that the team can deliver this initiative without waiting for others?
+4. For each skill and team: what is the level that the team has today? Use the level of the best person in the team.
+   a. *If you needed this today, could that person do it without help from outside?*
+   b. *If the team cannot agree between two levels, enter the lower one and write the reason in a note.*
 5. For each skill and team: how many people in the team have this skill at level 2 or higher? (If this is not known, leave the answer empty.)
    a. *A value of 1 means that the team depends on one person. Note it. The app marks such cases as a single point of failure.*
 
@@ -391,7 +393,7 @@ The example sheet has 17 rows. These are six of them.
 ### Watch out for
 
 - Needed should not be lower than Current. If a team has a higher level than it needs, enter the same number in both columns, because the gap is zero.
-- Do not enter a needed level of 4 everywhere. Level 4 means that the team can mentor others, which is rarely required.
+- Do not enter a needed level of 4 everywhere. Level 4 means that someone in the team can teach the skill to others, which is rarely required.
 - The skills analysis uses the team names to build a matrix. A misspelled team name creates a new team in the matrix.
 
 ## Chapter 6: Stakeholders

@@ -4,7 +4,7 @@
 // The gap is needed minus current, and only counts when it is positive. People is optional: the number of people
 // in the team who have the skill. A skill that only one person in a team has is a single point of failure of that team.
 
-export const SKILL_LEVELS = ['No clue', 'Knows the theory', 'Some experience', 'Can work autonomously', 'Can mentor others'];
+export const SKILL_LEVELS = ['None', 'Awareness', 'Practised', 'Independent', 'Mentor'];
 
 export function analyseSkills(model) {
   const teams = [...new Set(model.rows.map((row) => row.team))];
