@@ -5,8 +5,13 @@ A web application that helps assess the strengths and weaknesses of an organisat
 ## Methods
 
 1. **Wait time analysis**, based on value stream mapping.
-2. **Dependency analysis**, including coordination cost estimates.
-3. **Stakeholder analysis**, with tiers 1, 2 and 3 derived from influence, dependency and alignment risk.
+2. **Decision analysis**, with the Cynefin domain of every decision.
+3. **Dependency analysis**, including coordination cost estimates.
+4. **Skills analysis**, comparing current and needed skill levels per team.
+5. **Stakeholder analysis**, with tiers 1, 2 and 3 derived from influence, dependency and alignment risk.
+6. **Cadence analysis**, comparing the rhythm of touchpoints with the waiting times.
+
+The menu, the report, the facilitation guide and the tabs of the Google Sheets all follow this order, which is the order of the course modules.
 
 ## Running it
 
@@ -57,11 +62,11 @@ Each organisation or participant has one Google Sheet, shared so that anyone wit
 | --- | --- |
 | Organisation | Property, Value. Rows "Name" and "Initiative". |
 | Wait time | Step, Working (days), Waiting (days), Wait type. Wait type is empty, Cadence, Decision gate or Queue. |
+| Decisions (optional) | Decision, Domain, Waiting, Approvals, Note. One row per decision that one piece of work needs during its lifetime, in order. Domain is the Cynefin domain: Clear, Complicated, Complex, Chaotic or Confused. Waiting is in days and approvals is the number of approval gates. Decisions in the complex or chaotic domain that pass an approval gate are flagged in the decision analysis. At most 20 rows. |
 | Dependencies | Team, Depends on, Type, Frequency, Risk. One row per dependency, type is Technical, Approval or Knowledge. Leave "Depends on" empty for a team without dependencies. |
 | Skills (optional) | Skill, Team, Current, Needed, People. One row per skill and team. Current and needed level from 0 (none) to 4, following the scale of the course: 1 knows the theory, 2 some experience, 3 can work autonomously, 4 can mentor others. People is the number of people in the team who have the skill and can be left empty. Without this tab the skills analysis is not shown. |
-| Decisions (optional) | Decision, Domain, Waiting, Approvals, Note. One row per decision that one piece of work needs during its lifetime, in order. Domain is the Cynefin domain: Clear, Complicated, Complex, Chaotic or Confused. Waiting is in days and approvals is the number of approval gates. Decisions in the complex or chaotic domain that pass an approval gate are flagged in the decision analysis. At most 20 rows. |
-| Cadences (optional) | Touchpoint, Format, Interval, Tier, Participants, Purpose, Wait time step. One row per touchpoint of the alignment cadence. Format is Written update, Review meeting, Working session or Informal touchpoint, interval is in days and tier is empty or from 1 to 3. Wait time step is empty or the name of a step in the tab Wait time that waits for this touchpoint. Without this tab the cadence analysis is not shown. |
 | Stakeholders | Stakeholder, Influence, Dependency, Alignment, Communication intensity. Influence, dependency and alignment from 1 to 5, communication intensity from 0 to 3. |
+| Cadences (optional) | Touchpoint, Format, Interval, Tier, Participants, Purpose, Wait time step. One row per touchpoint of the alignment cadence. Format is Written update, Review meeting, Working session or Informal touchpoint, interval is in days and tier is empty or from 1 to 3. Wait time step is empty or the name of a step in the tab Wait time that waits for this touchpoint. Without this tab the cadence analysis is not shown. |
 
 Colours and positions of teams are chosen automatically. Errors name the tab and the row.
 

@@ -14,10 +14,10 @@ import { VERSION, REPOSITORY } from './version.js';
 
 const analyses = [
   { path: 'wait-time', label: 'Wait time', title: 'Wait time', icon: 'clock', render: (d) => renderWaitTime(d.waitTime) },
-  { path: 'dependencies', label: 'Dependencies', title: 'Dependency', icon: 'network', render: (d) => renderDependencies(d.teamDependencies) },
-  { path: 'stakeholders', label: 'Stakeholders', title: 'Stakeholder', icon: 'users', render: (d) => renderStakeholders(d.stakeholderMap) },
-  { path: 'skills', label: 'Skills', title: 'Skills', icon: 'pie', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
   { path: 'decisions', label: 'Decisions', title: 'Decision', icon: 'decision', render: (d) => renderDecisions(d.decisions), available: (d) => d.decisions !== null },
+  { path: 'dependencies', label: 'Dependencies', title: 'Dependency', icon: 'network', render: (d) => renderDependencies(d.teamDependencies) },
+  { path: 'skills', label: 'Skills', title: 'Skills', icon: 'pie', render: (d) => renderSkills(d.skills), available: (d) => d.skills !== null },
+  { path: 'stakeholders', label: 'Stakeholders', title: 'Stakeholder', icon: 'users', render: (d) => renderStakeholders(d.stakeholderMap) },
   { path: 'cadences', label: 'Cadences', title: 'Cadence', icon: 'calendar', render: (d) => renderCadences(d.cadences, d.waitTime), available: (d) => d.cadences !== null },
 ];
 // The report is the last page. It is built from the analyses that have data.
