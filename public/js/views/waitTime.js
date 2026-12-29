@@ -2,7 +2,7 @@ import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead } from './page.js';
-import { ENTITIES, TEAL, WAIT_BAR, strokeFor } from '../palette.js';
+import { ENTITIES, TEAL, TEAL_STROKE, WAIT_BAR, WAIT_STROKE, strokeFor } from '../palette.js';
 
 const TYPE_COLOURS = { cadence: ENTITIES[3], decision: ENTITIES[4], queue: ENTITIES[2], [UNCATEGORISED]: WAIT_BAR };
 
@@ -17,11 +17,11 @@ function renderChart(model, result, mode) {
   const barSpace = width - labelWidth - valueWidth;
   const longest = Math.max(1, ...steps.map((step) => step.working + step.waiting));
   const scale = barSpace / longest;
-  const rowH = 32;
-  const top = 76;
+  const rowH = 40;
+  const top = 80;
   const height = top + steps.length * rowH + 8;
   const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_BAR);
-  const waitLook = (type) => ({ fill: waitColour(type), stroke: mode === 'types' && type !== UNCATEGORISED ? strokeFor(TYPE_COLOURS[type]) : null, 'stroke-width': 1 });
+  const waitLook = (type) => ({ fill: waitColour(type), stroke: mode === 'types' && type !== UNCATEGORISED ? strokeFor(TYPE_COLOURS[type]) : WAIT_STROKE, 'stroke-width': 1 });
 
   const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: `min-width:${Math.min(width, 640)}px;max-width:${width}px` });
 
@@ -30,8 +30,8 @@ function renderChart(model, result, mode) {
   svg.append(s('text', { x: 0, y: 30, class: 'step-name', 'dominant-baseline': 'central' }, 'Lead time'));
   for (const seg of result.segments) {
     if (seg.length === 0) continue;
-    const look = seg.kind === 'working' ? { fill: TEAL } : waitLook(seg.waitType);
-    svg.append(s('rect', { x: dayX(seg.start), y: 18, width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)), height: 24, ...look },
+    const look = seg.kind === 'working' ? { fill: TEAL, stroke: TEAL_STROKE, 'stroke-width': 1 } : waitLook(seg.waitType);
+    svg.append(s('rect', { x: dayX(seg.start), y: 16, width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)), height: 28, ...look },
       s('title', {}, `${seg.step}: ${seg.kind} ${days(seg.length)}`)));
   }
 
@@ -41,10 +41,10 @@ function renderChart(model, result, mode) {
     const waitW = step.waiting * scale;
     const workW = step.working * scale;
     const group = s('g', {}, s('title', {}, `${step.name}: waiting ${days(step.waiting)}, working ${days(step.working)}`));
-    group.append(fittedText(step.name, { x: 0, y: y + 9, maxWidth: labelWidth - 12, maxLines: 1, font: FONTS.stepName, class: 'step-name', anchor: 'start' }));
-    if (step.waiting > 0) group.append(s('rect', { x: barX, y, width: waitW, height: 18, rx: 3, ...waitLook(type) }));
-    if (step.working > 0) group.append(s('rect', { x: barX + waitW, y, width: workW, height: 18, rx: 3, fill: TEAL }));
-    group.append(s('text', { x: barX + waitW + workW + 10, y: y + 9, 'dominant-baseline': 'central', class: 'row-label' }, `${step.waiting} waiting, ${step.working} working`));
+    group.append(fittedText(step.name, { x: 0, y: y + 12, maxWidth: labelWidth - 12, maxLines: 1, font: FONTS.stepName, class: 'step-name', anchor: 'start' }));
+    if (step.waiting > 0) group.append(s('rect', { x: barX, y, width: waitW, height: 24, rx: 4, ...waitLook(type) }));
+    if (step.working > 0) group.append(s('rect', { x: barX + waitW, y, width: workW, height: 24, rx: 4, fill: TEAL, stroke: TEAL_STROKE, 'stroke-width': 1 }));
+    group.append(s('text', { x: barX + waitW + workW + 10, y: y + 12, 'dominant-baseline': 'central', class: 'row-label' }, `${step.waiting} waiting, ${step.working} working`));
     svg.append(group);
   });
   return svg;

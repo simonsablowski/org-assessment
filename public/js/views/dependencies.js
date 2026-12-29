@@ -7,7 +7,7 @@ import { LINE, strokeFor } from '../palette.js';
 import { renderMatrix } from './matrix.js';
 
 const NODE = { w: 140, h: 56 };
-const LABEL = { w: 50, h: 15 };
+const PILL = { w: 32, h: 24 };
 const STYLES = {
   technical: { label: 'Technical', dash: null },
   approval: { label: 'Approval', dash: '9 6' },
@@ -47,17 +47,18 @@ export function renderDependencies(model) {
 
   const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', 'data-export-name': 'dependencies', style: `min-width:${Math.min(Math.round(width), 760)}px;max-width:${Math.round(width)}px` });
   svg.append(s('defs', {},
-    s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' },
+    s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 12, markerHeight: 12, markerUnits: 'userSpaceOnUse', orient: 'auto' },
       s('path', { d: 'M0,0 L10,5 L0,10 z', fill: LINE }))));
 
-  // Parallel links between the same two teams are drawn side by side.
+  // Parallel links between the same two teams are drawn as curves that bow to different sides.
   const groups = new Map();
   for (const link of result.dependencies) {
     const key = [link.team, link.dependsOn].sort().join('|');
     groups.set(key, [...(groups.get(key) ?? []), link]);
   }
 
-  const labels = [];
+  const inside = (c, p) => Math.abs(p.x - c.x) <= NODE.w / 2 && Math.abs(p.y - c.y) <= NODE.h / 2;
+  const pills = [];
   for (const [key, group] of groups) {
     const [a, b] = key.split('|');
     const pa = pos.get(a);
@@ -65,34 +66,30 @@ export function renderDependencies(model) {
     const len = Math.hypot(pb.x - pa.x, pb.y - pa.y);
     const perp = { x: -(pb.y - pa.y) / len, y: (pb.x - pa.x) / len };
     group.forEach((link, i) => {
-      const offset = (i - (group.length - 1) / 2) * 34;
+      const bow = group.length === 1 ? 28 : (i - (group.length - 1) / 2) * 56;
       const from = pos.get(link.team);
       const to = pos.get(link.dependsOn);
-      // The line runs between the centres, moved sideways by `offset`. It starts where it leaves the box of
-      // the team and ends where it enters the box it points to, so the arrow tip always touches that box.
-      const start = { x: from.x + perp.x * offset, y: from.y + perp.y * offset };
-      const direction = { x: to.x - from.x, y: to.y - from.y };
-      const leaving = insideBox(from, start, direction);
-      const entering = insideBox(to, start, direction);
-      const tStart = leaving ? leaving[1] : 0;
-      const tEnd = entering ? entering[0] : 1;
-      const at = (t) => ({ x: start.x + direction.x * t, y: start.y + direction.y * t });
-      const q1 = at(tStart);
-      const q2 = at(tEnd);
-      svg.append(s('line', {
-        x1: q1.x, y1: q1.y, x2: q2.x, y2: q2.y,
-        class: 'dep-line',
-        'stroke-dasharray': STYLES[link.type].dash,
-        'marker-end': 'url(#arrow)',
+      const control = { x: (from.x + to.x) / 2 + perp.x * 2 * bow, y: (from.y + to.y) / 2 + perp.y * 2 * bow };
+      const point = (t) => ({
+        x: (1 - t) * (1 - t) * from.x + 2 * (1 - t) * t * control.x + t * t * to.x,
+        y: (1 - t) * (1 - t) * from.y + 2 * (1 - t) * t * control.y + t * t * to.y,
+      });
+      // The curve starts where it leaves the box of its team and ends where it enters the box it points to.
+      const steps = 240;
+      let tStart = 0;
+      let tEnd = 1;
+      for (let k = 0; k <= steps; k += 1) if (inside(from, point(k / steps))) tStart = k / steps;
+      for (let k = steps; k >= 0; k -= 1) if (inside(to, point(k / steps))) tEnd = k / steps;
+      const samples = Array.from({ length: 41 }, (_, k) => point(tStart + ((tEnd - tStart) * k) / 40));
+      const width = Math.min(1.5 + link.cost * 0.4, 8);
+      svg.append(s('path', {
+        d: `M${samples.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L')}`,
+        class: 'dep-line', 'stroke-width': width, 'stroke-dasharray': STYLES[link.type].dash, 'marker-end': 'url(#arrow)',
       }, s('title', {}, `${link.team} to ${link.dependsOn}: ${STYLES[link.type].label}, ${link.frequency} × ${link.risk} = ${link.cost}`)));
-      // The label sits in the middle of its own line, on a white background, so that it is clear which line it belongs to.
-      // Labels of parallel lines are staggered along the lines so that they do not touch the neighbouring line.
-      // If that spot is taken by another label or a team box, the label slides along its line (see placeLabels).
-      const text = `${link.frequency} × ${link.risk} = ${link.cost}`;
-      const t0 = 0.5 + (i - (group.length - 1) / 2) * 0.28;
-      const candidates = [t0, ...Array.from({ length: 33 }, (_, k) => 0.1 + k * 0.025).sort((a, b) => Math.abs(a - 0.5) - Math.abs(b - 0.5))]
-        .map((t) => ({ x: q1.x + (q2.x - q1.x) * t, y: q1.y + (q2.y - q1.y) * t, w: LABEL.w, h: LABEL.h }));
-      labels.push({ text, candidates });
+      // The cost sits in a pill on its own line. If that spot is taken, the pill slides along its line (see placeLabels).
+      const candidates = Array.from({ length: 33 }, (_, k) => 0.1 + k * 0.025).sort((p, q) => Math.abs(p - 0.5) - Math.abs(q - 0.5))
+        .map((t) => ({ ...point(tStart + (tEnd - tStart) * t), w: PILL.w, h: PILL.h }));
+      pills.push({ text: String(link.cost), candidates });
     });
   }
 
@@ -106,8 +103,10 @@ export function renderDependencies(model) {
     ));
   }
   const boxes = model.teams.map((team) => ({ x: pos.get(team.id).x, y: pos.get(team.id).y, w: NODE.w, h: NODE.h }));
-  const placed = placeLabels(labels.map((l) => l.candidates), boxes);
-  labels.forEach((l, i) => svg.append(s('text', { x: placed[i].x, y: placed[i].y + 4, 'text-anchor': 'middle', class: 'dep-label' }, l.text)));
+  const placed = placeLabels(pills.map((l) => l.candidates), boxes);
+  pills.forEach((l, i) => svg.append(s('g', {},
+    s('rect', { x: placed[i].x - PILL.w / 2, y: placed[i].y - PILL.h / 2, width: PILL.w, height: PILL.h, rx: PILL.h / 2, class: 'dep-pill' }),
+    s('text', { x: placed[i].x, y: placed[i].y, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'dep-label' }, l.text))));
 
   const diagramLegend = h('div', { class: 'panel' },
     h('h3', {}, 'Legend'),
@@ -128,36 +127,42 @@ export function renderDependencies(model) {
 
   const total = h('div', { class: 'cards cards-2' }, h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, 'Total coordination cost'), h('div', { class: 'card-value' }, result.totalCost)));
 
-  const table = h('table', { class: 'table' },
-    h('thead', {}, h('tr', {}, ...['Team', 'Outgoing', 'Incoming', 'Total'].map((t) => h('th', {}, t)))),
-    h('tbody', {}, ...result.teams.map((t) => h('tr', {}, h('td', {}, t.name), h('td', {}, t.outgoing), h('td', {}, t.incoming), h('td', {}, h('strong', {}, t.total))))),
+  const table = h('table', { class: 'table table-fixed' },
+    h('thead', {}, h('tr', {}, h('th', {}, 'Team'), ...['Outgoing', 'Incoming', 'Total'].map((t) => h('th', { class: 'num' }, t)))),
+    h('tbody', {}, ...result.teams.map((t) => h('tr', {}, h('td', {}, t.name), h('td', { class: 'num' }, t.outgoing), h('td', { class: 'num' }, t.incoming), h('td', { class: 'num' }, h('strong', {}, t.total))))),
   );
-  const teamsPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Cost by team'), table,
-    h('p', { class: 'muted' }, 'An arrow points from the team that depends to the team it depends on.'));
+  const teamsPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Cost by team'), table);
+  // The calculation behind every line: frequency times risk.
+  const linksPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Dependencies'),
+    h('table', { class: 'table table-fixed' },
+      h('thead', {}, h('tr', {}, h('th', {}, 'From'), h('th', {}, 'Depends on'), h('th', { class: 'num' }, 'Freq.'), h('th', { class: 'num' }, 'Risk'), h('th', { class: 'num' }, 'Cost'))),
+      h('tbody', {}, ...[...result.dependencies].sort((p, q) => q.cost - p.cost).map((d) => h('tr', {},
+        h('td', {}, d.team), h('td', {}, d.dependsOn), h('td', { class: 'num' }, d.frequency), h('td', { class: 'num' }, d.risk), h('td', { class: 'num' }, h('strong', {}, d.cost)))))));
 
   // The matrix shows the same data as a grid. Its chart and legend replace the diagram when the view is switched.
   const matrixView = renderMatrix(result);
   const matrixLegend = h('div', { class: 'panel' }, h('h3', {}, 'How to read the matrix'),
     h('ul', { class: 'steps' },
       h('li', {}, 'A row depends on a column.'),
-      h('li', {}, 'A darker cell means a higher coordination cost.'),
-      h('li', {}, 'An orange frame marks two teams that depend on each other.'),
+      h('li', {}, 'The teal share of a circle shows the coordination cost compared with the highest cost, and the number is the cost.'),
+      h('li', {}, 'An orange ring marks two teams that depend on each other.'),
       h('li', {}, 'Teams are ordered by total cost.')),
     matrixView.matrix.mutualPairs > 0 && h('p', { class: 'muted' }, `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`));
 
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
   const layout = h('div', { class: 'split' });
-  const chartStack = h('div', { class: 'chart-stack' }, chartArea, total, teamsPanel);
+  const chartStack = h('div', { class: 'chart-stack' }, chartArea, total, teamsPanel, linksPanel);
   const modes = [
-    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on, and its label shows frequency times risk.' },
-    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
+    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on. A thicker line and a higher number mean a higher coordination cost.' },
+    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the filled part of a circle shows the coordination cost of everything that the row needs from the column.' },
   ];
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');
   const show = (id) => {
     const mode = modes.find((m) => m.id === id);
     description.textContent = mode.description;
+    linksPanel.hidden = id !== 'diagram';
     chartArea.replaceChildren(mode.chart);
     side.replaceChildren(mode.legend, calc);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));

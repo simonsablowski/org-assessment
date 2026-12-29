@@ -17,6 +17,8 @@ export const PROBLEM = '#c0571b';
 // Waiting time: boxes and bars.
 export const WAIT = '#e7e7e7';
 export const WAIT_BAR = '#c9c9c9';
+export const WAIT_STROKE = '#a8a8a8';
+export const TEAL_STROKE = '#0a4651';
 export const LINE = '#8a979b';
 
 // Eight light colours, because a sheet may have up to sixteen teams and then repeats them.

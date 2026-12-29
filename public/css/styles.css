@@ -56,13 +56,14 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 /* A chart is drawn directly on the page. */
 .chart-scroll { overflow-x: auto; width: fit-content; max-width: 100%; }
 .row-label { font-size: 12px; fill: #444; }
-.step-name { font-size: 14px; font-weight: 600; fill: #222; }
+.step-name { font-size: 14px; font-weight: 600; fill: var(--text); }
 .cell-working { font-size: 18px; font-weight: 700; fill: #fff; }
 .cell-waiting { font-size: 18px; font-weight: 700; fill: #222; }
-.dep-line { stroke: #8a979b; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.dep-line { stroke: #8a979b; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.dep-pill { fill: #fff; stroke: #8a979b; stroke-width: 1; }
 .node { rx: 8; }
 .node-name { font-size: 14px; font-weight: 700; fill: #272727; }
-.dep-label { font-size: 12px; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.dep-label { font-size: 12px; font-weight: 700; fill: var(--text); }
 .comm-line { stroke: #9aa9ad; }
 .centre-box { fill: var(--teal); }
 .bubble-label { font-size: 12px; font-weight: 600; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
@@ -100,6 +101,9 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin-top: var(--s2); }
 .table th, .table td { text-align: left; padding: var(--s1) var(--s2); border-bottom: 1px solid #e3e3e3; overflow-wrap: break-word; }
+.table-fixed { table-layout: fixed; }
+.table-fixed .num { width: 88px; text-align: right; }
+.table-fixed .narrow { width: 64px; }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
 
 /* ---- Controls ------------------------------------------------------------------------------------------------ */
@@ -157,7 +161,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 /* Dependency matrix. */
 .matrix-head { font-size: 12px; font-weight: 600; fill: #222; }
 .matrix-self { fill: #eef2f3; stroke: #d5e0e3; }
-.matrix-value { font-size: 14px; font-weight: 700; }
+.matrix-value { font-size: 14px; font-weight: 700; fill: var(--text); }
 .matrix-total { font-size: 14px; font-weight: 700; fill: #222; }
 
 .skill-mark { font-size: 12px; font-weight: 700; fill: #fff; }
@@ -169,7 +173,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 /* Vertical rhythm of a page: title row, toggle and description each end on the grid. */
 .page-head { margin-bottom: var(--s3); }
 .toggle { margin-bottom: var(--s3); }
-section > p.muted { margin: 0 0 var(--s4); }
+section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--text); }
 .domain-entry { margin-bottom: var(--s2); }
 .domain-entry p { margin: 0; }
 

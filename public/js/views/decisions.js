@@ -56,9 +56,8 @@ function renderSequence(result) {
     lines.forEach((line, n) => svg.append(s('text', { x: 0, y: y + rowH / 2 + (n - (lines.length - 1) / 2) * 16, 'dominant-baseline': 'central', class: 'row-label', 'text-anchor': 'start' }, line)));
     svg.append(s('rect', {
       x: x(decision.start), y: y + 8, width: Math.max((decision.waiting / total) * barW, 2), height: 32, rx: 8,
-      fill: DOMAIN_COLOURS[decision.domain], stroke: strokeFor(DOMAIN_COLOURS[decision.domain]), 'stroke-width': 1,
+      fill: DOMAIN_COLOURS[decision.domain], stroke: decision.flagged ? RED : strokeFor(DOMAIN_COLOURS[decision.domain]), 'stroke-width': decision.flagged ? 2 : 1,
     }));
-    if (decision.flagged) svg.append(s('rect', { x: x(decision.start) - 8, y: y + 8, width: 4, height: 32, rx: 2, fill: RED }));
     const end = x(decision.start + decision.waiting);
     const label = `${days(decision.waiting)}${decision.approvals > 0 ? `, ${plural(decision.approvals, 'approval')}` : ''}`;
     svg.append(s('text', { x: end + 8, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label', style: decision.flagged ? `fill:${RED}` : null }, decision.flagged ? `${label}, does not fit` : label));
@@ -80,17 +79,15 @@ function renderDomains(result) {
   });
   result.domains.forEach((item, i) => {
     const y = 8 + i * rowH;
-    svg.append(s('text', { x: 0, y: y + 26, class: 'step-name' }, item.domain));
+    svg.append(s('text', { x: 0, y: y + 24, 'dominant-baseline': 'central', class: 'step-name' }, item.domain));
     svg.append(s('rect', { x: barX, y: y + 8, width: barW, height: 32, rx: 8, fill: '#f4f7f8' }));
     if (item.waiting > 0) {
       svg.append(s('rect', {
         x: barX, y: y + 8, width: (item.waiting / max) * barW, height: 32, rx: 8,
-        fill: DOMAIN_COLOURS[item.domain], stroke: strokeFor(DOMAIN_COLOURS[item.domain]), 'stroke-width': 1,
+        fill: DOMAIN_COLOURS[item.domain], stroke: item.flagged > 0 ? RED : strokeFor(DOMAIN_COLOURS[item.domain]), 'stroke-width': item.flagged > 0 ? 2 : 1,
       }));
-      if (item.flagged > 0) svg.append(s('rect', { x: barX - 8, y: y + 8, width: 4, height: 32, rx: 2, fill: RED }));
     }
-    svg.append(s('text', { x: barX + barW + 12, y: y + 22, class: 'step-name' }, days(item.waiting)));
-    svg.append(s('text', { x: barX + barW + 12, y: y + 24, 'dominant-baseline': 'central', class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
+    svg.append(s('text', { x: barX + barW + 12, y: y + 24, 'dominant-baseline': 'central', class: 'row-label' }, `${days(item.waiting)}, ${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
   });
   return svg;
 }
@@ -110,7 +107,7 @@ function legend(result, mode) {
         'A row is a Cynefin domain, and the bar is the total time that its decisions wait.',
         'The label shows how many decisions the domain has and its share of the total waiting time.',
       ]),
-    'An orange marker beside a bar flags a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
+    'An orange outline around a bar flags a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
 
   const flagged = panel('Decisions that do not fit',
     h('p', { class: 'muted' }, result.flagged.length === 0

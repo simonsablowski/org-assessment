@@ -2,6 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
+import { pie, have } from '../pie.js';
 import { pageHead, describe } from './page.js';
 import { ENTITIES, INK as INK_COLOUR, PROBLEM, TEAL as TEAL_COLOUR, strokeFor } from '../palette.js';
 
@@ -28,7 +29,7 @@ function baseChart(width, height, mode) {
 function renderRhythm(result) {
   const labelX = 56;
   const axisX = 240;
-  const weekW = 36;
+  const weekW = 52;
   const weeks = HORIZON_DAYS / 7;
   const rowH = 32;
   const top = 40;
@@ -67,8 +68,8 @@ function renderRhythm(result) {
 // Grid of tiers and formats: how many touchpoints of each format a tier has, and how often the tier is contacted.
 function renderTiers(result, formats) {
   const labelW = 90;
-  const cellW = 120;
-  const cellH = 48;
+  const cellW = 160;
+  const cellH = 64;
   const head = 52;
   const width = labelW + formats.length * cellW + 2 * 80 + 8;
   const svg = baseChart(width, head + result.tiers.length * cellH + 8, 'tiers');
@@ -88,8 +89,9 @@ function renderTiers(result, formats) {
       const n = tier.formats[format];
       const x = labelW + column * cellW;
       svg.append(s('g', {},
-        s('rect', { x, y, width: cellW, height: cellH, fill: n > 0 ? TEAL : '#fff', 'fill-opacity': n > 0 ? 0.15 + 0.7 * (n / max) : 1, stroke: '#d5e0e3' }),
-        n > 0 && s('text', { x: x + cellW / 2, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: n / max > 0.55 ? '#fff' : INK }, n)));
+        s('rect', { x, y, width: cellW, height: cellH, fill: '#fff', stroke: '#d5e0e3' }),
+        ...(n > 0 ? [...pie(x + cellW / 2, y + cellH / 2 - 8, [have(Math.max(0.4, (n / max) * 4))]),
+          s('text', { x: x + cellW / 2, y: y + cellH - 11, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value' }, n)] : [])));
     });
     svg.append(s('text', { x: labelW + formats.length * cellW + 40, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, tier.count));
     svg.append(s('text', { x: labelW + formats.length * cellW + 120, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, tier.perMonth));
@@ -100,7 +102,7 @@ function renderTiers(result, formats) {
 // Waits that are linked to a touchpoint: the wait compared with the rhythm of the touchpoint.
 function renderWaiting(result) {
   const labelW = 230;
-  const barW = 330;
+  const barW = 540;
   const rowH = 48;
   const top = 8;
   const width = labelW + barW + 150;
