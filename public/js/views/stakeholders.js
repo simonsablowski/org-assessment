@@ -109,10 +109,10 @@ export function renderStakeholders(model) {
       h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
   const tierTable = () => h('div', { class: 'table-box' }, h('h3', {}, 'Scores'),
     h('table', { class: 'table table-fixed table-compact' },
-      h('thead', {}, h('tr', {}, h('th', { class: 'narrow' }, 'Tier'), h('th', {}, 'Stakeholder'), ...['Power', 'Need', 'Resist.', 'Score'].map((t) => h('th', { class: 'num' }, t)))),
+      h('thead', {}, h('tr', {}, h('th', { class: 'narrow' }, 'Tier'), h('th', {}, 'Stakeholder'), ...['Power', 'Need', 'Support', 'Contact', 'Resist.', 'Score'].map((t) => h('th', { class: 'num' }, t)))),
       h('tbody', {}, ...result.stakeholders.map((p) => h('tr', {},
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
-        h('td', {}, p.name), h('td', { class: 'num' }, p.influence), h('td', { class: 'num' }, p.dependency), h('td', { class: 'num' }, p.alignmentRisk), h('td', { class: 'num' }, h('strong', {}, p.score)))))));
+        h('td', {}, p.name), h('td', { class: 'num' }, p.influence), h('td', { class: 'num' }, p.dependency), h('td', { class: 'num' }, p.alignment), h('td', { class: 'num' }, p.communicationIntensity), h('td', { class: 'num' }, p.alignmentRisk), h('td', { class: 'num' }, h('strong', {}, p.score)))))));
 
   const tiersHow = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },
