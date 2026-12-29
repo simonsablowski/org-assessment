@@ -105,8 +105,7 @@ export function renderStakeholders(model) {
   const { tier1MinScore, tier2MinScore } = model.tiering;
   const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
     h('ul', { class: 'steps' },
-      h('li', {}, 'Score = decision power + need + resistance.'),
-      h('li', {}, 'Resistance = 6 minus support.'),
+      h('li', {}, 'Score = decision power + need + resistance. Low support means high resistance (6 minus support).'),
       h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
   const tierTable = () => h('div', { class: 'table-box' }, h('h3', {}, 'Scores'),
     h('table', { class: 'table table-fixed table-compact' },
