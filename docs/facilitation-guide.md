@@ -15,6 +15,12 @@ Each chapter has the same structure:
 
 Questions in italics are optional probes. Use them when the first answer is vague.
 
+## The example in this guide
+
+The examples in the chapters, and the example sheet, follow one organisation. Example Shop runs a web shop and wants to launch subscription plans: customers can subscribe to a product and pay every month or every year. The piece of work that we follow is one request for a new plan, for example a yearly plan, from the first idea to the release in production. Five teams are involved: Storefront, Auth & Permissions, Billing, Notifications and Data & Reporting.
+
+Every chapter shows the rows of this example after the entering instructions. The complete example sheet can be opened [as a sheet](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit) or [in the app](https://simonsablowski.github.io/org-assessment/?organisation=example). The questions also give examples from other kinds of organisations, such as an insurance company or a hospital. These do not have to fit the example initiative. Use the ones that are close to the work of your client.
+
 ## Preparation
 
 ### Before the first session
@@ -23,7 +29,7 @@ Questions in italics are optional probes. Use them when the first answer is vagu
 2. Name the copy after the client, for example "ORG Acme". Keep one sheet per organisation or per participant.
 3. Share the sheet with "Anyone with the link" and the role Viewer. The app can only read a sheet that anyone with the link can view. Because of this, do not enter personal data that should stay private. Use role names such as "Finance controller" instead of personal names.
 4. Open the app with the link of the sheet to check that the example rows load: https://simonsablowski.github.io/org-assessment/
-5. Agree with the client on one concrete **initiative** to assess, for example "Launch the new customer portal". All questions in this guide refer to one piece of work flowing through the organisation. An assessment of "the whole company" produces answers that are too vague to analyse.
+5. Agree with the client on one concrete **initiative** to assess, for example "Subscription plans", "Claims processing" or "Branch opening". All questions in this guide refer to one piece of work flowing through the organisation. An assessment of "the whole company" produces answers that are too vague to analyse.
 
 ### Who should be in the room
 
@@ -68,7 +74,7 @@ The name is shown in the header of the app. The initiative is shown in the centr
 ### Questions
 
 1. What is the name of the organisation, or of the part of the organisation, that we assess? (Use the name that the people in the room use every day.)
-2. Which initiative, product or type of work do we follow through the organisation? Describe it in two to four words.
+2. Which initiative, product or type of work do we follow through the organisation? Describe it in two or three short words. (For example: "Subscription plans", "Enterprise onboarding", "Claims processing", "Planned surgery".)
    a. *Is this the work that matters most to the business at the moment?*
    b. *Would everyone in this room recognise it by this name?*
 
@@ -79,9 +85,16 @@ The name is shown in the header of the app. The initiative is shown in the centr
 | Name | Answer to question 1 |
 | Initiative | Answer to question 2 |
 
+### Example
+
+| Property | Value |
+| --- | --- |
+| Name | Example Shop |
+| Initiative | Subscription plans |
+
 ### Watch out for
 
-A long initiative name does not fit in the stakeholder chart. Keep it to four words or fewer.
+A long initiative name does not fit in the stakeholder chart, where it is shown in two short lines. Keep it to two or three short words, for example "Subscription plans" and not "Launch the new subscription plans for all customers".
 
 ## Chapter 2: Wait time
 
@@ -102,7 +115,7 @@ Ask these questions first and draw the answers as boxes in a row on the board, b
 5. Does everyone agree that this is how a typical work item flows? Is there a common variation, such as urgent work or work that is sent back?
    a. *Is there a step that happens only for some items? If yes, include it if it happens in more than a quarter of the cases.*
    b. *Is there a step in which the work item goes back to an earlier step? Draw it as a separate step with its own times, because rework takes time too.*
-6. Give every step a short name of one to three words, starting with a verb or a noun that everyone uses. (For example: Triage, Prioritise, Refine, Build, Code review, Testing, Finance sign-off, Release.)
+6. Give every step a short name of one to three words, starting with a verb or a noun that everyone uses. (For example: Triage, Prioritise, Refine, Build, Code review, Testing, Finance sign-off, Release. In an insurance company the steps could be Register claim, Check coverage, Assess damage, Approve payment and Pay out.)
 
 Optional steps and rework steps are entered like all other steps, with the times that an item needs when it passes through them. The app counts every step once for every work item, so the lead time describes an item that takes all of these steps. This is a deliberate simplification: the result is a cautious estimate and is slightly longer than the average item.
 
@@ -150,6 +163,21 @@ Tab **Wait time**, one row per step, in the order of the flow.
 | Waiting (days) | The answer to question 8 (or 9 for the first step), as a number. Use 0 if there is no wait |
 | Wait type | Cadence, Decision gate or Queue. Leave empty for no wait or an unclear type |
 
+### Example
+
+The work item is one request for a new subscription plan.
+
+| Step | Working (days) | Waiting (days) | Wait type |
+| --- | --- | --- | --- |
+| Triage | 0.5 | 4 | Cadence |
+| Prioritise | 0.5 | 8 | Decision gate |
+| Refine | 0.5 | 3 | Cadence |
+| Build | 2 | 5 | Cadence |
+| Code review | 0.5 | 3 | Queue |
+| Testing | 1 | 4 | Cadence |
+| Finance sign-off | 0.5 | 6 | Decision gate |
+| Release | 0.5 | 5 | Cadence |
+
 ### Watch out for
 
 - People often name the elapsed time ("it takes two weeks") when they mean the working time. Ask again: "How many of these days is somebody actually working on it?"
@@ -168,7 +196,7 @@ The decision analysis shows every decision that one piece of work needs during i
 
 ### Questions
 
-1. Look at the steps in chapter 2 that you marked as Decision gate. What is the decision at each of these gates? Phrase each one as an action: "Approve the spend", "Choose the technical design".
+1. Look at the steps in chapter 2 that you marked as Decision gate. What is the decision at each of these gates? Phrase each one as an action: "Approve the revenue recognition rules", "Choose the technical design for recurring billing", "Approve the loan application".
 2. Are there other decisions that the work needs, which do not appear as a waiting step? (For example: which customer segment to serve, which technology to use, whether to start at all.)
    a. *Which decisions come at the beginning, before the work is accepted?*
    b. *Which decisions come in the middle, when the first results are known?*
@@ -177,10 +205,10 @@ The decision analysis shows every decision that one piece of work needs during i
 4. For each decision: how many days does the work typically wait for it? (If the decision is a decision gate in the Wait time tab, use the same number.)
 5. For each decision: how many approval gates does it pass? An approval gate is a person or a group that must say yes before the work can continue, besides the person who makes the decision. Count 0 if the team decides on its own.
 6. For each decision: which Cynefin domain does it belong to? Ask the following questions in this order and stop at the first "yes".
-   - **Clear.** Is the right answer obvious, and does an established rule or checklist exist for it? (Example: approve a code change that follows the review checklist.)
-   - **Complicated.** Can experts analyse the options and find the best answer, even if this takes effort? (Example: choose between two technical designs.)
-   - **Complex.** Can nobody know the right answer beforehand, and will it only become clear after trying something and watching what happens? (Example: decide how valuable a new feature is.)
-   - **Chaotic.** Is there an acute crisis in which no cause and effect can be seen and action is needed at once? (Example: a production outage with unknown cause.)
+   - **Clear.** Is the right answer obvious, and does an established rule or checklist exist for it? (Examples: approve a code change that follows the review checklist, approve an expense below a fixed limit.)
+   - **Complicated.** Can experts analyse the options and find the best answer, even if this takes effort? (Examples: choose between two technical designs, decide how to calculate a tax rate.)
+   - **Complex.** Can nobody know the right answer beforehand, and will it only become clear after trying something and watching what happens? (Examples: decide how valuable a new feature is, decide which price customers will accept.)
+   - **Chaotic.** Is there an acute crisis in which no cause and effect can be seen and action is needed at once? (Examples: a production outage with unknown cause, a data breach that is still in progress.)
    - **Confused.** Does the group disagree about which of the four applies? Then enter Confused and discuss it in the review.
 7. Is there anything that someone must know about this decision? (A one-sentence note, for example why it takes so long or who decides.)
 
@@ -195,6 +223,22 @@ Tab **Decisions**, one row per decision, in order, at most 20 rows.
 | Waiting (days) | The answer to question 4 |
 | Approvals | The answer to question 5, a whole number |
 | Note | The answer to question 7 (optional) |
+
+### Example
+
+The waiting times of the two decision gates, Prioritise and Finance sign-off, are the same as in the Wait time tab.
+
+| Decision | Domain | Waiting (days) | Approvals | Note |
+| --- | --- | --- | --- | --- |
+| Accept the plan request into the backlog | Complicated | 4 | 0 | Product and engineering analyse the request. |
+| Prioritise against other work | Complex | 8 | 1 | The value of a new plan is only known after launch. |
+| Agree which plans and prices to offer | Complex | 3 | 0 | Plans, prices and billing periods change with every conversation. |
+| Choose the technical design for recurring billing | Complicated | 5 | 0 | Engineers analyse how renewals and invoices fit the existing system. |
+| Approve the revenue recognition rules | Clear | 6 | 1 | Finance follows fixed accounting rules. |
+| Approve the code change | Clear | 3 | 1 | Established review checklist. |
+| Release to production | Clear | 5 | 1 | Standard release procedure. |
+
+"Prioritise against other work" is flagged in the app: it is a complex decision that passes an approval gate.
 
 ### Watch out for
 
@@ -211,7 +255,7 @@ The dependency analysis estimates the coordination cost between teams. Every dep
 
 ### Part A: the teams
 
-1. Which teams or groups are involved in delivering this initiative? Name every team that does part of the work, approves it or provides something that the work needs.
+1. Which teams or groups are involved in delivering this initiative? Name every team that does part of the work, approves it or provides something that the work needs. (For example: a web team, a billing team, a security team, a data platform team, customer support, a regional sales office or an external supplier.)
    a. *Which team writes the code, and which teams provide platforms, tools or data?*
    b. *Which teams provide approvals, such as security, legal, finance or architecture?*
    c. *Are there teams in other locations or in other companies?*
@@ -228,9 +272,9 @@ Go through the teams one by one. Ask every question for each team.
    a. *Where did this team wait for another team in the last three work items?*
    b. *Whom did this team have to ask, or from whom did it need a result, a decision or a permission?*
 5. For every dependency you hear: what kind of dependency is it?
-   - **Technical.** The team needs a service, a component, an interface, an environment or a deliverable from the other team.
-   - **Approval.** The team needs a decision or permission from the other team before it can go on.
-   - **Knowledge.** The team needs information, an explanation, or advice that only the other team has.
+   - **Technical.** The team needs a service, a component, an interface, an environment or a deliverable from the other team. (For example: the checkout needs the payment interface of the billing team.)
+   - **Approval.** The team needs a decision or permission from the other team before it can go on. (For example: a change needs the approval of the security team.)
+   - **Knowledge.** The team needs information, an explanation, or advice that only the other team has. (For example: the reporting team needs to know how the checkout records orders.)
    If one pair of teams has several kinds of dependency, create one row for each kind.
 6. How often does the team depend on the other team for this work? Use the scale in Part C.
 7. How risky is the dependency? How likely is it to cause delay, rework or conflict? Use the scale in Part C.
@@ -262,9 +306,23 @@ Tab **Dependencies**, one row per dependency, at most 40 rows.
 | Frequency | 1, 2 or 3 |
 | Risk | 1, 2 or 3 |
 
+### Example
+
+| Team | Depends on | Type | Frequency | Risk |
+| --- | --- | --- | --- | --- |
+| Storefront | Auth & Permissions | Approval | 2 | 3 |
+| Storefront | Auth & Permissions | Technical | 2 | 3 |
+| Storefront | Billing | Technical | 2 | 2 |
+| Data & Reporting | Storefront | Knowledge | 3 | 3 |
+| Notifications | Data & Reporting | Technical | 2 | 2 |
+| Data & Reporting | Notifications | Knowledge | 2 | 3 |
+| Notifications | Billing | Approval | 1 | 3 |
+
+Storefront depends on Auth & Permissions in two ways, so it has two rows. Data & Reporting and Notifications depend on each other, which the diagram shows as two arrows.
+
 ### Watch out for
 
-- Direction matters. The team in the first column is the one that waits. "Billing depends on Notifications" is a different statement from "Notifications depends on Billing".
+- Direction matters. The team in the first column is the one that waits. "Storefront depends on Billing" is a different statement from "Billing depends on Storefront".
 - Mutual dependencies (A depends on B and B depends on A) are findings, not mistakes. Enter both rows. The diagram shows them as two arrows between the same teams.
 - If every dependency has the same values, the team probably did not discriminate. Ask for at least one example of a 1 and a 3.
 - Team names must be spelled identically in every row and in the Skills tab.
@@ -291,7 +349,7 @@ Read the scale out loud and show it on the screen.
 
 ### Questions
 
-1. Which skills does this initiative need? Name between 3 and 20 skills in total. Use the skill names that people use in job descriptions and planning, for example "Cloud operations", "Security engineering", "Accessibility".
+1. Which skills does this initiative need? Name between 3 and 20 skills in total. Use the skill names that people use in job descriptions and planning, for example "Cloud operations", "Security engineering", "Accessibility" or "Payments integration". In other organisations the skills could be "Contract negotiation", "Clinical coding" or "Data protection".
    a. *What caused the delays or the rework in the past?*
    b. *Which skills are mentioned in the dependencies of chapter 4 as knowledge dependencies?*
 2. For each skill, which of the teams from chapter 4 need it? (A skill does not have to be assigned to every team.)
@@ -314,6 +372,19 @@ Tab **Skills**, one row per skill and team, at most 150 rows (20 skills, 12 team
 | Needed | 0 to 4 |
 | People | A whole number, or empty |
 
+### Example
+
+The example sheet has 17 rows. These are six of them.
+
+| Skill | Team | Current | Needed | People |
+| --- | --- | --- | --- | --- |
+| Cloud operations | Storefront | 1 | 2 | 2 |
+| Security engineering | Auth & Permissions | 3 | 4 | 2 |
+| Security engineering | Storefront | 1 | 3 | 2 |
+| Accessibility | Notifications | 0 | 2 | 0 |
+| Payments integration | Billing | 3 | 3 | 1 |
+| Incident response | Billing | 1 | 3 | 2 |
+
 ### Watch out for
 
 - Needed should not be lower than Current. If a team has a higher level than it needs, enter the same number in both columns, because the gap is zero.
@@ -335,7 +406,7 @@ The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier f
    b. *Who uses the result, and who has to change how they work because of it?*
    c. *Who gives approvals, such as legal, security, finance, the works council or a regulator?*
    d. *Who is affected, but is not asked at the moment?*
-2. Give every stakeholder a role name instead of a personal name where possible ("Sponsor", "Finance controller", "Works council"). The sheet is shared by link, and role names keep it free of personal data.
+2. Give every stakeholder a role name instead of a personal name where possible ("Sponsor", "Finance controller", "Marketing lead", "Works council", "Data protection officer", "Key partner"). The sheet is shared by link, and role names keep it free of personal data.
 3. Are two of the stakeholders so similar that they can be combined into one? Keep the list at 20 entries or fewer, and ideally between 6 and 12.
 
 ### Part B: the four scores
@@ -385,6 +456,17 @@ Tab **Stakeholders**, one row per stakeholder, at most 20 rows.
 
 The score is influence plus dependency plus alignment risk. Tier 1 starts at a score of 11, tier 2 at a score of 8, and tier 3 is below that. Do not show the score thresholds before the scores are given, because people then give numbers that produce the tier they expect.
 
+### Example
+
+| Stakeholder | Influence | Dependency | Alignment | Communication intensity |
+| --- | --- | --- | --- | --- |
+| Sponsor | 5 | 5 | 4 | 3 |
+| Platform lead | 4 | 4 | 3 | 2 |
+| Finance controller | 4 | 3 | 2 | 1 |
+| Legal counsel | 3 | 2 | 2 | 1 |
+| Support lead | 2 | 3 | 5 | 2 |
+| Marketing lead | 3 | 3 | 4 | 2 |
+
 ### Watch out for
 
 - Alignment is the most sensitive value. Ask for evidence, not opinions.
@@ -405,7 +487,7 @@ The cadence analysis lists every recurring touchpoint between the team and its s
    a. *Which touchpoints are in your calendar every week or every month?*
    b. *Which touchpoints are with the sponsor, finance, legal, security, the works council or other tier 1 and tier 2 stakeholders from chapter 6?*
    c. *Which touchpoints do the teams from chapter 4 have among themselves?*
-2. Give each touchpoint a short name that people recognise ("Sponsor steering review", "Weekly status note").
+2. Give each touchpoint a short name that people recognise ("Sponsor steering review", "Weekly status note", "Release train", "Legal coffee chat", "Daily code review slot").
 3. What format is it?
    - **Written update.** Informs people without needing everybody at the same time.
    - **Review meeting.** A meeting in which people look at work in progress or decide something.
@@ -432,6 +514,24 @@ Tab **Cadences**, one row per touchpoint, at most 30 rows.
 | Participants | The roles from question 6 |
 | Purpose | One sentence from question 7 |
 | Wait time step | The exact step name from the Wait time tab, or empty |
+
+### Example
+
+The columns Participants and Purpose are left out here.
+
+| Touchpoint | Format | Interval (days) | Tier | Wait time step |
+| --- | --- | --- | --- | --- |
+| Sponsor steering review | Review meeting | 28 | 1 | Prioritise |
+| Finance working session | Working session | 14 | 1 | Finance sign-off |
+| Weekly status note | Written update | 7 | 2 | |
+| Sprint review | Review meeting | 14 | 2 | Refine |
+| Release train | Review meeting | 14 | 2 | Release |
+| Legal coffee chat | Informal touchpoint | 14 | 2 | |
+| Monthly summary | Written update | 30 | 3 | |
+| Backlog triage | Review meeting | 7 | | Triage |
+| Daily code review slot | Working session | 1 | | Code review |
+
+The step "Code review" waits 3 days for a touchpoint that takes place every day, so the app flags it.
 
 ### Watch out for
 

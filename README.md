@@ -52,7 +52,7 @@ Nothing else is loaded, so an address shows one organisation only. This selects 
 ### Google Sheet format
 
 - Template (the "Read me" tab explains how to use it): [make a copy](https://docs.google.com/spreadsheets/d/1y4ZO8rCMn4sVBAwh3V2fd3bOOmvhO40Srj0dB7hPP30/copy)
-- Example with the sample data: [view](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit), or open it in the app with `?organisation=example`
+- Example with the sample data (the organisation Example Shop and its initiative Subscription plans, which the facilitation guide uses throughout): [view](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit), or open it in the app with `?organisation=example`
 
 The diagrams stay readable up to 20 wait time steps, 40 dependency rows (at most 16 teams) and 20 stakeholders. The sheets provided have no more rows than that, and the app shows a message when a sheet has more.
 
