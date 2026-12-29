@@ -118,7 +118,7 @@ export function renderDependencies(model) {
   diagramLegend.querySelectorAll('svg').forEach((el, i) => {
     const type = Object.keys(STYLES)[i];
     const svgEl = s('svg', { class: 'legend-line', viewBox: '0 0 60 8' },
-      s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-dasharray': STYLES[type].dash }));
+      s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-width': 2.2, 'stroke-dasharray': STYLES[type].dash }));
     el.replaceWith(svgEl);
   });
 
