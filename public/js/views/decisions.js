@@ -2,10 +2,10 @@ import { h, s, days } from '../dom.js';
 import { CYNEFIN_DOMAINS } from '../defaults.js';
 import { analyseDecisions } from '../analysis/decisions.js';
 import { pageHead, describe } from './page.js';
+import { ENTITIES, PROBLEM, strokeFor } from '../palette.js';
 
-const DOMAIN_COLOURS = { Clear: '#dcefd5', Complicated: '#d6e9f8', Complex: '#fbecbd', Chaotic: '#fbd5d5', Confused: '#e6e6e6' };
-const DOMAIN_STROKES = { Clear: '#9cc58f', Complicated: '#86b4dc', Complex: '#d9b95a', Chaotic: '#d98a8a', Confused: '#b0b0b0' };
-const RED = '#a8322a';
+const DOMAIN_COLOURS = { Clear: ENTITIES[1], Complicated: ENTITIES[0], Complex: ENTITIES[3], Chaotic: ENTITIES[4], Confused: ENTITIES[7] };
+const RED = PROBLEM;
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -53,14 +53,15 @@ function renderSequence(result) {
   result.decisions.forEach((decision, i) => {
     const y = top + i * rowH;
     const lines = wrap(decision.decision);
-    lines.forEach((line, n) => svg.append(s('text', { x: labelW, y: y + (lines.length === 1 ? 25 : 19 + n * 13), class: 'row-label', 'text-anchor': 'end' }, line)));
+    lines.forEach((line, n) => svg.append(s('text', { x: 0, y: y + (lines.length === 1 ? 25 : 19 + n * 13), class: 'row-label', 'text-anchor': 'start' }, line)));
     svg.append(s('rect', {
       x: x(decision.start), y: y + 6, width: Math.max((decision.waiting / total) * barW, 2), height: 28, rx: 6,
-      fill: DOMAIN_COLOURS[decision.domain], stroke: decision.flagged ? RED : DOMAIN_STROKES[decision.domain], 'stroke-width': decision.flagged ? 2.5 : 1,
+      fill: DOMAIN_COLOURS[decision.domain], stroke: strokeFor(DOMAIN_COLOURS[decision.domain]), 'stroke-width': 1,
     }));
+    if (decision.flagged) svg.append(s('rect', { x: x(decision.start) - 9, y: y + 6, width: 4, height: 28, rx: 2, fill: RED }));
     const end = x(decision.start + decision.waiting);
     const label = `${days(decision.waiting)}${decision.approvals > 0 ? `, ${plural(decision.approvals, 'approval')}` : ''}`;
-    svg.append(s('text', { x: end + 8, y: y + 25, class: 'row-label' }, label));
+    svg.append(s('text', { x: end + 8, y: y + 25, class: 'row-label', style: decision.flagged ? `fill:${RED}` : null }, decision.flagged ? `${label}, does not fit` : label));
   });
   return svg;
 }
@@ -84,8 +85,9 @@ function renderDomains(result) {
     if (item.waiting > 0) {
       svg.append(s('rect', {
         x: barX, y: y + 6, width: (item.waiting / max) * barW, height: 32, rx: 6,
-        fill: DOMAIN_COLOURS[item.domain], stroke: item.flagged > 0 ? RED : DOMAIN_STROKES[item.domain], 'stroke-width': item.flagged > 0 ? 2.5 : 1,
+        fill: DOMAIN_COLOURS[item.domain], stroke: strokeFor(DOMAIN_COLOURS[item.domain]), 'stroke-width': 1,
       }));
+      if (item.flagged > 0) svg.append(s('rect', { x: barX - 9, y: y + 6, width: 4, height: 32, rx: 2, fill: RED }));
     }
     svg.append(s('text', { x: barX + barW + 12, y: y + 22, class: 'step-name' }, days(item.waiting)));
     svg.append(s('text', { x: barX + barW + 12, y: y + 38, class: 'row-label' }, `${plural(item.count, 'decision')}, ${Math.round(item.share * 100)}%`));
@@ -94,7 +96,7 @@ function renderDomains(result) {
 }
 
 const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, title), ...content);
-const swatch = (domain) => h('span', { class: 'swatch', style: `background:${DOMAIN_COLOURS[domain]};border-color:${DOMAIN_STROKES[domain]}` });
+const swatch = (domain) => h('span', { class: 'swatch', style: `background:${DOMAIN_COLOURS[domain]};border-color:${strokeFor(DOMAIN_COLOURS[domain])}` });
 
 function legend(result, mode) {
   const how = panel('How to read the chart', h('ul', { class: 'steps' },
@@ -108,7 +110,7 @@ function legend(result, mode) {
         'A row is a Cynefin domain, and the bar is the total time that its decisions wait.',
         'The label shows how many decisions the domain has and its share of the total waiting time.',
       ]),
-    'A red outline marks a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
+    'An orange marker beside a bar flags a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
 
   const flagged = panel('Decisions that do not fit',
     h('p', { class: 'muted' }, result.flagged.length === 0

@@ -2,15 +2,15 @@ import { h, s } from '../dom.js';
 import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
+import { PROBLEM, TEAL, TEAL_LIGHT } from '../palette.js';
 
-const CELL_W = 64;
+const CELL_W = 76;
 const CELL_H = 44;
 const LABEL_WIDTH = 170;
-const HEADER_HEIGHT = 130;
-const GAP = '#a8322a';
-const MET = '#0f5f6e';
+const HEADER_HEIGHT = 44;
+const GAP = PROBLEM;
+const MET = TEAL;
 const RADIUS = 16;
-const INK = '#222';
 
 // A circle that is divided into four quarters. The level says how many quarters are filled, clockwise from the top:
 // level 0 is empty, level 4 is full.
@@ -24,11 +24,7 @@ function pie(cx, cy, level, radius = RADIUS) {
     const y = cy - radius * Math.cos(angle);
     parts.push(s('path', { d: `M ${cx} ${cy} L ${cx} ${cy - radius} A ${radius} ${radius} 0 ${level > 2 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`, fill: MET }));
   }
-  parts.push(
-    s('line', { x1: cx - radius, y1: cy, x2: cx + radius, y2: cy, stroke: INK, 'stroke-width': 0.7 }),
-    s('line', { x1: cx, y1: cy - radius, x2: cx, y2: cy + radius, stroke: INK, 'stroke-width': 0.7 }),
-    s('circle', { cx, cy, r: radius, fill: 'none', stroke: INK, 'stroke-width': 1 }),
-  );
+  parts.push(s('circle', { cx, cy, r: radius, fill: 'none', stroke: TEAL_LIGHT, 'stroke-width': 1 }));
   return parts;
 }
 
@@ -48,10 +44,13 @@ function renderChart(result, mode) {
     style: `min-width:${Math.min(width, 640)}px;max-width:${width}px`,
   });
 
+  // The first word of a team name is enough as a column title, and the full name shows on hover.
+  const firstWords = result.teams.map((team) => team.split(/[\s/&,]+/)[0]);
+  const shortNames = result.teams.map((team, i) => (firstWords.filter((w) => w === firstWords[i]).length === 1 ? firstWords[i] : team));
   result.teams.forEach((team, column) => {
     const x = gridX + column * CELL_W + CELL_W / 2;
-    svg.append(s('g', { transform: `translate(${x} ${gridY - 8}) rotate(-50)` },
-      fittedText(team, { x: 0, y: 0, maxWidth: 150, maxLines: 1, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'start' })));
+    svg.append(s('g', {}, s('title', {}, team),
+      fittedText(shortNames[column], { x, y: gridY - 16, maxWidth: CELL_W - 6, maxLines: 1, font: FONTS.bubbleName, class: 'matrix-head' })));
   });
   if (showGap) svg.append(s('text', { x: gridX + result.teams.length * CELL_W + 14, y: gridY - 12, class: 'row-label' }, 'Gap'));
 
@@ -79,8 +78,10 @@ function renderChart(result, mode) {
           s('rect', { x, y, width: CELL_W, height: CELL_H, fill: '#fff', stroke: '#d5e0e3', 'stroke-width': 1 }),
           ...pie(x + CELL_W / 2, y + CELL_H / 2, mode === 'current' ? cell.current : cell.needed),
         );
+        // A ring around the circle marks a gap: the team is below the level it needs.
+        if (mode === 'current' && cell.gap > 0) group.append(s('circle', { cx: x + CELL_W / 2, cy: y + CELL_H / 2, r: RADIUS + 4, fill: 'none', stroke: GAP, 'stroke-width': 1.5 }));
       }
-      // A red dot in the corner marks a skill that only one person in this team has.
+      // An orange dot in the corner marks a skill that only one person in this team has.
       if (cell.singlePoint && mode !== 'needed') {
         group.append(s('circle', { cx: x + CELL_W - 9, cy: y + 9, r: 8, fill: GAP }), s('text', { x: x + CELL_W - 9, y: y + 9, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1'));
       }
@@ -116,7 +117,8 @@ export function renderSkills(model) {
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a skill, a column is a team.'),
             h('li', {}, 'The filled quarters of the circle show the level that the team has today.'),
-            h('li', {}, 'A red dot in a circle marks a single point of failure: a skill that only one person in that team has.'),
+            h('li', {}, 'An orange ring around a circle marks a gap: the team is below the level it needs.'),
+            h('li', {}, 'An orange dot in a circle marks a single point of failure: a skill that only one person in that team has.'),
             h('li', {}, 'Skills are ordered by their total gap.'))),
         levels, single,
       ],
@@ -141,7 +143,7 @@ export function renderSkills(model) {
         panel('How to read the chart',
           h('ul', { class: 'steps' },
             h('li', {}, 'The gap is the needed level minus the current level.'),
-            h('li', {}, 'Red means the team is below the level it needs. The darker, the larger the gap.'),
+            h('li', {}, 'Orange means the team is below the level it needs. The darker, the larger the gap.'),
             h('li', {}, 'Teal means the need is met. A team above the needed level has no gap.'),
             h('li', {}, 'The last column adds up the gaps of a skill.'),
             h('li', {}, 'Gaps counts the combinations of skill and team below the needed level.'),

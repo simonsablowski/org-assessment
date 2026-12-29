@@ -3,15 +3,16 @@ import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
+import { ENTITIES, INK as INK_COLOUR, PROBLEM, TEAL as TEAL_COLOUR, strokeFor } from '../palette.js';
 
-const TEAL = '#0f5f6e';
-const ALERT = '#a8322a';
-const INK = '#222';
+const TEAL = TEAL_COLOUR;
+const ALERT = PROBLEM;
+const INK = INK_COLOUR;
 const FORMAT_COLOURS = {
-  'Written update': '#d4e9f7',
-  'Review meeting': '#d8edd0',
-  'Working session': '#fbecbd',
-  'Informal touchpoint': '#e3d7ee',
+  'Written update': ENTITIES[0],
+  'Review meeting': ENTITIES[1],
+  'Working session': ENTITIES[3],
+  'Informal touchpoint': ENTITIES[2],
 };
 const tierName = (tier) => (tier === null ? 'No tier' : `Tier ${tier}`);
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -52,11 +53,11 @@ function renderRhythm(result) {
     if (t.days.length > 30) {
       // Touchpoints that take place almost every day would only draw a smear of circles, so they are shown as a bar.
       svg.append(s('g', {}, s('title', {}, details),
-        s('rect', { x: axisX + 2, y: y + rowH / 2 - 8, width: weeks * weekW - 4, height: 16, rx: 8, fill: FORMAT_COLOURS[t.format], stroke: INK, 'stroke-width': 1 }),
+        s('rect', { x: axisX + 2, y: y + rowH / 2 - 8, width: weeks * weekW - 4, height: 16, rx: 8, fill: FORMAT_COLOURS[t.format], stroke: strokeFor(FORMAT_COLOURS[t.format]), 'stroke-width': 1 }),
         s('text', { x: axisX + (weeks * weekW) / 2, y: y + rowH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'row-label', fill: INK }, t.interval === 1 ? 'every day' : `every ${plural(t.interval, 'day')}`)));
     }
     for (const day of t.days.length > 30 ? [] : t.days) {
-      svg.append(s('g', {}, s('title', {}, details), s('circle', { cx: dayX(day), cy: y + rowH / 2, r: 7.5, fill: FORMAT_COLOURS[t.format], stroke: INK, 'stroke-width': 1 })));
+      svg.append(s('g', {}, s('title', {}, details), s('circle', { cx: dayX(day), cy: y + rowH / 2, r: 7.5, fill: FORMAT_COLOURS[t.format], stroke: strokeFor(FORMAT_COLOURS[t.format]), 'stroke-width': 1 })));
     }
     if (t.days.length === 0) svg.append(s('text', { x: axisX + 8, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label' }, `Every ${plural(t.interval, 'day')}`));
   });
@@ -130,7 +131,7 @@ export function renderCadences(model, waitTime) {
   const formatsPanel = panel('Formats',
     h('table', { class: 'table' },
       h('tbody', {}, ...model.formats.map((format) => h('tr', {},
-        h('td', {}, h('span', { class: 'swatch', style: `background:${FORMAT_COLOURS[format]}` })),
+        h('td', {}, h('span', { class: 'swatch', style: `background:${FORMAT_COLOURS[format]};border-color:${strokeFor(FORMAT_COLOURS[format])}` })),
         h('td', {}, h('strong', {}, format)),
         h('td', {}, CADENCE_FORMATS[format]))))));
   // Summary boxes below the chart, like the ones of the wait time analysis.
@@ -174,7 +175,7 @@ export function renderCadences(model, waitTime) {
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a wait time step that waits for a touchpoint.'),
             h('li', {}, 'The light bar is the longest possible wait: a full cycle of the touchpoint. The black line is the average wait, half a cycle.'),
-            h('li', {}, 'The coloured bar is the wait that was measured. Red means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'))),
+            h('li', {}, 'The coloured bar is the wait that was measured. Orange means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'))),
       ],
     });
   }

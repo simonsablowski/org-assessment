@@ -59,12 +59,15 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .step-name { font-size: 14px; font-weight: 600; fill: #222; }
 .cell-working { font-size: 18px; font-weight: 700; fill: #fff; }
 .cell-waiting { font-size: 18px; font-weight: 700; fill: #222; }
-.dep-line { stroke: var(--line); stroke-width: 2.2; stroke-linecap: round; fill: none; }
-.node { stroke: #333; stroke-width: 1.5; rx: 4; }
-.node-name { font-size: 14px; font-weight: 700; fill: #222; }
+.dep-line { stroke: #8a979b; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.node { rx: 8; }
+.node-name { font-size: 14px; font-weight: 700; fill: #272727; }
 .dep-label { font-size: 12px; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
-.comm-line { stroke: var(--line); }
-.centre-box, .name-box { fill: #fff; stroke: #222; stroke-width: 2; }
+.comm-line { stroke: #9aa9ad; }
+.centre-box { fill: var(--teal); }
+.bubble-label { font-size: 12px; font-weight: 600; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.chart .on-dark { fill: #fff; }
+.chart .on-light { fill: var(--teal); }
 .bubble-id { font-size: 18px; font-weight: 700; fill: #222; }
 .bubble-name { font-size: 12px; font-weight: 600; fill: #222; }
 
@@ -159,7 +162,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 
 .skill-mark { font-size: 12px; font-weight: 700; fill: #fff; }
 
-.swatch { display: inline-block; width: .8rem; height: .8rem; border: 1px solid #222; border-radius: 50%; vertical-align: middle; }
+.swatch { display: inline-block; width: .8rem; height: .8rem; border: 1px solid #aaa; border-radius: 50%; vertical-align: middle; }
 
 .page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s2); }
 

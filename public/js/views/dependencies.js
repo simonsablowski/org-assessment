@@ -3,6 +3,7 @@ import { analyseDependencies } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
 import { pageHead, describe } from './page.js';
+import { LINE, strokeFor } from '../palette.js';
 import { renderMatrix } from './matrix.js';
 
 const NODE = { w: 140, h: 56 };
@@ -47,7 +48,7 @@ export function renderDependencies(model) {
   const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Dependency analysis', class: 'chart', 'data-export-name': 'dependencies', style: `min-width:${Math.min(Math.round(width), 760)}px;max-width:${Math.round(width)}px` });
   svg.append(s('defs', {},
     s('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' },
-      s('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#222' }))));
+      s('path', { d: 'M0,0 L10,5 L0,10 z', fill: LINE }))));
 
   // Parallel links between the same two teams are drawn side by side.
   const groups = new Map();
@@ -97,10 +98,12 @@ export function renderDependencies(model) {
 
   for (const team of model.teams) {
     const p = pos.get(team.id);
-    svg.append(
-      s('rect', { x: p.x - NODE.w / 2, y: p.y - NODE.h / 2, width: NODE.w, height: NODE.h, class: 'node', fill: team.colour }),
+    const totals = result.teams.find((t) => t.name === team.name);
+    svg.append(s('g', {},
+      s('title', {}, totals ? `${team.name}: outgoing ${totals.outgoing}, incoming ${totals.incoming}, total ${totals.total}` : team.name),
+      s('rect', { x: p.x - NODE.w / 2, y: p.y - NODE.h / 2, width: NODE.w, height: NODE.h, class: 'node', fill: team.colour, stroke: strokeFor(team.colour), 'stroke-width': 1.5 }),
       fittedText(team.name, { x: p.x, y: p.y, maxWidth: NODE.w - 16, maxLines: 2, lineHeight: 18, font: FONTS.nodeName, class: 'node-name' }),
-    );
+    ));
   }
   const boxes = model.teams.map((team) => ({ x: pos.get(team.id).x, y: pos.get(team.id).y, w: NODE.w, h: NODE.h }));
   const placed = placeLabels(labels.map((l) => l.candidates), boxes);
@@ -138,7 +141,7 @@ export function renderDependencies(model) {
     h('ul', { class: 'steps' },
       h('li', {}, 'A row depends on a column.'),
       h('li', {}, 'A darker cell means a higher coordination cost.'),
-      h('li', {}, 'A red frame marks two teams that depend on each other.'),
+      h('li', {}, 'An orange frame marks two teams that depend on each other.'),
       h('li', {}, 'Teams are ordered by total cost.')),
     matrixView.matrix.mutualPairs > 0 && h('p', { class: 'muted' }, `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`));
 

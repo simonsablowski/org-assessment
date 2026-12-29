@@ -3,9 +3,10 @@ import { analyseStakeholders } from '../analysis/stakeholders.js';
 import { fittedText, FONTS } from '../text.js';
 import { placeLabels } from '../labels.js';
 import { pageHead, describe } from './page.js';
+import { ENTITIES, strokeFor } from '../palette.js';
 
-const TIER_COLOURS = { 1: '#fbd5d5', 2: '#fbecbd', 3: '#d4e9f7' };
-const TIER_STROKES = { 1: '#b03a2e', 2: '#b7861a', 3: '#2f7fb3' };
+const TIER_COLOURS = { 1: ENTITIES[4], 2: ENTITIES[3], 3: ENTITIES[0] };
+const TIER_STROKES = { 1: strokeFor(ENTITIES[4]), 2: strokeFor(ENTITIES[3]), 3: strokeFor(ENTITIES[0]) };
 
 // Only the tier of each stakeholder: one column per tier, ordered by score.
 function renderTiers(result) {
@@ -30,7 +31,7 @@ function renderTiers(result) {
       svg.append(s('g', {},
         s('title', {}, `${p.name}: score ${p.score}`),
         s('rect', { x: x + 8, y, width: colW - 16, height: chipH, rx: 8, fill: TIER_COLOURS[tier], stroke: TIER_STROKES[tier], 'stroke-width': 1.5 }),
-        fittedText(`${p.id}: ${p.name}`, { x: x + colW / 2, y: y + chipH / 2, maxWidth: colW - 32, maxLines: 1, font: FONTS.bubbleName, class: 'bubble-name' })));
+        fittedText(p.name, { x: x + colW / 2, y: y + chipH / 2, maxWidth: colW - 32, maxLines: 1, font: FONTS.bubbleName, class: 'bubble-name' })));
     });
   });
   return svg;
@@ -65,8 +66,8 @@ export function renderStakeholders(model) {
   }
 
   svg.append(
-    s('rect', { x: c - 75, y: c - 20, width: 150, height: 40, rx: 4, class: 'centre-box' }),
-    fittedText(model.initiative, { x: c, y: c, maxWidth: 134, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name' }),
+    s('rect', { x: c - 75, y: c - 20, width: 150, height: 40, rx: 8, class: 'centre-box' }),
+    fittedText(model.initiative, { x: c, y: c, maxWidth: 134, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
   );
 
   // Names sit below their bubble, or above, beside or further away when that spot is taken.
@@ -88,10 +89,8 @@ export function renderStakeholders(model) {
     svg.append(
       s('g', {},
         s('title', {}, `${p.name}: influence ${p.influence}, dependency ${p.dependency}, alignment ${p.alignment}, tier ${p.tier}`),
-        s('circle', { cx: p.x, cy: p.y, r: p.radius, fill: TIER_COLOURS[p.tier], stroke: TIER_STROKES[p.tier], 'stroke-width': 2 }),
-        fittedText(p.id, { x: p.x, y: p.y, maxWidth: p.radius * 2 - 10, maxLines: 1, font: FONTS.bubbleId, class: 'bubble-id' }),
-        s('rect', { x: spot.x - LABEL.w / 2, y: spot.y - LABEL.h / 2, width: LABEL.w, height: LABEL.h, rx: 4, class: 'name-box' }),
-        fittedText(p.name, { x: spot.x, y: spot.y, maxWidth: LABEL.w - 12, maxLines: 1, font: FONTS.bubbleName, class: 'bubble-name' }),
+        s('circle', { cx: p.x, cy: p.y, r: p.radius, fill: TIER_COLOURS[p.tier], stroke: TIER_STROKES[p.tier], 'stroke-width': 1.5 }),
+        fittedText(p.name, { x: spot.x, y: spot.y, maxWidth: LABEL.w - 12, maxLines: 1, font: FONTS.bubbleName, class: 'bubble-label' }),
       ),
     );
   });
@@ -129,7 +128,7 @@ export function renderStakeholders(model) {
       h('thead', {}, h('tr', {}, ...['Tier', 'Stakeholder', 'Infl.', 'Dep.', 'Risk', 'Score'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...result.stakeholders.map((p) => h('tr', {},
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),
-        h('td', {}, `${p.id}: ${p.name}`), h('td', {}, p.influence), h('td', {}, p.dependency), h('td', {}, p.alignmentRisk), h('td', {}, h('strong', {}, p.score)))))));
+        h('td', {}, p.name), h('td', {}, p.influence), h('td', {}, p.dependency), h('td', {}, p.alignmentRisk), h('td', {}, h('strong', {}, p.score)))))));
 
   const tiersHow = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },

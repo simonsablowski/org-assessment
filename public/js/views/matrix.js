@@ -1,6 +1,7 @@
 import { s } from '../dom.js';
 import { buildMatrix } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
+import { PROBLEM, TEAL as PALETTE_TEAL } from '../palette.js';
 
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
@@ -9,8 +10,8 @@ const TOTAL_WIDTH = 56;
 const TARGET_WIDTH = 760;
 const MIN_CELL = 44;
 const MAX_CELL = 64;
-const TEAL = '#0f5f6e';
-const ALERT = '#a8322a';
+const TEAL = PALETTE_TEAL;
+const ALERT = PROBLEM;
 
 // Matrix of the dependencies: rows depend on columns. The colour of a cell shows the coordination cost,
 // a red frame marks two teams that depend on each other.

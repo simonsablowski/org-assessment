@@ -2,58 +2,51 @@ import { h, s, days } from '../dom.js';
 import { analyseWaitTime, UNCATEGORISED } from '../analysis/waitTime.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead } from './page.js';
+import { ENTITIES, TEAL, WAIT_BAR, strokeFor } from '../palette.js';
 
-const TYPE_COLOURS = { cadence: '#fbecbd', decision: '#fbd5d5', queue: '#e3d7ee', [UNCATEGORISED]: '#e6e6e6' };
-const WAIT_NEUTRAL = '#e6e6e6';
-const TEAL = '#0f5f6e';
+const TYPE_COLOURS = { cadence: ENTITIES[3], decision: ENTITIES[4], queue: ENTITIES[2], [UNCATEGORISED]: WAIT_BAR };
 
 // mode 'overview': working and waiting only. mode 'types': each wait is coloured by its type.
+// One ribbon shows the whole lead time, and every step has a bar: first the wait, then the work.
 function renderChart(model, result, mode) {
   const steps = model.steps;
-  // The chart grows with the number of steps, and scrolls sideways when it is wider than the page.
-  const width = Math.max(720, 72 + steps.length * 84);
-  const labelWidth = 72;
-  const gap = 8;
-  const colWidth = (width - labelWidth - gap * steps.length) / steps.length;
-  const colX = (i) => labelWidth + gap + i * (colWidth + gap);
-  const timelineX = labelWidth + gap;
-  const timelineWidth = width - timelineX;
-  const dayX = (day) => timelineX + (day / result.leadTime) * timelineWidth;
-  const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_NEUTRAL);
+  const width = 800;
+  const labelWidth = 130;
+  const valueWidth = 170;
+  const barX = labelWidth;
+  const barSpace = width - labelWidth - valueWidth;
+  const longest = Math.max(1, ...steps.map((step) => step.working + step.waiting));
+  const scale = barSpace / longest;
+  const rowH = 32;
+  const top = 76;
+  const height = top + steps.length * rowH + 8;
+  const waitColour = (type) => (mode === 'types' ? TYPE_COLOURS[type] : WAIT_BAR);
+  const waitLook = (type) => ({ fill: waitColour(type), stroke: mode === 'types' && type !== UNCATEGORISED ? strokeFor(TYPE_COLOURS[type]) : null, 'stroke-width': 1 });
 
-  const rows = { step: 10, working: 86, waiting: 132, timeline: 190 };
-  const svg = s('svg', { viewBox: `0 0 ${width} 240`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: width > 960 ? `min-width:${width}px;max-width:${width}px` : `max-width:${width}px` });
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': 'Wait time chart', class: 'chart', 'data-export-name': mode === 'types' ? 'wait-types' : 'wait-time', style: `min-width:${Math.min(width, 640)}px;max-width:${width}px` });
 
-  for (const [label, y] of [['Step', rows.step + 30], ['Working', rows.working + 20], ['Waiting', rows.waiting + 20], ['Timeline', rows.timeline + 16]]) {
-    svg.append(s('text', { x: 0, y, class: 'row-label' }, label));
+  const ribbonW = width - barX;
+  const dayX = (day) => barX + (day / Math.max(result.leadTime, 1)) * ribbonW;
+  svg.append(s('text', { x: 0, y: 30, class: 'step-name', 'dominant-baseline': 'central' }, 'Lead time'));
+  for (const seg of result.segments) {
+    if (seg.length === 0) continue;
+    const look = seg.kind === 'working' ? { fill: TEAL } : waitLook(seg.waitType);
+    svg.append(s('rect', { x: dayX(seg.start), y: 18, width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)), height: 24, ...look },
+      s('title', {}, `${seg.step}: ${seg.kind} ${days(seg.length)}`)));
   }
 
   steps.forEach((step, i) => {
-    const x = colX(i);
-    const mid = x + colWidth / 2;
+    const y = top + i * rowH;
     const type = step.waitType ?? UNCATEGORISED;
-    svg.append(
-      s('rect', { x, y: rows.step, width: colWidth, height: 64, rx: 12, fill: '#d4e9f7' }),
-      fittedText(step.name, { x: mid, y: rows.step + 32, maxWidth: colWidth - 14, maxLines: 3, lineHeight: 17, font: FONTS.stepName, class: 'step-name' }),
-      s('rect', { x, y: rows.working, width: colWidth, height: 34, rx: 8, fill: TEAL }),
-      s('text', { x: mid, y: rows.working + 23, 'text-anchor': 'middle', class: 'cell-working' }, step.working),
-      s('rect', { x, y: rows.waiting, width: colWidth, height: 34, rx: 8, fill: waitColour(type) }),
-      s('text', { x: mid, y: rows.waiting + 23, 'text-anchor': 'middle', class: 'cell-waiting' }, step.waiting),
-    );
+    const waitW = step.waiting * scale;
+    const workW = step.working * scale;
+    const group = s('g', {}, s('title', {}, `${step.name}: waiting ${days(step.waiting)}, working ${days(step.working)}`));
+    group.append(fittedText(step.name, { x: 0, y: y + 9, maxWidth: labelWidth - 12, maxLines: 1, font: FONTS.stepName, class: 'step-name', anchor: 'start' }));
+    if (step.waiting > 0) group.append(s('rect', { x: barX, y, width: waitW, height: 18, rx: 3, ...waitLook(type) }));
+    if (step.working > 0) group.append(s('rect', { x: barX + waitW, y, width: workW, height: 18, rx: 3, fill: TEAL }));
+    group.append(s('text', { x: barX + waitW + workW + 10, y: y + 9, 'dominant-baseline': 'central', class: 'row-label' }, `${step.waiting} waiting, ${step.working} working`));
+    svg.append(group);
   });
-
-  for (const seg of result.segments) {
-    if (seg.length === 0) continue;
-    svg.append(
-      s('rect', {
-        x: dayX(seg.start),
-        y: rows.timeline,
-        width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)),
-        height: 26,
-        fill: seg.kind === 'working' ? TEAL : waitColour(seg.waitType),
-      }, s('title', {}, `${seg.step}: ${seg.kind} ${days(seg.length)}`)),
-    );
-  }
   return svg;
 }
 
@@ -95,9 +88,9 @@ const panel = (title, ...content) => h('div', { class: 'panel' }, h('h3', {}, ti
 function renderLegend(model, result, mode) {
   const how = panel('How to read the chart',
     h('ul', { class: 'steps' },
-      h('li', {}, 'A column is a step of the process, in the order in which the work flows.'),
-      h('li', {}, 'The dark bar is the time spent working on the step, the bar above it the time spent waiting before the step.'),
-      h('li', {}, 'The timeline at the bottom shows the whole lead time in the same colours.'),
+      h('li', {}, 'A row is a step of the process, in the order in which the work flows.'),
+      h('li', {}, 'The grey bar is the time spent waiting before the step, the teal bar the time spent working on it.'),
+      h('li', {}, 'The ribbon at the top shows the whole lead time in the same colours.'),
       mode === 'types' && h('li', {}, 'The colour of a wait shows its type.'),
       h('li', {}, 'Flow efficiency is the working time divided by the lead time.')));
   if (mode !== 'types') return [how];

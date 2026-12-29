@@ -1,3 +1,5 @@
+import { ENTITIES } from './palette.js';
+
 // Method definitions that are the same for every organisation.
 // The JSON files may override them; a Google Sheet always uses these.
 
@@ -39,4 +41,4 @@ export const DEFAULT_DEPENDENCY_METHOD = {
 
 export const DEPENDENCY_TYPES = ['technical', 'approval', 'knowledge'];
 
-export const TEAM_COLOURS = ['#d4e9f7', '#d8edd0', '#e3d7ee', '#fbecbd', '#fbd5d5', '#d9f0ee', '#f6dcc6', '#e6e6e6'];
+export const TEAM_COLOURS = ENTITIES;
