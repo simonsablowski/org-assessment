@@ -8,11 +8,13 @@ import { renderMatrix } from './matrix.js';
 
 const NODE = { w: 140, h: 56 };
 const PILL = { w: 32, h: 24 };
+// Dash patterns are multiples of the line width, so that a thin and a thick line show the same pattern.
 const STYLES = {
-  technical: { label: 'Technical', dash: null },
-  approval: { label: 'Approval', dash: '9 6' },
-  knowledge: { label: 'Knowledge', dash: '1.5 5' },
+  technical: { label: 'Technical', dash: () => null },
+  approval: { label: 'Approval', dash: (w) => `${(w * 3).toFixed(1)} ${(w * 2).toFixed(1)}` },
+  knowledge: { label: 'Knowledge', dash: (w) => `0.1 ${(w * 2).toFixed(1)}` },
 };
+const LEGEND_WIDTH = 3;
 
 // The part of the line p + t * d (t from 0 to 1) that lies inside the box centred on `c`, as [enter, leave].
 // Returns null when the line misses the box.
@@ -84,7 +86,7 @@ export function renderDependencies(model) {
       const width = Math.min(1.5 + link.cost * 0.4, 8);
       svg.append(s('path', {
         d: `M${samples.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L')}`,
-        class: 'dep-line', 'stroke-width': width, 'stroke-dasharray': STYLES[link.type].dash, 'marker-end': 'url(#arrow)',
+        class: 'dep-line', 'stroke-width': width, 'stroke-dasharray': STYLES[link.type].dash(width), 'marker-end': 'url(#arrow)',
       }, s('title', {}, `${link.team} to ${link.dependsOn}: ${STYLES[link.type].label}, ${link.frequency} × ${link.risk} = ${link.cost}`)));
       // The cost sits in a pill on its own line. If that spot is taken, the pill slides along its line (see placeLabels).
       const candidates = Array.from({ length: 33 }, (_, k) => 0.1 + k * 0.025).sort((p, q) => Math.abs(p - 0.5) - Math.abs(q - 0.5))
@@ -118,7 +120,7 @@ export function renderDependencies(model) {
   diagramLegend.querySelectorAll('svg').forEach((el, i) => {
     const type = Object.keys(STYLES)[i];
     const svgEl = s('svg', { class: 'legend-line', viewBox: '0 0 60 8' },
-      s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-width': 2.2, 'stroke-dasharray': STYLES[type].dash }));
+      s('line', { x1: 2, x2: 58, y1: 4, y2: 4, class: 'dep-line', 'stroke-width': LEGEND_WIDTH, 'stroke-dasharray': STYLES[type].dash(LEGEND_WIDTH) }));
     el.replaceWith(svgEl);
   });
 
