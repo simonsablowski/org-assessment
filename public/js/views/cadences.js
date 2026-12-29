@@ -152,7 +152,7 @@ export function renderCadences(model, waitTime) {
       ],
     },
     {
-      id: 'tiers', label: 'By tier', description: 'The grid counts the touchpoints of each stakeholder tier by format and shows how often the tier is contacted.',
+      id: 'tiers', hidden: true, label: 'By tier', description: 'The grid counts the touchpoints of each stakeholder tier by format and shows how often the tier is contacted.',
       chart: renderTiers(result, model.formats), cards: summary(),
       side: [
         panel('How to read the chart',
@@ -194,12 +194,14 @@ export function renderCadences(model, waitTime) {
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
-  for (const mode of modes) {
+  // A view with hidden: true stays in the code but is not offered. The toggle is left out when one view remains.
+  const shown = modes.filter((m) => !m.hidden);
+  for (const mode of shown) {
     const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
   }
   show('rhythm');
 
-  return h('section', {}, pageHead('Cadence analysis', layout), toggle, description, layout);
+  return h('section', {}, pageHead('Cadence analysis', layout), shown.length > 1 ? toggle : null, description, layout);
 }

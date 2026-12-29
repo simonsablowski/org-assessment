@@ -157,7 +157,7 @@ export function renderDependencies(model) {
   const chartStack = h('div', { class: 'chart-stack' }, chartArea, total, teamsPanel, linksPanel);
   const modes = [
     { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on. The number on an arrow is its coordination cost.' },
-    { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
+    { id: 'matrix', hidden: true, label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
   ];
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
   const description = describe('');
@@ -169,7 +169,9 @@ export function renderDependencies(model) {
     side.replaceChildren(mode.legend, calc);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
-  for (const mode of modes) {
+  // A view with hidden: true stays in the code but is not offered. The toggle is left out when one view remains.
+  const shown = modes.filter((m) => !m.hidden);
+  for (const mode of shown) {
     const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
@@ -177,5 +179,5 @@ export function renderDependencies(model) {
   layout.append(chartStack, side);
   show('diagram');
 
-  return h('section', {}, pageHead('Dependency analysis', layout), toggle, description, layout);
+  return h('section', {}, pageHead('Dependency analysis', layout), shown.length > 1 ? toggle : null, description, layout);
 }

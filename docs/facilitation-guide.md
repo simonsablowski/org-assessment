@@ -265,7 +265,7 @@ Tab **Dependencies**, one row per dependency, at most 40 rows.
 ### Watch out for
 
 - Direction matters. The team in the first column is the one that waits. "Billing depends on Notifications" is a different statement from "Notifications depends on Billing".
-- Mutual dependencies (A depends on B and B depends on A) are findings, not mistakes. Enter both rows. The matrix view marks them with a red frame.
+- Mutual dependencies (A depends on B and B depends on A) are findings, not mistakes. Enter both rows. The diagram shows them as two arrows between the same teams.
 - If every dependency has the same values, the team probably did not discriminate. Ask for at least one example of a 1 and a 3.
 - Team names must be spelled identically in every row and in the Skills tab.
 

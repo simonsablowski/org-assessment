@@ -137,7 +137,7 @@ export function renderDecisions(model) {
     box('Approval gates', result.approvals));
   const modes = [
     { id: 'sequence', label: 'Sequence', description: 'Every decision that the work needs is shown in the order of its lifetime, with its Cynefin domain and its wait.', chart: () => renderSequence(result) },
-    { id: 'domains', label: 'Domains', description: 'The waiting time of all decisions is added up per Cynefin domain.', chart: () => renderDomains(result) },
+    { id: 'domains', hidden: true, label: 'Domains', description: 'The waiting time of all decisions is added up per Cynefin domain.', chart: () => renderDomains(result) },
   ];
   const chartArea = h('div', { class: 'chart-scroll' });
   const side = h('div', { class: 'side' });
@@ -152,11 +152,13 @@ export function renderDecisions(model) {
     side.replaceChildren(...legend(result, id));
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
-  for (const mode of modes) {
+  // A view with hidden: true stays in the code but is not offered. The toggle is left out when one view remains.
+  const shown = modes.filter((m) => !m.hidden);
+  for (const mode of shown) {
     const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
   }
   show('sequence');
-  return h('section', {}, pageHead('Decision analysis', layout), toggle, description, layout);
+  return h('section', {}, pageHead('Decision analysis', layout), shown.length > 1 ? toggle : null, description, layout);
 }

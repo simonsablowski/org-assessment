@@ -120,7 +120,7 @@ export function renderStakeholders(model) {
 
   const modes = [
     { id: 'overview', label: 'Overview', description: 'Stakeholders are placed around the initiative: a larger circle means more influence and a shorter distance means stronger alignment.', chart: svg, side: [how, tierPanel] },
-    { id: 'tiers', label: 'Tiers', description: 'Every stakeholder is placed in its tier, which is calculated from influence, dependency and alignment risk.', chart: renderTiers(result), side: [tiersHow, tierPanel] },
+    { id: 'tiers', hidden: true, label: 'Tiers', description: 'Every stakeholder is placed in its tier, which is calculated from influence, dependency and alignment risk.', chart: renderTiers(result), side: [tiersHow, tierPanel] },
   ];
   const chartArea = h('div', { class: 'chart-scroll' });
   const below = h('div', {});
@@ -136,11 +136,13 @@ export function renderStakeholders(model) {
     side.replaceChildren(...mode.side);
     for (const button of toggle.children) button.setAttribute('aria-pressed', String(button.dataset.mode === id));
   };
-  for (const mode of modes) {
+  // A view with hidden: true stays in the code but is not offered. The toggle is left out when one view remains.
+  const shown = modes.filter((m) => !m.hidden);
+  for (const mode of shown) {
     const button = h('button', { type: 'button', 'data-mode': mode.id, 'aria-pressed': 'false' }, mode.label);
     button.addEventListener('click', () => show(mode.id));
     toggle.append(button);
   }
   show('overview');
-  return h('section', {}, pageHead('Stakeholder analysis', layout), toggle, description, layout);
+  return h('section', {}, pageHead('Stakeholder analysis', layout), shown.length > 1 ? toggle : null, description, layout);
 }

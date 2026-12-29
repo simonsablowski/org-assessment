@@ -24,9 +24,9 @@ npm test
 
 Then open http://localhost:5173.
 
-## Dependency matrix
+## Hidden views
 
-The dependency page has a toggle between the diagram and a matrix of the same data. Rows are the teams that depend, columns the teams they depend on, and the cell colour shows the coordination cost. A red frame marks two teams that depend on each other. The matrix needs no extra data in the sheet.
+Four views are built but not offered, because they add little and may confuse readers: Decisions "Domains", Dependencies "Matrix", Stakeholders "Tiers" and Cadences "By tier". Their code is still in `public/js/views`. To show a view again, remove `hidden: true` from its entry in the `modes` list of that file. A page with one view left has no toggle. The views need no extra data in the sheet, and the report contains only the views that are shown.
 
 ## Facilitation guide
 
