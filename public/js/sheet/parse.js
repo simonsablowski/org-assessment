@@ -110,6 +110,7 @@ function parseTeamDependencies(rows) {
     type: { header: 'type' },
     frequency: { header: 'frequency' },
     risk: { header: 'risk' },
+    note: { header: 'note', required: false },
   });
   if (table.length === 0) throw new SheetError(`The tab "${tab}" needs at least one team.`);
   if (table.length > LIMITS.dependencies) throw new SheetError(`The tab "${tab}" has ${table.length} rows, but the diagram shows at most ${LIMITS.dependencies}.`);
@@ -135,6 +136,7 @@ function parseTeamDependencies(rows) {
       type,
       frequency: toNumber(values.frequency, tab, row, 'Frequency', { min: 0 }),
       risk: toNumber(values.risk, tab, row, 'Risk', { min: 0 }),
+      note: values.note,
     });
   }
 

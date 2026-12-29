@@ -293,6 +293,8 @@ Both scales run from 1 to 3. Read the anchors out loud before the first estimate
 9. For the first dependency: what is the frequency on this scale? What is the risk on this scale?
 10. For the next ones: is this more or less frequent or risky than the first one? (Comparing is easier than judging in isolation.)
 11. Do both teams agree on the values? If the two sides disagree, enter the higher value and note the difference.
+12. What is the reason for this frequency and this risk? Write it as one sentence that somebody who was not in the room can understand, in the same way as the notes of the decisions. (For example: "The checkout calls the billing interface to create and renew subscriptions.")
+    a. *What happened the last time? Which delay or rework do the values come from?*
 
 ### Enter in the sheet
 
@@ -305,18 +307,19 @@ Tab **Dependencies**, one row per dependency, at most 40 rows.
 | Type | Technical, Approval or Knowledge |
 | Frequency | 1, 2 or 3 |
 | Risk | 1, 2 or 3 |
+| Note | The answer to question 12 (optional) |
 
 ### Example
 
-| Team | Depends on | Type | Frequency | Risk |
-| --- | --- | --- | --- | --- |
-| Storefront | Auth & Permissions | Approval | 2 | 3 |
-| Storefront | Auth & Permissions | Technical | 2 | 3 |
-| Storefront | Billing | Technical | 2 | 2 |
-| Data & Reporting | Storefront | Knowledge | 3 | 3 |
-| Notifications | Data & Reporting | Technical | 2 | 2 |
-| Data & Reporting | Notifications | Knowledge | 2 | 3 |
-| Notifications | Billing | Approval | 1 | 3 |
+| Team | Depends on | Type | Frequency | Risk | Note |
+| --- | --- | --- | --- | --- | --- |
+| Storefront | Auth & Permissions | Approval | 2 | 3 | Every new account flow needs a sign-off from the security owners of Auth & Permissions. |
+| Storefront | Auth & Permissions | Technical | 2 | 3 | Subscribers must sign in, so the checkout uses the login and token service. |
+| Storefront | Billing | Technical | 2 | 2 | The checkout calls the billing interface to create and renew subscriptions. |
+| Data & Reporting | Storefront | Knowledge | 3 | 3 | Reports need the exact meaning of plan and order events, which only Storefront knows. |
+| Notifications | Data & Reporting | Technical | 2 | 2 | Renewal reminders go to the customer lists that Data & Reporting prepares. |
+| Data & Reporting | Notifications | Knowledge | 2 | 3 | Reporting needs to know which messages were sent and when, to explain cancellations. |
+| Notifications | Billing | Approval | 1 | 3 | Billing must approve every invoice and payment email before it is sent. |
 
 Storefront depends on Auth & Permissions in two ways, so it has two rows. Data & Reporting and Notifications depend on each other, which the diagram shows as two arrows.
 
@@ -605,7 +608,7 @@ Ask these questions page by page and write the answers in a separate notes docum
 | Organisation | 2 | Name, initiative |
 | Wait time | 12 | Start and end, steps, names, working time, waiting time, wait type |
 | Decisions | 7 | Decisions, order, waiting, approvals, domain, note |
-| Dependencies | 11 | Teams, names, dependencies, type, frequency, risk, agreement |
+| Dependencies | 12 | Teams, names, dependencies, type, frequency, risk, agreement, note |
 | Skills | 5 | Skills, teams, needed level, current level, people |
 | Stakeholders | 7 | List, role names, influence, dependency, alignment, communication intensity |
 | Cadences | 9 | Touchpoints, names, format, interval, tier, participants, purpose, step |

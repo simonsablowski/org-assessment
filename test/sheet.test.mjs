@@ -192,3 +192,13 @@ test('decisions: invalid domain, numbers and limits are reported with tab and ro
   const rows = Array.from({ length: 21 }, (_, n) => `D${n},Clear,1,`).join('\n');
   assert.throws(() => parseAssessment(base(rows)), /has 21 decisions, but the chart shows at most 20/);
 });
+
+test('the optional Note column of the Dependencies tab is read and stays optional', () => {
+  const withNote = {
+    ...tabs(),
+    teamDependencies: parseCsv('Team,Depends on,Type,Frequency,Risk,Note\nWeb,Auth,Approval,2,3,Every new login flow needs a sign-off.\nWeb,Billing,Technical,2,2,\n'),
+  };
+  const dependencies = analyseDependencies(parseAssessment(withNote).teamDependencies).dependencies;
+  assert.deepEqual(dependencies.map((d) => d.note), ['Every new login flow needs a sign-off.', '']);
+  assert.equal(analyseDependencies(parseAssessment(tabs()).teamDependencies).dependencies[0].note, '');
+});

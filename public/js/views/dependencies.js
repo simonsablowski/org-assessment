@@ -138,8 +138,12 @@ export function renderDependencies(model) {
   const linksPanel = h('div', { class: 'table-box' }, h('h3', {}, 'Dependencies'),
     h('table', { class: 'table table-fixed table-compact' },
       h('thead', {}, h('tr', {}, h('th', {}, 'From'), h('th', {}, 'Depends on'), h('th', { class: 'num' }, 'Freq.'), h('th', { class: 'num' }, 'Risk'), h('th', { class: 'num' }, 'Cost'))),
-      h('tbody', {}, ...[...result.dependencies].sort((p, q) => q.cost - p.cost).map((d) => h('tr', {},
-        h('td', {}, d.team), h('td', {}, d.dependsOn), h('td', { class: 'num' }, d.frequency), h('td', { class: 'num' }, d.risk), h('td', { class: 'num' }, h('strong', {}, d.cost)))))));
+      h('tbody', {}, ...[...result.dependencies].sort((p, q) => q.cost - p.cost).flatMap((d) => [
+        h('tr', { class: d.note ? 'has-note' : null },
+          h('td', {}, d.team), h('td', {}, d.dependsOn), h('td', { class: 'num' }, d.frequency), h('td', { class: 'num' }, d.risk), h('td', { class: 'num' }, h('strong', {}, d.cost))),
+        // The reasoning of the team, as written in the optional Note column, sits under its row.
+        d.note ? h('tr', { class: 'row-note' }, h('td', { colspan: 5 }, d.note)) : null,
+      ]))));
 
   // The matrix shows the same data as a grid. Its chart and legend replace the diagram when the view is switched.
   const matrixView = renderMatrix(result);
