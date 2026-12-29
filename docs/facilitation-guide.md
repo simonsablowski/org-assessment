@@ -416,13 +416,23 @@ The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier f
 
 ### Part B: the four scores
 
+Influence, dependency and alignment are three different things. Show the table below before the first question, and ask the test question when the group is unsure which score to give.
+
+| Aspect | What it measures | Test |
+| --- | --- | --- |
+| Influence | Their power over the decision. It does not matter whether we need anything from them. | Could they stop or change the initiative if they wanted to? |
+| Dependency | What we need from them to do the work: input, time, access or a task only they can do. | Does our work wait if they are unavailable? |
+| Alignment | Their attitude today, based on what they said or did. | Would they speak for or against the initiative? |
+
+The three scores can differ a lot. In the example, the Finance controller has high influence and low dependency, because they can stop the plans but the team can work for weeks without them. The Support lead has low influence and high dependency, because they cannot decide anything but the launch cannot happen without the support scripts they write. The Sponsor is high on both, because they decide and also provide the budget and the access to leadership.
+
 Ask the questions below for every stakeholder. Read the scales out loud for the first stakeholder and keep them on the screen.
 
 4. **Influence (1 to 5).** How much can this stakeholder influence the success of the initiative?
-   - 1: Almost none.
-   - 2: Small. They can make things easier or harder, but not decide.
-   - 3: Medium. They influence decisions but do not take them.
-   - 4: High. They can delay or redirect the initiative.
+   - 1: None. They have no say in the decision.
+   - 2: Small. They are consulted, but their view rarely changes the outcome.
+   - 3: Medium. They shape the decision with their advice, but others take it.
+   - 4: High. They can change the plans or the scope.
    - 5: Decisive. They can approve or stop the initiative.
 5. **Dependency (1 to 5).** How much does the initiative depend on this stakeholder?
    - 1: Not at all. We could continue without them.
@@ -475,6 +485,7 @@ The score is influence plus dependency plus alignment risk. Tier 1 starts at a s
 ### Watch out for
 
 - Alignment is the most sensitive value. Ask for evidence, not opinions.
+- If a stakeholder gets the same value for influence and dependency, ask one extra question: Is that because they decide, or because we need something from them?
 - A stakeholder with high influence and low communication intensity is the most important finding of this chapter. Note it.
 - People often give everybody a 5. Ask for the one stakeholder who has the most influence, give that stakeholder a 5, and rate the others relative to that one.
 

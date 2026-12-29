@@ -97,7 +97,7 @@ export function renderStakeholders(model) {
   const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Centre. '), 'The initiative sits in the middle.'),
-      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more influence.'),
+      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more influence, which is the power over the decision.'),
       h('li', {}, h('strong', {}, 'Distance. '), 'A shorter distance means stronger alignment and support.'),
       h('li', {}, h('strong', {}, 'Lines. '), 'A thicker line means more intensive communication.'),
       h('li', {}, h('strong', {}, 'Colour. '), 'The colour shows the tier.'),
@@ -106,6 +106,7 @@ export function renderStakeholders(model) {
   const { tier1MinScore, tier2MinScore } = model.tiering;
   const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
     h('ul', { class: 'steps' },
+      h('li', {}, 'Influence is the power over the decision, dependency is what the work needs from them, and alignment is their attitude today.'),
       h('li', {}, 'Score = influence + dependency + alignment risk.'),
       h('li', {}, 'Alignment risk = 6 minus alignment.'),
       h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));

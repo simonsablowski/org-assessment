@@ -79,6 +79,25 @@ export const SCALES = {
     ['4 Mentor', 'At least one person can also teach it to others and review their work.'],
   ],
 
+  stakeholderAspects: [
+    ['Influence', 'Their power over the decision. It does not matter whether we need anything from them.'],
+    ['Dependency', 'What we need from them to do the work: input, time, access or a task only they can do.'],
+    ['Alignment', 'Their attitude today, based on what they said or did.'],
+  ],
+  influence: [
+    ['1', 'None. They have no say in the decision.'],
+    ['2', 'Small. They are consulted, but their view rarely changes the outcome.'],
+    ['3', 'Medium. They shape the decision with their advice, but others take it.'],
+    ['4', 'High. They can change the plans or the scope.'],
+    ['5', 'Decisive. They can approve or stop the initiative.'],
+  ],
+  dependency: [
+    ['1', 'Not at all. We could continue without them.'],
+    ['2', 'A little. We need them for small things.'],
+    ['3', 'Moderately. We need their input or support regularly.'],
+    ['4', 'Strongly. Important parts of the work wait for them.'],
+    ['5', 'Completely. Nothing works without them.'],
+  ],
   alignment: [
     ['1', 'Opposed. They actively work against it.'],
     ['2', 'Sceptical. They have serious concerns.'],

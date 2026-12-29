@@ -165,6 +165,9 @@ export async function buildReport(data, routes) {
       scaleTable('Dependency frequency (1 to 3)', SCALES.frequency),
       scaleTable('Dependency risk (1 to 3)', SCALES.risk),
       scaleTable('Skill level (0 to 4)', SCALES.skillLevels),
+      scaleTable('Stakeholder scores', SCALES.stakeholderAspects),
+      scaleTable('Stakeholder influence (1 to 5)', SCALES.influence),
+      scaleTable('Stakeholder dependency (1 to 5)', SCALES.dependency),
       scaleTable('Stakeholder alignment (1 to 5)', SCALES.alignment)));
 
   return [cover, summary, ...sections, appendix];
