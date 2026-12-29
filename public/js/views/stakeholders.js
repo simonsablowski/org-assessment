@@ -106,7 +106,7 @@ export function renderStakeholders(model) {
       h('li', {}, 'Alignment risk = 6 minus alignment.'),
       h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
   const tierTable = () => h('div', { class: 'table-box' }, h('h3', {}, 'Scores'),
-    h('table', { class: 'table table-fixed' },
+    h('table', { class: 'table table-fixed table-compact' },
       h('thead', {}, h('tr', {}, h('th', { class: 'narrow' }, 'Tier'), h('th', {}, 'Stakeholder'), ...['Infl.', 'Dep.', 'Risk', 'Score'].map((t) => h('th', { class: 'num' }, t)))),
       h('tbody', {}, ...result.stakeholders.map((p) => h('tr', {},
         h('td', {}, h('span', { class: 'tier-badge', style: `background:${TIER_COLOURS[p.tier]};border-color:${TIER_STROKES[p.tier]}` }, p.tier)),

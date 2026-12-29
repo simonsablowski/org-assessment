@@ -75,9 +75,8 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 /* ---- Cards and boxes ----------------------------------------------------------------------------------------- */
 .cards { display: grid; gap: var(--s3); margin-top: var(--s4); }
 .cards .card > .card-label:first-child { white-space: nowrap; }
-.cards-4 { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
-.cards-3 { grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
-.cards-2 { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
+/* Two box sizes on every page: summary boxes are 240 px wide, table boxes are 640 px wide. */
+.cards { grid-template-columns: repeat(auto-fill, 240px); }
 .card { border-radius: 12px; padding: var(--s3) var(--s3); text-align: center; overflow-wrap: break-word; }
 .card.neutral { background: #eef3f5; }
 .card-label { font-size: var(--fs-s); color: #444; }
@@ -104,7 +103,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .table th, .table td { text-align: left; padding: var(--s1) var(--s2); border-bottom: 1px solid #e3e3e3; overflow-wrap: break-word; }
 .table-fixed { table-layout: fixed; }
 .table-fixed th { white-space: nowrap; }
-.table-fixed .num { width: 112px; text-align: right; }
+.table-fixed .num { width: 104px; text-align: right; }
 .table-compact .num { width: 64px; }
 .table-fixed .narrow { width: 64px; }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
@@ -182,6 +181,6 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 
 /* The boxes below a chart are as wide as the chart. */
 /* A table below a chart, on a soft box like the summary boxes. */
-.table-box { margin-top: var(--s4); padding: var(--s3); background: var(--surface); border-radius: 14px; }
+.table-box { width: 640px; max-width: 100%; margin-top: var(--s4); padding: var(--s3); background: var(--surface); border-radius: 14px; }
 .table-box h3 { color: var(--teal); }
-.chart-stack { max-width: calc(var(--chart-width, 100%) ); }
+.chart-stack { max-width: 100%; }
