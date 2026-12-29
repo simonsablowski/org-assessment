@@ -9,7 +9,6 @@ Read the preparation chapter before the first session. Then work through chapter
 Each chapter has the same structure:
 
 - **Purpose.** What the analysis shows and why the answers matter.
-- **Say this first.** A short introduction that can be read out to the client.
 - **Questions.** Numbered questions, to be asked in this order. Follow-up questions are marked with a letter.
 - **Enter in the sheet.** The tab, the columns and the permitted values.
 - **Watch out for.** Typical mistakes and how to avoid them.
@@ -66,10 +65,6 @@ A group of three to eight people works best. Reserve three hours in total. The g
 
 The name is shown in the header of the app. The initiative is shown in the centre of the stakeholder analysis.
 
-### Say this first
-
-"We will follow one piece of work through your organisation. Before we start, we need to agree on its name."
-
 ### Questions
 
 1. What is the name of the organisation, or of the part of the organisation, that we assess? (Use the name that the people in the room use every day.)
@@ -95,10 +90,6 @@ A long initiative name does not fit in the stakeholder chart. Keep it to four wo
 ### Purpose
 
 The wait time analysis is based on value stream mapping. It shows how much of the total lead time a piece of work spends being worked on and how much it spends waiting, and why it waits. In most organisations the waiting time is several times longer than the working time.
-
-### Say this first
-
-"We now draw the path of one work item from the moment somebody asks for it to the moment a customer or user can use it. For every step we want to know how long somebody actually works on it, and how long it sits and waits before the next step starts."
 
 ### Part A: the steps
 
@@ -172,10 +163,6 @@ Tab **Wait time**, one row per step, in the order of the flow.
 
 The decision analysis shows every decision that one piece of work needs during its lifetime, how long it waits for it, how many approval gates it passes, and which Cynefin domain the decision belongs to. Decisions in the complex or chaotic domain that must pass an approval gate are flagged, because analysis and sign-off do not work there and experiments are the better answer.
 
-### Say this first
-
-"In the previous chapter we found steps where work waits for a decision. Now we list all the decisions that one work item needs from start to finish, including the small ones. For each one we want to know how long it takes and what kind of problem the decision is about."
-
 ### Questions
 
 1. Look at the steps in chapter 2 that you marked as Decision gate. What is the decision at each of these gates? Phrase each one as an action: "Approve the spend", "Choose the technical design".
@@ -218,10 +205,6 @@ Tab **Decisions**, one row per decision, in order, at most 20 rows.
 ### Purpose
 
 The dependency analysis estimates the coordination cost between teams. Every dependency gets a cost that equals its frequency multiplied by its risk. The sum is the total coordination cost of the organisation for this initiative.
-
-### Say this first
-
-"Now we look at the teams that are involved in the work and at who needs whom to get the work done. A dependency exists when one team cannot finish its part without something from another team: a service, an answer, an approval, a piece of knowledge."
 
 ### Part A: the teams
 
@@ -291,10 +274,6 @@ Tab **Dependencies**, one row per dependency, at most 40 rows.
 
 The skills analysis compares the skill level that every team has today with the level that it needs. It shows the largest gaps and the skills that only a few people have (single points of failure).
 
-### Say this first
-
-"We now look at what each team can do and what it needs to be able to do for this initiative. We use one scale from 0 to 4 for all skills."
-
 ### The scale
 
 Read the scale out loud and show it on the screen.
@@ -345,10 +324,6 @@ Tab **Skills**, one row per skill and team, at most 150 rows (20 skills, 12 team
 ### Purpose
 
 The stakeholder analysis assigns every stakeholder to tier 1, 2 or 3. The tier follows from the score, which is influence plus dependency plus alignment risk. Tier 1 stakeholders need the most attention.
-
-### Say this first
-
-"Now we look at the people and groups who can help or hinder this initiative. We describe each one with four numbers. Nobody outside this room will see the names, so we can be open."
 
 ### Part A: the list
 
@@ -420,10 +395,6 @@ The score is influence plus dependency plus alignment risk. Tier 1 starts at a s
 ### Purpose
 
 The cadence analysis lists every recurring touchpoint between the team and its stakeholders, shows the rhythm, shows which stakeholder tier is contacted how often, and compares the rhythm with the waiting times in the Wait time tab. A step that waits longer than the cycle of its touchpoint is flagged.
-
-### Say this first
-
-"We now collect all the regular meetings, updates and conversations in which the team and its stakeholders align with each other. We look at what exists today, not at what is planned."
 
 ### Questions
 
