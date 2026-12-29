@@ -106,8 +106,8 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .table-fixed .num { width: 104px; text-align: right; }
 .table-compact .num { width: 64px; }
 .table-fixed .narrow { width: 64px; }
-.table tr.has-note td { border-bottom: 0; }
-.table tr.row-note td { padding-top: 0; color: var(--muted); }
+.table tr.has-note td { border-bottom: 0; padding-bottom: 2px; }
+.table tr.row-note td { padding-top: 0; padding-bottom: var(--s2); color: var(--muted); line-height: 1.4; }
 .tier-badge { display: inline-block; min-width: 1.6rem; text-align: center; border: 2px solid; border-radius: 50%; font-weight: 700; }
 
 /* ---- Controls ------------------------------------------------------------------------------------------------ */
