@@ -145,7 +145,7 @@ export function renderDependencies(model) {
     h('ul', { class: 'steps' },
       h('li', {}, 'A row depends on a column.'),
       h('li', {}, 'A darker cell means a higher coordination cost, and the number is the cost.'),
-      h('li', {}, 'An orange outline marks two teams that depend on each other.'),
+      h('li', {}, 'A red outline marks two teams that depend on each other.'),
       h('li', {}, 'Teams are ordered by total cost.')),
     matrixView.matrix.mutualPairs > 0 && h('p', { class: 'muted' }, `${matrixView.matrix.mutualPairs} pair${matrixView.matrix.mutualPairs === 1 ? '' : 's'} of teams depend on each other.`));
 

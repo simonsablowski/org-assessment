@@ -2,10 +2,10 @@ import { h, s, days } from '../dom.js';
 import { CYNEFIN_DOMAINS } from '../defaults.js';
 import { analyseDecisions } from '../analysis/decisions.js';
 import { pageHead, describe } from './page.js';
-import { ENTITIES, PROBLEM, strokeFor } from '../palette.js';
+import { ENTITIES, PROBLEM_STROKE, PROBLEM_TEXT, strokeFor } from '../palette.js';
 
 const DOMAIN_COLOURS = { Clear: ENTITIES[1], Complicated: ENTITIES[0], Complex: ENTITIES[3], Chaotic: ENTITIES[4], Confused: ENTITIES[7] };
-const RED = PROBLEM;
+const RED = PROBLEM_STROKE;
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -60,7 +60,7 @@ function renderSequence(result) {
     }));
     const end = x(decision.start + decision.waiting);
     const label = `${days(decision.waiting)}${decision.approvals > 0 ? `, ${plural(decision.approvals, 'approval')}` : ''}`;
-    svg.append(s('text', { x: end + 8, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label', style: decision.flagged ? `fill:${RED}` : null }, decision.flagged ? `${label}, does not fit` : label));
+    svg.append(s('text', { x: end + 8, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label', style: decision.flagged ? `fill:${PROBLEM_TEXT}` : null }, decision.flagged ? `${label}, does not fit` : label));
   });
   return svg;
 }
@@ -107,7 +107,7 @@ function legend(result, mode) {
         'A row is a Cynefin domain, and the bar is the total time that its decisions wait.',
         'The label shows how many decisions the domain has and its share of the total waiting time.',
       ]),
-    'An orange outline around a bar flags a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
+    'A red outline around a bar flags a decision in the complex or chaotic domain that passes an approval gate.'].map((text) => h('li', {}, text))));
 
   const flagged = panel('Decisions that do not fit',
     h('p', { class: 'muted' }, result.flagged.length === 0

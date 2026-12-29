@@ -1,7 +1,7 @@
 import { s } from '../dom.js';
 import { buildMatrix } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
-import { PROBLEM, TEAL as TEAL_COLOUR, INK as INK_COLOUR } from '../palette.js';
+import { PROBLEM_STROKE, TEAL as TEAL_COLOUR, INK as INK_COLOUR } from '../palette.js';
 
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
@@ -10,7 +10,7 @@ const TOTAL_WIDTH = 56;
 const TARGET_WIDTH = 760;
 const MIN_CELL = 44;
 const MAX_CELL = 64;
-const ALERT = PROBLEM;
+const ALERT = PROBLEM_STROKE;
 
 // Matrix of the dependencies: rows depend on columns. The colour of a cell shows the coordination cost,
 // an orange outline marks two teams that depend on each other.
@@ -58,7 +58,7 @@ export function renderMatrix(result) {
         group.append(
           s('rect', { x, y, width: CELL, height: CELL, fill: TEAL_COLOUR, 'fill-opacity': 0.15 + 0.7 * strength, stroke: '#d5e0e3', 'stroke-width': 1 }),
           s('text', { x: x + CELL / 2, y: y + CELL / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: strength > 0.55 ? '#fff' : INK_COLOUR }, cell.cost));
-        // Two teams that depend on each other get an orange outline, drawn last so that no neighbour covers it.
+        // Two teams that depend on each other get a red outline, drawn last so that no neighbour covers it.
         if (cell.mutual) framed.push(s('rect', { x: x + 1, y: y + 1, width: CELL - 2, height: CELL - 2, fill: 'none', stroke: ALERT, 'stroke-width': 2 }));
       }
       svg.append(group);

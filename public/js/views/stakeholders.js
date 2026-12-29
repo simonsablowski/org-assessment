@@ -40,19 +40,19 @@ export function renderStakeholders(model) {
   const result = analyseStakeholders(model);
   // The map grows with the number of stakeholders so that bubbles and names keep apart.
   const scale = Math.max(1, Math.sqrt(model.stakeholders.length / 5));
-  const size = Math.round(760 * scale);
+  const size = Math.round(560 * scale);
   const c = size / 2;
-  const radiusFor = (alignment) => (150 + (5 - alignment) * 34) * scale;
+  const radiusFor = (alignment) => (112 + (5 - alignment) * 26) * scale;
 
   const svg = s('svg', { viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': 'Stakeholder analysis', class: 'chart', 'data-export-name': 'stakeholders', style: `min-width:${Math.min(size, 700)}px;max-width:${size}px` });
-  [360, 270, 190].forEach((r, i) => svg.append(s('circle', { cx: c, cy: c, r: r * scale, fill: ['#eef5fc', '#e1eef9', '#d4e8f6'][i] })));
+  [272, 204, 142].forEach((r, i) => svg.append(s('circle', { cx: c, cy: c, r: r * scale, fill: ['#eef5fc', '#e1eef9', '#d4e8f6'][i] })));
 
   const people = [...model.stakeholders].sort((a, b) => a.id.localeCompare(b.id));
   const tiers = new Map(result.stakeholders.map((p) => [p.id, p]));
   const placed = people.map((person, i) => {
     const angle = (-90 + (360 / people.length) * i + 20) * (Math.PI / 180);
     const r = radiusFor(person.alignment);
-    return { ...person, ...tiers.get(person.id), x: c + r * Math.cos(angle), y: c + r * Math.sin(angle), radius: 32 + person.influence * 5 };
+    return { ...person, ...tiers.get(person.id), x: c + r * Math.cos(angle), y: c + r * Math.sin(angle), radius: 30 + person.influence * 3 };
   });
 
   for (const p of placed) {
@@ -64,8 +64,8 @@ export function renderStakeholders(model) {
   }
 
   svg.append(
-    s('rect', { x: c - 75, y: c - 20, width: 150, height: 40, rx: 8, class: 'centre-box' }),
-    fittedText(model.initiative, { x: c, y: c, maxWidth: 134, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
+    s('rect', { x: c - 60, y: c - 18, width: 120, height: 36, rx: 8, class: 'centre-box' }),
+    fittedText(model.initiative, { x: c, y: c, maxWidth: 108, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
   );
 
   // The name sits inside its circle. A larger circle means more influence.
@@ -80,7 +80,7 @@ export function renderStakeholders(model) {
   });
 
   // Crop the chart to its content, so that there is no empty space around it.
-  const boxes = [{ x: c - 360 * scale, y: c - 360 * scale, w: 720 * scale, h: 720 * scale }];
+  const boxes = [{ x: c - 272 * scale, y: c - 272 * scale, w: 544 * scale, h: 544 * scale }];
   placed.forEach((p) => boxes.push({ x: p.x - p.radius, y: p.y - p.radius, w: 2 * p.radius, h: 2 * p.radius }));
   const pad = 8;
   const minX = Math.min(...boxes.map((b) => b.x)) - pad;

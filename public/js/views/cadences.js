@@ -3,7 +3,7 @@ import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
-import { ENTITIES, INK as INK_COLOUR, PROBLEM, TEAL as TEAL_COLOUR, strokeFor } from '../palette.js';
+import { ENTITIES, INK as INK_COLOUR, PROBLEM, PROBLEM_STROKE, PROBLEM_TEXT, TEAL as TEAL_COLOUR, strokeFor } from '../palette.js';
 
 const TEAL = TEAL_COLOUR;
 const ALERT = PROBLEM;
@@ -115,9 +115,9 @@ function renderWaiting(result) {
       fittedText(wait.touchpoint.touchpoint, { x: labelW - 12, y: cy + 9, maxWidth: labelW - 16, maxLines: 1, font: FONTS.bubbleName, class: 'row-label', anchor: 'end' }),
       // The light bar is the longest possible wait, a full cycle of the touchpoint. The tick is the average wait.
       s('rect', { x: labelW, y: cy - 12, width: wait.maximum * scale, height: 24, fill: '#eef2f3', stroke: '#d5e0e3' }),
-      s('rect', { x: labelW, y: cy - 8, width: Math.max(2, wait.waiting * scale), height: 16, fill: wait.longerThanCycle ? ALERT : TEAL }, s('title', {}, `${wait.step} waits ${plural(wait.waiting, 'day')} for "${wait.touchpoint.touchpoint}", which takes place every ${plural(wait.maximum, 'day')}`)),
+      s('rect', { x: labelW, y: cy - 8, width: Math.max(2, wait.waiting * scale), height: 16, fill: wait.longerThanCycle ? ALERT : TEAL, stroke: wait.longerThanCycle ? PROBLEM_STROKE : null, 'stroke-width': 1 }, s('title', {}, `${wait.step} waits ${plural(wait.waiting, 'day')} for "${wait.touchpoint.touchpoint}", which takes place every ${plural(wait.maximum, 'day')}`)),
       s('line', { x1: labelW + wait.expected * scale, x2: labelW + wait.expected * scale, y1: cy - 14, y2: cy + 14, stroke: INK, 'stroke-width': 2 }),
-      s('text', { x: labelW + Math.max(wait.waiting, wait.maximum) * scale + 12, y: cy, 'dominant-baseline': 'central', class: 'matrix-total', fill: wait.longerThanCycle ? ALERT : INK }, `${plural(wait.waiting, "day")}, cycle ${plural(wait.maximum, "day")}`),
+      s('text', { x: labelW + Math.max(wait.waiting, wait.maximum) * scale + 12, y: cy, 'dominant-baseline': 'central', class: 'matrix-total', fill: wait.longerThanCycle ? PROBLEM_TEXT : INK }, `${plural(wait.waiting, "day")}, cycle ${plural(wait.maximum, "day")}`),
     );
   });
   return svg;
@@ -175,7 +175,7 @@ export function renderCadences(model, waitTime) {
           h('ul', { class: 'steps' },
             h('li', {}, 'A row is a wait time step that waits for a touchpoint.'),
             h('li', {}, 'The light bar is the longest possible wait: a full cycle of the touchpoint. The black line is the average wait, half a cycle.'),
-            h('li', {}, 'The coloured bar is the wait that was measured. Orange means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'))),
+            h('li', {}, 'The coloured bar is the wait that was measured. Red means it is longer than a full cycle, so the rhythm of the touchpoint does not explain it.'))),
       ],
     });
   }

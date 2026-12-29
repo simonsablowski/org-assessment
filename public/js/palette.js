@@ -12,7 +12,9 @@ export const TEAL = '#0f5f6e';
 export const TEAL_LIGHT = '#b5d3d8';
 export const TEAL_SOFT = '#e6f1f3';
 
-export const PROBLEM = '#c0571b';
+export const PROBLEM = '#fcd6d4';
+export const PROBLEM_STROKE = '#d9605b';
+export const PROBLEM_TEXT = '#a8403c';
 
 // Waiting time: boxes and bars.
 export const WAIT = '#e7e7e7';

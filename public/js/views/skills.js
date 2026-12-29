@@ -2,7 +2,7 @@ import { h, s } from '../dom.js';
 import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
-import { PROBLEM } from '../palette.js';
+import { PROBLEM, PROBLEM_STROKE } from '../palette.js';
 import { pie, have, missing } from '../pie.js';
 
 const CELL_W = 76;
@@ -13,7 +13,7 @@ const HEADER_HEIGHT = 44;
 // The same circle as a small icon for the table of levels.
 const pieIcon = (level) => s('svg', { class: 'pie-icon', viewBox: '0 0 40 40', width: 32, height: 32, role: 'img', 'aria-label': SKILL_LEVELS[level] }, ...pie(20, 20, [have(level)], 17));
 
-// One chart: the teal quarters are the level a team has today, the orange quarters are the levels that are still missing.
+// One chart: the teal quarters are the level a team has today, the red quarters are the levels that are still missing.
 function renderChart(result) {
   const gridX = LABEL_WIDTH;
   const gridY = HEADER_HEIGHT;
@@ -51,9 +51,9 @@ function renderChart(result) {
         s('rect', { x, y, width: CELL_W, height: CELL_H, fill: '#fff', stroke: '#d5e0e3', 'stroke-width': 1 }),
         ...pie(x + CELL_W / 2, y + CELL_H / 2, [have(cell.current), missing(cell.current, cell.needed)]),
       );
-      // An orange dot in the corner marks a skill that only one person in this team has.
+      // A red dot in the corner marks a skill that only one person in this team has.
       if (cell.singlePoint) {
-        group.append(s('circle', { cx: x + CELL_W - 9, cy: y + 9, r: 8, fill: PROBLEM }), s('text', { x: x + CELL_W - 9, y: y + 9, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1'));
+        group.append(s('circle', { cx: x + CELL_W - 9, cy: y + 9, r: 8, fill: PROBLEM, stroke: PROBLEM_STROKE, 'stroke-width': 1 }), s('text', { x: x + CELL_W - 9, y: y + 9, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'skill-mark' }, '1'));
       }
       svg.append(group);
     });
@@ -86,15 +86,15 @@ export function renderSkills(model) {
           h('td', { class: 'num' }, [...skill.cells.values()].filter((cell) => cell.gap > 0).length),
           h('td', { class: 'num' }, h('strong', {}, skill.gap)))))));
   const mode = {
-    description: 'Teal quarters show the level that a team has today, and orange quarters show the levels that are still missing to reach the level it needs.',
+    description: 'Teal quarters show the level that a team has today, and red quarters show the levels that are still missing to reach the level it needs.',
     cards: h('div', { class: 'cards cards-3' }, box('Gaps', result.gapCount), box('Total gap', result.totalGap), box('Single points of failure', result.singlePoints.length)),
     side: [
       panel('How to read the chart',
         h('ul', { class: 'steps' },
           h('li', {}, 'A row is a skill, a column is a team.'),
           h('li', {}, 'The teal quarters of the circle show the level that the team has today.'),
-          h('li', {}, 'The orange quarters show the levels that are missing to reach the level that the team needs. A circle without orange meets its need.'),
-          h('li', {}, 'An orange dot in a cell marks a single point of failure: a skill that only one person in that team has.'),
+          h('li', {}, 'The red quarters show the levels that are missing to reach the level that the team needs. A circle without red meets its need.'),
+          h('li', {}, 'A red dot in a cell marks a single point of failure: a skill that only one person in that team has.'),
           h('li', {}, 'Skills are ordered by their total gap.'))),
       levels, single,
     ],
