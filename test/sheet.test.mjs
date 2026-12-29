@@ -59,7 +59,7 @@ test('sheet: invalid values name the tab and the row', () => {
 
   const badRange = tabs();
   badRange.stakeholders = parseCsv('Stakeholder,Influence,Dependency,Alignment,Communication intensity\nA,6,1,1,1\n');
-  assert.throws(() => parseAssessment(badRange), /"Decision power" must be between 1 and 5/);
+  assert.throws(() => parseAssessment(badRange), /"Power" must be between 1 and 5/);
 
   const badDependency = tabs();
   badDependency.teamDependencies = parseCsv('Team,Depends on,Type,Frequency,Risk\nA,B,magic,1,1\n');
@@ -204,7 +204,7 @@ test('the optional Note column of the Dependencies tab is read and stays optiona
 });
 
 test('the Stakeholders tab accepts the new column names as well as the earlier ones', () => {
-  const renamed = { ...tabs(), stakeholders: parseCsv('Stakeholder,Decision power,Our need,Support,Contact\nSponsor,5,4,3,2\n') };
+  const renamed = { ...tabs(), stakeholders: parseCsv('Stakeholder,Power,Our need,Support,Contact\nSponsor,5,4,3,2\n') };
   const [sponsor] = parseAssessment(renamed).stakeholderMap.stakeholders;
   assert.deepEqual([sponsor.influence, sponsor.dependency, sponsor.alignment, sponsor.communicationIntensity], [5, 4, 3, 2]);
 });

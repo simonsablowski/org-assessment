@@ -462,7 +462,7 @@ Tab **Stakeholders**, one row per stakeholder, at most 20 rows.
 | Column | What to enter |
 | --- | --- |
 | Stakeholder | The role name or the name of the group |
-| Decision power | 1 to 5 |
+| Power | 1 to 5 (decision power) |
 | Our need | 1 to 5 |
 | Support | 1 to 5 |
 | Contact | 0 to 3 |
@@ -473,7 +473,7 @@ The score is decision power plus our need plus resistance. Tier 1 starts at a sc
 
 ### Example
 
-| Stakeholder | Decision power | Our need | Support | Contact |
+| Stakeholder | Power | Our need | Support | Contact |
 | --- | --- | --- | --- | --- |
 | Sponsor | 5 | 5 | 4 | 3 |
 | Platform lead | 4 | 4 | 3 | 2 |
@@ -635,7 +635,7 @@ Ask these questions page by page and write the answers in a separate notes docum
 | Dependencies, Frequency and Risk | 1, 2, 3 |
 | Skills, Current and Needed | 0, 1, 2, 3, 4 |
 | Decisions, Domain | Clear, Complicated, Complex, Chaotic, Confused |
-| Stakeholders, Decision power, Our need, Support | 1, 2, 3, 4, 5 |
+| Stakeholders, Power, Our need, Support | 1, 2, 3, 4, 5 |
 | Stakeholders, Contact | 0, 1, 2, 3 |
 | Cadences, Format | Written update, Review meeting, Working session, Informal touchpoint |
 | Cadences, Tier | 1, 2, 3, or empty |

@@ -152,7 +152,7 @@ function parseStakeholders(rows, initiative) {
   const tab = TABS.stakeholders;
   const table = readTable(rows, tab, {
     name: { header: 'stakeholder' },
-    influence: { header: 'decision power', aliases: ['influence'] },
+    influence: { header: 'power', aliases: ['decision power', 'influence'] },
     dependency: { header: 'our need', aliases: ['dependency'] },
     alignment: { header: 'support', aliases: ['alignment'] },
     communicationIntensity: { header: 'contact', aliases: ['communication intensity'] },
@@ -165,7 +165,7 @@ function parseStakeholders(rows, initiative) {
     return {
       id: stakeholderId(i),
       name: values.name,
-      influence: toNumber(values.influence, tab, row, 'Decision power', { min: 1, max: 5 }),
+      influence: toNumber(values.influence, tab, row, 'Power', { min: 1, max: 5 }),
       dependency: toNumber(values.dependency, tab, row, 'Our need', { min: 1, max: 5 }),
       alignment: toNumber(values.alignment, tab, row, 'Support', { min: 1, max: 5 }),
       communicationIntensity: toNumber(values.communicationIntensity, tab, row, 'Contact', { min: 0, max: 3 }),
