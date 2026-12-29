@@ -101,6 +101,7 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin-top: var(--s2); }
 .table th, .table td { text-align: left; padding: var(--s1) var(--s2); border-bottom: 1px solid #e3e3e3; overflow-wrap: break-word; }
+.table tbody tr:last-child td { border-bottom: 0; }
 .table-fixed { table-layout: fixed; }
 .table-fixed th { white-space: nowrap; }
 .table-fixed .num { width: 104px; text-align: right; }
