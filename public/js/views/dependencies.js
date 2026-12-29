@@ -83,7 +83,7 @@ export function renderDependencies(model) {
       for (let k = 0; k <= steps; k += 1) if (inside(from, point(k / steps))) tStart = k / steps;
       for (let k = steps; k >= 0; k -= 1) if (inside(to, point(k / steps))) tEnd = k / steps;
       const samples = Array.from({ length: 41 }, (_, k) => point(tStart + ((tEnd - tStart) * k) / 40));
-      const width = Math.min(1.5 + link.cost * 0.4, 8);
+      const width = LEGEND_WIDTH;
       svg.append(s('path', {
         d: `M${samples.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L')}`,
         class: 'dep-line', 'stroke-width': width, 'stroke-dasharray': STYLES[link.type].dash(width), 'marker-end': 'url(#arrow)',
@@ -156,7 +156,7 @@ export function renderDependencies(model) {
   const layout = h('div', { class: 'split' });
   const chartStack = h('div', { class: 'chart-stack' }, chartArea, total, teamsPanel, linksPanel);
   const modes = [
-    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on. A thicker line and a higher number mean a higher coordination cost.' },
+    { id: 'diagram', label: 'Diagram', chart: svg, legend: diagramLegend, wide: count > 8, description: 'Every arrow points from a team to the team it depends on. The number on an arrow is its coordination cost.' },
     { id: 'matrix', label: 'Matrix', chart: matrixView.svg, legend: matrixLegend, wide: count > 8, description: 'A row depends on a column, and the colour of a cell shows the coordination cost of everything that the row needs from the column.' },
   ];
   const toggle = h('div', { class: 'toggle', role: 'group', 'aria-label': 'View' });
