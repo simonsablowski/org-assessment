@@ -5,9 +5,9 @@ import { h } from './dom.js';
 // (for example a swatch with a name) is used as it is.
 const cell = (value, className) => h('td', { class: className ?? null }, ...(Array.isArray(value) ? value : [value]));
 
-export function legendPanel(title, rows, { wrapTerms = false } = {}) {
+export function legendPanel(title, rows) {
   return h('div', { class: 'panel' }, h('h3', {}, title),
-    h('table', { class: wrapTerms ? 'table legend-table legend-wrap' : 'table legend-table' },
+    h('table', { class: 'table legend-table' },
       h('tbody', {}, ...rows.filter(Boolean).map(([term, ...texts]) => h('tr', {},
         cell(typeof term === 'string' ? h('strong', {}, term) : term, 'legend-term'),
         ...texts.map((text) => cell(text)))))));

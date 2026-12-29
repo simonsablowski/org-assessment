@@ -251,4 +251,3 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 .panel .table th, .panel .table td { vertical-align: top; }
 .legend-table .legend-term { white-space: nowrap; width: 1%; }
 .legend-table .muted { margin: 0; }
-.legend-wrap .legend-term { white-space: normal; width: auto; }

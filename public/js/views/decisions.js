@@ -110,20 +110,12 @@ function legend(result, mode) {
     ['Red outline', 'A decision in the complex or chaotic domain that passes an approval gate.'],
   ]);
 
-  const flagged = legendPanel('Decisions that do not fit', result.flagged.length === 0
-    ? [['None', 'No complex or chaotic decision passes an approval gate.']]
-    : [
-      ...result.flagged.map((d) => [d.decision, d.domain, h('span', { style: 'white-space:nowrap' }, days(d.waiting))]),
-      ['Total', '', h('span', { style: 'white-space:nowrap' }, h('strong', {}, days(result.flaggedWaiting)))],
-    ], { wrapTerms: true });
-
-
   const domains = legendPanel('Domains', Object.entries(CYNEFIN_DOMAINS).map(([name, domain]) => [
     [swatch(name), ' ', h('strong', {}, name)],
     [domain.approach, h('div', { class: 'muted' }, domain.description)],
   ]));
 
-  return [how, flagged, domains];
+  return [how, domains];
 }
 
 export function renderDecisions(model) {
