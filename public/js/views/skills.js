@@ -72,9 +72,6 @@ export function renderSkills(model) {
       h('thead', {}, h('tr', {}, ...['Level', '', 'Meaning'].map((t) => h('th', {}, t)))),
       h('tbody', {}, ...SKILL_LEVELS.map((name, i) => h('tr', {}, h('td', {}, i), h('td', {}, pieIcon(i)), h('td', {}, h('strong', {}, name)))))));
   const box = (label, value) => h('div', { class: 'card neutral' }, h('div', { class: 'card-label' }, label), h('div', { class: 'card-value' }, value));
-  const single = legendPanel('Single points of failure', result.singlePoints.length > 0
-    ? result.singlePoints.map((p) => [p.skill, p.team])
-    : [['None', 'No team depends on one person for a skill.']]);
 
   const gapRows = result.skills.filter((skill) => skill.gap > 0);
   const gapTable = h('div', { class: 'table-box' }, h('h3', {}, 'Largest gaps'),
@@ -85,6 +82,11 @@ export function renderSkills(model) {
           h('td', {}, skill.name),
           h('td', { class: 'num' }, [...skill.cells.values()].filter((cell) => cell.gap > 0).length),
           h('td', { class: 'num' }, h('strong', {}, skill.gap)))))));
+  const singleTable = h('div', { class: 'table-box' }, h('h3', {}, 'Single points of failure'),
+    result.singlePoints.length === 0 ? h('p', {}, 'No team depends on one person for a skill.')
+      : h('table', { class: 'table table-fixed' },
+        h('thead', {}, h('tr', {}, h('th', {}, 'Skill'), h('th', {}, 'Team'))),
+        h('tbody', {}, ...result.singlePoints.map((p) => h('tr', {}, h('td', {}, p.skill), h('td', {}, p.team))))));
   const mode = {
     description: 'Teal quarters show the level that a team has today, and red quarters show the levels that are still missing to reach the level it needs.',
     cards: h('div', { class: 'cards cards-3' }, box('Gaps', result.gapCount), box('Total gap', result.totalGap), box('Single points of failure', result.singlePoints.length)),
@@ -96,10 +98,10 @@ export function renderSkills(model) {
         ['Red dot', 'A single point of failure: a skill that only one person in that team has.'],
         ['Order', 'Skills are ordered by their total gap.'],
       ]),
-      levels, single,
+      levels,
     ],
   };
 
-  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, h('div', { class: 'chart-scroll' }, renderChart(result)), mode.cards, gapTable), h('div', { class: 'side' }, ...mode.side));
+  const layout = h('div', { class: 'split' }, h('div', { class: 'chart-stack' }, h('div', { class: 'chart-scroll' }, renderChart(result)), mode.cards, gapTable, singleTable), h('div', { class: 'side' }, ...mode.side));
   return h('section', {}, pageHead('Skills analysis', layout), describe(mode.description), layout);
 }
