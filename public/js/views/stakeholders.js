@@ -97,16 +97,14 @@ export function renderStakeholders(model) {
   const how = h('div', { class: 'panel' }, h('h3', {}, 'How to read the chart'),
     h('ul', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Centre. '), 'The initiative sits in the middle.'),
-      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more decision power, which is the power over the decision.'),
+      h('li', {}, h('strong', {}, 'Size. '), 'A larger circle means more decision power.'),
       h('li', {}, h('strong', {}, 'Distance. '), 'A shorter distance means stronger support.'),
-      h('li', {}, h('strong', {}, 'Lines. '), 'A thicker line means more contact.'),
-      h('li', {}, h('strong', {}, 'Colour. '), 'The colour shows the tier.'),
-      h('li', {}, h('strong', {}, 'Name. '), 'The name of the stakeholder is written inside the circle.')));
+      h('li', {}, h('strong', {}, 'Lines. '), 'A thicker line means more frequent and closer contact with the stakeholder.'),
+      h('li', {}, h('strong', {}, 'Colour. '), 'The colour shows the tier.')));
 
   const { tier1MinScore, tier2MinScore } = model.tiering;
   const tierPanel = h('div', { class: 'panel' }, h('h3', {}, 'Tiers'),
     h('ul', { class: 'steps' },
-      h('li', {}, 'Decision power is the power over the decision, need is what the work needs from them, and support is their attitude today.'),
       h('li', {}, 'Score = decision power + need + resistance.'),
       h('li', {}, 'Resistance = 6 minus support.'),
       h('li', {}, `Tier 1 from a score of ${tier1MinScore}, tier 2 from ${tier2MinScore}, tier 3 below.`)));
