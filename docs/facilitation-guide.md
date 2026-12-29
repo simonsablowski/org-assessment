@@ -104,6 +104,8 @@ Ask these questions first and draw the answers as boxes in a row on the board, b
    b. *Is there a step in which the work item goes back to an earlier step? Draw it as a separate step with its own times, because rework takes time too.*
 6. Give every step a short name of one to three words, starting with a verb or a noun that everyone uses. (For example: Triage, Prioritise, Refine, Build, Code review, Testing, Finance sign-off, Release.)
 
+Optional steps and rework steps are entered like all other steps, with the times that an item needs when it passes through them. The app counts every step once for every work item, so the lead time describes an item that takes all of these steps. This is a deliberate simplification: the result is a cautious estimate and is slightly longer than the average item.
+
 Aim for 6 to 12 steps. With fewer than 5 steps, the picture is too coarse to show where the waiting is. With more than 20 steps, the picture is too detailed and exceeds the limit of the sheet; combine neighbouring steps that are done by the same people.
 
 ### Part B: working time
@@ -152,6 +154,7 @@ Tab **Wait time**, one row per step, in the order of the flow.
 
 - People often name the elapsed time ("it takes two weeks") when they mean the working time. Ask again: "How many of these days is somebody actually working on it?"
 - The waiting time before a step belongs to that step. Do not enter it in the previous row.
+- Optional steps and rework steps make the lead time longer than that of an average item, because the app does not weigh a step by how often it happens. Include such a step only if it happens in more than a quarter of the cases, and say so when you present the result.
 - Do not average very different cases. If urgent work takes two days and normal work takes twenty, assess the normal work and mention the urgent path in your notes.
 - Check the result in the app. The flow efficiency (working time divided by lead time) is typically below 20 percent. A value above 50 percent usually means that waiting time has been underestimated.
 
