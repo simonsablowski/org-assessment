@@ -53,6 +53,7 @@ A group of three to eight people works best. Reserve three hours in total. The g
 - We describe how the work really flows today, not how it should flow.
 - We estimate. A rough number that everyone agrees on is better than an exact number that takes an hour to find.
 - Nobody is being judged. The numbers describe the system, not the people.
+- Nobody outside this room will see the names.
 - When the group disagrees, write down the more pessimistic value and note the disagreement. The disagreement is often the most interesting finding.
 
 ### Rules for entering data
