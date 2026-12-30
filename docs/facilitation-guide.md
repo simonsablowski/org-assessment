@@ -21,7 +21,7 @@ Questions in italics are optional probes. Use them when the first answer is vagu
 
 The examples in the chapters, and the example sheet, follow one organisation. Example shop runs a web shop and wants to launch subscription plans: customers can subscribe to a product and pay every month or every year. The piece of work that we follow is one request for a new plan, for example a yearly plan, from the first idea to the release in production. Five teams are involved: Storefront, Auth & Permissions, Billing, Notifications and Data & Reporting.
 
-Every chapter shows the rows of this example after the entering instructions. The complete example sheet can be opened [as a sheet](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit) or [in the app](https://simonsablowski.github.io/org-assessment/?organisation=example). The questions also give examples from other kinds of organisations, such as an insurance company or a hospital. These do not have to fit the example initiative. Use the ones that are close to the work of your client.
+Every chapter shows the rows of this example after the entering instructions. The complete example sheet can be opened [as a sheet](https://docs.google.com/spreadsheets/d/1QShFMolz5jfmaJ2Teu7zY2l0k2-etZLCS5HnhdR5fN8/edit) or [in the app](https://assess.simsab.net/?organisation=example). The questions also give examples from other kinds of organisations, such as an insurance company or a hospital. These do not have to fit the example initiative. Use the ones that are close to the work of your client.
 
 ## Preparation
 
@@ -30,7 +30,7 @@ Every chapter shows the rows of this example after the entering instructions. Th
 1. Make a copy of the template sheet: https://docs.google.com/spreadsheets/d/1y4ZO8rCMn4sVBAwh3V2fd3bOOmvhO40Srj0dB7hPP30/copy
 2. Name the copy after the client, for example "ORG Acme". Keep one sheet per organisation or per participant.
 3. Share the sheet with "Anyone with the link" and the role Viewer. The app can only read a sheet that anyone with the link can view. Because of this, do not enter personal data that should stay private. Use role names such as "Finance controller" instead of personal names.
-4. Open the app with the link of the sheet to check that the example rows load: https://simonsablowski.github.io/org-assessment/
+4. Open the app with the link of the sheet to check that the example rows load: https://assess.simsab.net/
 5. Agree with the client on one concrete **initiative** to assess, for example "Subscription plans", "Claims processing" or "Branch opening". All questions in this guide refer to one piece of work flowing through the organisation. An assessment of "the whole company" produces answers that are too vague to analyse.
 
 ### Who should be in the room
