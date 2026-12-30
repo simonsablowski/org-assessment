@@ -2,13 +2,15 @@
 
 A web application that helps assess the strengths and weaknesses of an organisation by visualising its characteristics, structures, challenges and capabilities.
 
+The app runs at https://assess.simsab.net/.
+
 ## Methods
 
 1. **Wait time analysis**, based on value stream mapping.
 2. **Decision analysis**, with the Cynefin domain of every decision.
 3. **Dependency analysis**, including coordination cost estimates.
 4. **Skills analysis**, comparing current and needed skill levels per team.
-5. **Stakeholder analysis**, with tiers 1, 2 and 3 derived from influence, dependency and alignment risk.
+5. **Stakeholder analysis**, with tiers 1, 2 and 3 derived from decision power, our need and support.
 6. **Cadence analysis**, comparing the rhythm of touchpoints with the waiting times.
 
 The menu, the report, the facilitation guide and the tabs of the Google Sheets all follow this order, which is the order of the course modules.
@@ -86,5 +88,7 @@ A backend application for managing data, with access restricted by organisation.
 Commit messages are written in English and start with the project code `ORG:`.
 
 ## GitHub Pages
+
+The app is served from the custom domain `assess.simsab.net`. The domain is set in the Pages settings of the repository, and the DNS of simsab.net (at GoDaddy) has a CNAME record named `assess` that points to `simonsablowski.github.io`. The workflow does not need a CNAME file. The old address under `simonsablowski.github.io/org-assessment` redirects to the custom domain.
 
 The app is static, so the contents of `public/` can be served by GitHub Pages as they are. All asset and data paths are relative, which keeps the app working from the `/org-assessment/` sub-path. The workflow in `.github/workflows/pages.yml` runs the tests and publishes `public/` on every push to `main`. In the repository settings, Pages must use "GitHub Actions" as its source. Pages needs to publish the `public/` folder, for example with a GitHub Actions workflow, because the branch settings only offer the repository root or `/docs`.
