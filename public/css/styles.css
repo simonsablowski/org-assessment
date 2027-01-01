@@ -374,6 +374,10 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   [data-theme='fui'] .chart .on-light { fill: var(--accent); }
   [data-theme='fui'] a { color: var(--accent); }
 
+  /* No rounded corners anywhere: boxes, bars, pills and badges are rectangles. Circles of the charts stay circles. */
+  [data-theme='fui'] *, [data-theme='fui'] *::before, [data-theme='fui'] *::after { border-radius: 0; }
+  [data-theme='fui'] svg.chart rect { rx: 0; ry: 0; }
+
   /* Animations of the kit: a scan line over every chart, a radar sweep and pings on the stakeholder chart,
      hazard stripes on errors and an occasional glitch of the page title. */
   [data-theme='fui'] .chart-scroll { position: relative; overflow-y: hidden; }
