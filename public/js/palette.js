@@ -39,5 +39,9 @@ export const RINGS = ['var(--c-ring-1)', 'var(--c-ring-2)', 'var(--c-ring-3)'];
 export const ENTITIES = Array.from({ length: 8 }, (_, i) => `var(--c-entity-${i})`);
 export const ENTITY_STROKES = Array.from({ length: 8 }, (_, i) => `var(--c-entity-stroke-${i})`);
 
+// Stakeholder tiers: tier 1 needs the most attention.
+export const TIER_FILLS = { 1: 'var(--c-tier-1)', 2: 'var(--c-tier-2)', 3: 'var(--c-tier-3)' };
+export const TIER_STROKES = { 1: 'var(--c-tier-stroke-1)', 2: 'var(--c-tier-stroke-2)', 3: 'var(--c-tier-stroke-3)' };
+
 // The outline that belongs to an entity colour.
 export const strokeFor = (colour) => ENTITY_STROKES[ENTITIES.indexOf(colour)] ?? 'var(--c-entity-stroke-7)';

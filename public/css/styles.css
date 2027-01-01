@@ -30,6 +30,8 @@
   --c-entity-0: #d4eaf8; --c-entity-1: #d8eed0; --c-entity-2: #e4d8f0; --c-entity-3: #fcedbe;
   --c-entity-4: #fcd6d4; --c-entity-5: #d9f0ee; --c-entity-6: #f6dcc6; --c-entity-7: #e7e7e7;
   --c-entity-stroke-0: #86b4dc; --c-entity-stroke-1: #9cc58f; --c-entity-stroke-2: #b49fd0; --c-entity-stroke-3: #d9b95a;
+  --c-tier-1: #fcd6d4; --c-tier-2: #fcedbe; --c-tier-3: #d4eaf8;
+  --c-tier-stroke-1: #d98a8a; --c-tier-stroke-2: #d9b95a; --c-tier-stroke-3: #86b4dc;
   --c-entity-stroke-4: #d98a8a; --c-entity-stroke-5: #7fbfb8; --c-entity-stroke-6: #d9a36f; --c-entity-stroke-7: #aaaaaa;
   --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-heading: 'Alegreya', Georgia, 'Times New Roman', serif;
@@ -307,10 +309,14 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
     --c-line: #5e8294; --c-line-2: #4c6f80;
     --c-grid: #1c3f52; --c-grid-soft: #16323f; --c-paper: #07121a; --c-track: #0f2431; --c-panel-alt: #0f2431;
     --c-ring-1: #0a1a25; --c-ring-2: #0d2230; --c-ring-3: #102a3b;
-    --c-entity-0: #12324a; --c-entity-1: #14361f; --c-entity-2: #2b1f4a; --c-entity-3: #45330f;
-    --c-entity-4: #431a33; --c-entity-5: #10393a; --c-entity-6: #45240f; --c-entity-7: #1e2e38;
-    --c-entity-stroke-0: #4fa3e0; --c-entity-stroke-1: #5fcb7a; --c-entity-stroke-2: #a07bd8; --c-entity-stroke-3: #ffb23e;
-    --c-entity-stroke-4: #e66ab0; --c-entity-stroke-5: #3fd1c4; --c-entity-stroke-6: #e8864a; --c-entity-stroke-7: #7f98a6;
+    --c-tier-1: color-mix(in srgb, #4fd8ff 48%, #07121a); --c-tier-2: color-mix(in srgb, #2ee6d6 24%, #07121a); --c-tier-3: color-mix(in srgb, #5e8294 16%, #07121a);
+    --c-tier-stroke-1: #9af0ff; --c-tier-stroke-2: #2ee6d6; --c-tier-stroke-3: #5e8294;
+    --c-entity-stroke-0: #4fb4ff; --c-entity-stroke-1: #54f2a0; --c-entity-stroke-2: #8c9cff; --c-entity-stroke-3: #ffb23e;
+    --c-entity-stroke-4: #ff6ec7; --c-entity-stroke-5: #2ee6d6; --c-entity-stroke-6: #c6f24e; --c-entity-stroke-7: #9fb4bf;
+    --c-entity-0: color-mix(in srgb, var(--c-entity-stroke-0) 16%, #07121a); --c-entity-1: color-mix(in srgb, var(--c-entity-stroke-1) 16%, #07121a);
+    --c-entity-2: color-mix(in srgb, var(--c-entity-stroke-2) 16%, #07121a); --c-entity-3: color-mix(in srgb, var(--c-entity-stroke-3) 16%, #07121a);
+    --c-entity-4: color-mix(in srgb, var(--c-entity-stroke-4) 16%, #07121a); --c-entity-5: color-mix(in srgb, var(--c-entity-stroke-5) 16%, #07121a);
+    --c-entity-6: color-mix(in srgb, var(--c-entity-stroke-6) 16%, #07121a); --c-entity-7: color-mix(in srgb, var(--c-entity-stroke-7) 16%, #07121a);
   }
 
   [data-theme='fui'] body { font-weight: 400; }
@@ -320,15 +326,16 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   [data-theme='fui'] .brand h1 { font-size: .9rem; letter-spacing: .02em; }
   [data-theme='fui'] .report-view-title { font-size: 1.25rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
   [data-theme='fui'] :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  [data-theme='fui'] :is(.card-value, .big-number, .legend-term) { text-transform: uppercase; letter-spacing: .04em; }
   [data-theme='fui'] .card-value, [data-theme='fui'] .big-number, [data-theme='fui'] .table .num, [data-theme='fui'] #version { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
   [data-theme='fui'] .card-label { text-transform: uppercase; letter-spacing: .06em; }
-  [data-theme='fui'] .table th { color: var(--muted); font-weight: 500; letter-spacing: .03em; }
+  [data-theme='fui'] .table th { color: var(--muted); font-weight: 500; font-size: .6875rem; letter-spacing: .02em; text-transform: uppercase; }
 
   /* Sidebar and navigation. */
   [data-theme='fui'] .sidebar { background: var(--base); }
   [data-theme='fui'] nav a { border-radius: 0; text-transform: uppercase; letter-spacing: .07em; font-size: var(--fs-s); font-weight: 600; border: 1px solid transparent; }
   [data-theme='fui'] nav a:hover { border-color: var(--line-hi); }
-  [data-theme='fui'] nav a[aria-current='page'] { background: var(--accent); border-color: var(--accent); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+  [data-theme='fui'] nav a[aria-current='page'] { background: var(--accent); border-color: var(--accent); }
   [data-theme='fui'] .start-link { border-radius: 0; }
   [data-theme='fui'] .menu-button { border-radius: 0; }
   [data-theme='fui'] .theme-switch { text-transform: uppercase; letter-spacing: .08em; }
@@ -337,13 +344,7 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   [data-theme='fui'] .theme-switch[aria-checked='true']::after { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
   /* Panels are square, have a thin border and corner brackets. */
-  [data-theme='fui'] :is(.card, .panel, .table-box, .banner, .report-purpose, .report-questions) { position: relative; border: 1px solid var(--line); border-radius: 0; background: var(--panel); }
-  [data-theme='fui'] :is(.card, .panel, .table-box, .banner, .report-purpose, .report-questions)::after {
-    content: ''; position: absolute; inset: -1px; pointer-events: none;
-    --b: linear-gradient(var(--accent), var(--accent)) no-repeat;
-    background: var(--b) 0 0 / 12px 1px, var(--b) 0 0 / 1px 12px, var(--b) 100% 0 / 12px 1px, var(--b) 100% 0 / 1px 12px,
-      var(--b) 0 100% / 12px 1px, var(--b) 0 100% / 1px 12px, var(--b) 100% 100% / 12px 1px, var(--b) 100% 100% / 1px 12px;
-  }
+  [data-theme='fui'] :is(.card, .panel, .table-box, .banner, .report-purpose, .report-questions) { position: relative; border: 1px solid var(--line-hi); border-radius: 0; background: var(--panel); }
   [data-theme='fui'] .banner.error { border-color: var(--c-problem-stroke); }
   [data-theme='fui'] .side .panel, [data-theme='fui'] .report .panel, [data-theme='fui'] .report-panels .panel { background: var(--void); }
   [data-theme='fui'] .side { background: var(--base); border-left-color: var(--line-hi); }
@@ -351,7 +352,7 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   [data-theme='fui'] .report-cover, [data-theme='fui'] .report-section > h2 { border-color: var(--line); }
 
   /* Buttons have a clipped corner. */
-  [data-theme='fui'] :is(.toggle, .export-button, .start-row button) { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+  [data-theme='fui'] :is(.toggle, .export-button, .start-row button) { border-radius: 0; }
   [data-theme='fui'] .toggle { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
   [data-theme='fui'] .toggle button { background: transparent; text-transform: uppercase; letter-spacing: .07em; font-size: var(--fs-s); font-weight: 600; }
   [data-theme='fui'] .toggle button:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -369,4 +370,27 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   [data-theme='fui'] .bubble-label { stroke: var(--void); }
   [data-theme='fui'] .chart .on-light { fill: var(--accent); }
   [data-theme='fui'] a { color: var(--accent); }
+
+  /* Animations of the kit: a scan line over every chart, a radar sweep and pings on the stakeholder chart,
+     hazard stripes on errors and an occasional glitch of the page title. */
+  [data-theme='fui'] .chart-scroll { position: relative; overflow-y: hidden; }
+  [data-theme='fui'] .chart-scroll::before { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+    background: linear-gradient(0deg, var(--accent) 0 1px, color-mix(in srgb, var(--accent) 22%, transparent) 2px, transparent 22%);
+    transform: translateY(-100%); animation: fui-scan 5s linear infinite; }
+  [data-theme='fui'] .radar-sweep { transform-origin: var(--origin); animation: fui-spin 5s linear infinite; }
+  [data-theme='fui'] .ping { transform-box: fill-box; transform-origin: center; animation: fui-ping 2.5s ease-out infinite; }
+  [data-theme='fui'] .page-head h2, [data-theme='fui'] .report-view-title { animation: fui-glitch 7s steps(1) infinite; }
+  [data-theme='fui'] .banner.error { padding-top: 0; padding-bottom: 0; }
+  [data-theme='fui'] .banner.error::before, [data-theme='fui'] .banner.error::after { content: ''; display: block; height: 12px; margin: 0 calc(var(--s4) * -1);
+    background: repeating-linear-gradient(-45deg, var(--c-problem-stroke) 0 10px, transparent 10px 20px) 0 / 28.28px 100%; animation: fui-hazard 1.2s linear infinite; }
+  [data-theme='fui'] .banner.error::before { margin-bottom: var(--s3); }
+  [data-theme='fui'] .banner.error::after { margin-top: var(--s3); }
+  @keyframes fui-scan { to { transform: translateY(100%); } }
+  @keyframes fui-spin { to { transform: rotate(1turn); } }
+  @keyframes fui-ping { 0% { opacity: 1; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.9); } }
+  @keyframes fui-hazard { to { background-position: 28.28px 0; } }
+  @keyframes fui-glitch { 0%, 100% { transform: none; text-shadow: none; } 93% { transform: translateX(-4px) skewX(-8deg); text-shadow: 3px 0 var(--c-problem-stroke), -3px 0 var(--accent); } 95% { transform: translateX(3px); } 96% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { [data-theme='fui'] *, [data-theme='fui'] *::before, [data-theme='fui'] *::after { animation: none !important; } }
 }
+.fui-only { display: none; }
+@media screen { [data-theme='fui'] .fui-only { display: inline; } }

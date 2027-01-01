@@ -77,6 +77,7 @@ export async function chartToSvg(source) {
     if (theme) root.dataset.theme = theme;
   }
 
+  clone.querySelectorAll('.fui-only').forEach((element) => element.remove());
   clone.removeAttribute('class');
   clone.style.removeProperty('min-width');
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');

@@ -3,10 +3,9 @@ import { legendPanel } from '../legend.js';
 import { analyseStakeholders } from '../analysis/stakeholders.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
-import { ENTITIES, RINGS, TRACK, strokeFor } from '../palette.js';
+import { RINGS, TRACK, TIER_FILLS, TIER_STROKES } from '../palette.js';
 
-const TIER_COLOURS = { 1: ENTITIES[4], 2: ENTITIES[3], 3: ENTITIES[0] };
-const TIER_STROKES = { 1: strokeFor(ENTITIES[4]), 2: strokeFor(ENTITIES[3]), 3: strokeFor(ENTITIES[0]) };
+const TIER_COLOURS = TIER_FILLS;
 
 // Only the tier of each stakeholder: one column per tier, ordered by score.
 function renderTiers(result) {
@@ -73,11 +72,24 @@ export function renderStakeholders(model) {
     fittedText(model.initiative, { x: c, y: c, maxWidth: 88, maxLines: 2, lineHeight: 16, font: FONTS.nodeName, class: 'node-name on-dark' }),
   );
 
+  // The FUI theme adds a radar sweep around the initiative. It is left out of exported charts.
+  const sweepRadius = 272 * scale;
+  const sweep = s('g', { class: 'radar-sweep fui-only', style: `--origin:${c}px ${c}px` });
+  const steps = 14;
+  for (let i = 0; i < steps; i++) {
+    const a0 = (-80 + (80 / steps) * i) * (Math.PI / 180);
+    const a1 = (-80 + (80 / steps) * (i + 1)) * (Math.PI / 180);
+    const point = (a) => `${(c + sweepRadius * Math.sin(a)).toFixed(1)} ${(c - sweepRadius * Math.cos(a)).toFixed(1)}`;
+    sweep.append(s('path', { d: `M ${c} ${c} L ${point(a0)} A ${sweepRadius} ${sweepRadius} 0 0 1 ${point(a1)} Z`, fill: 'var(--accent, #4fd8ff)', 'fill-opacity': (0.04 + 0.3 * ((i + 1) / steps)).toFixed(3) }));
+  }
+  svg.append(sweep);
+
   // The name sits inside its circle. A larger circle means more decision power.
   placed.forEach((p) => {
     svg.append(
       s('g', {},
         s('title', {}, `${p.name}: decision power ${p.influence}, need ${p.dependency}, support ${p.alignment}, contact ${p.communicationIntensity}, tier ${p.tier}`),
+        p.tier === 1 && s('circle', { cx: p.x, cy: p.y, r: p.radius, fill: 'none', stroke: TIER_STROKES[p.tier], 'stroke-width': 1.5, class: 'ping fui-only' }),
         s('circle', { cx: p.x, cy: p.y, r: p.radius, fill: TIER_COLOURS[p.tier], stroke: TIER_STROKES[p.tier], 'stroke-width': 1.5 }),
         fittedText(p.name, { x: p.x, y: p.y, maxWidth: p.radius * 2 - 16, maxLines: 2, lineHeight: 16, font: FONTS.bubbleName, class: 'bubble-name' }),
       ),

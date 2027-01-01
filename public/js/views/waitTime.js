@@ -76,7 +76,7 @@ function renderTypeCards(model, result) {
     ...types.map((type) => {
       const total = result.waitByType[type] ?? 0;
       const share = result.waiting === 0 ? 0 : Math.round((total / result.waiting) * 100);
-      return h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]}` },
+      return h('div', { class: 'card', style: `background:${TYPE_COLOURS[type]};border-color:${type === UNCATEGORISED ? WAIT_STROKE : strokeFor(TYPE_COLOURS[type])}` },
         h('div', { class: 'card-label' }, label(type)),
         h('div', { class: 'card-value' }, days(total)),
         h('div', { class: 'card-label' }, `${share}% of waiting ${model.waitTypes[type]?.hint ?? ''}`.trim()));
