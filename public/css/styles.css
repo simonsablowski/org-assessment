@@ -288,11 +288,11 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 .legend-table .legend-term { white-space: nowrap; width: 1%; }
 .legend-table .muted { margin: 0; }
 
-/* ---- Studio theme -------------------------------------------------------------------------------------------- */
+/* ---- Studio design -------------------------------------------------------------------------------------------- */
 /* A light theme in the pastel colours of the course: confident pastel fills with an outline in a deeper tone of the same hue,
    a warm paper background, Alegreya for titles and numbers and Nunito for everything else. Boxes have small rounded corners.
-   Everything in it can be drawn in Google Slides with flat fills, solid outlines and Google Fonts. Switch it on with ?theme=studio. */
-:root[data-theme='studio'] {
+   Everything in it can be drawn in Google Slides with flat fills, solid outlines and Google Fonts. It is the design of the app: these rules replace the base values above. */
+:root {
   --page: #fbfaf7; --panel: #fff; --surface: #f5f2eb; --hover: #ece7dc; --teal-soft: #e6f1f3;
   --text: #22302f; --text-2: #22302f; --muted: #65706d; --line: #e3ddd0; --border: #e3ddd0; --border-strong: #cfc8b8;
   --card-neutral: #e3f0f2; --banner: #f5f2eb; --banner-error: #ffe1de; --danger-text: #b3261e;
@@ -309,29 +309,29 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
   --c-tier-1: #ffc7d1; --c-tier-2: #ffe89a; --c-tier-3: #bdebd0;
   --c-tier-stroke-1: #ee6f8e; --c-tier-stroke-2: #d9a400; --c-tier-stroke-3: #3fb27f;
 }
-[data-theme='studio'] body { background: var(--page); }
-[data-theme='studio'] .sidebar { background: var(--surface); border-right-color: var(--border); }
-[data-theme='studio'] :is(.card, .panel, .table-box, .banner, .report-purpose, .report-questions) { border: 1px solid var(--border); border-radius: 10px; }
-[data-theme='studio'] .card { border-width: 1.5px; }
-[data-theme='studio'] .card.neutral { border-color: #a9cfd6; }
-[data-theme='studio'] .table-box, [data-theme='studio'] .report-purpose, [data-theme='studio'] .report-questions { background: #fff; }
-[data-theme='studio'] .side .panel, [data-theme='studio'] .report .panel { background: var(--page); }
-[data-theme='studio'] .banner.error { border-color: var(--c-problem-stroke); }
-[data-theme='studio'] .report-view-title { font-family: var(--font-heading); font-weight: 700; }
-[data-theme='studio'] .card-value { font-weight: 800; }
-[data-theme='studio'] nav a { border-radius: 8px; }
-[data-theme='studio'] nav a:not([aria-current='page']):hover { background: var(--hover); }
-[data-theme='studio'] .toggle, [data-theme='studio'] .export-button, [data-theme='studio'] .start-row input, [data-theme='studio'] .start-row button, [data-theme='studio'] .menu-button { border-radius: 8px; }
-[data-theme='studio'] .toggle { border-color: var(--border-strong); background: #fff; }
-[data-theme='studio'] .toggle button + button { border-left-color: var(--border-strong); }
-[data-theme='studio'] .toggle button, [data-theme='studio'] .export-button { font-weight: 600; }
-[data-theme='studio'] .export-button { border-color: var(--border-strong); background: #fff; }
-[data-theme='studio'] .export-button:hover:not(:disabled) { background: var(--hover); }
-[data-theme='studio'] .table th { font-weight: 700; color: var(--muted); border-bottom: 1.5px solid var(--border-strong); }
-[data-theme='studio'] .table td { border-bottom-color: var(--border); }
-[data-theme='studio'] .table tbody tr:not(.row-note):hover td { background: var(--surface); }
-[data-theme='studio'] .tier-badge { border-width: 1.5px; }
-[data-theme='studio'] .swatch { border-radius: 4px; }
+body { background: var(--page); }
+.sidebar { background: var(--surface); border-right-color: var(--border); }
+:is(.card, .panel, .table-box, .banner, .report-purpose, .report-questions) { border: 1px solid var(--border); border-radius: 10px; }
+.card { border-width: 1.5px; }
+.card.neutral { border-color: #a9cfd6; }
+.table-box, .report-purpose, .report-questions { background: #fff; }
+.side .panel, .report .panel { background: var(--page); }
+.banner.error { border-color: var(--c-problem-stroke); }
+.report-view-title { font-family: var(--font-heading); font-weight: 700; }
+.card-value { font-weight: 800; }
+nav a { border-radius: 8px; }
+nav a:not([aria-current='page']):hover { background: var(--hover); }
+.toggle, .export-button, .start-row input, .start-row button, .menu-button { border-radius: 8px; }
+.toggle { border-color: var(--border-strong); background: #fff; }
+.toggle button + button { border-left-color: var(--border-strong); }
+.toggle button, .export-button { font-weight: 600; }
+.export-button { border-color: var(--border-strong); background: #fff; }
+.export-button:hover:not(:disabled) { background: var(--hover); }
+.table th { font-weight: 700; color: var(--muted); border-bottom: 1.5px solid var(--border-strong); }
+.table td { border-bottom-color: var(--border); }
+.table tbody tr:not(.row-note):hover td { background: var(--surface); }
+.tier-badge { border-width: 1.5px; }
+.swatch { border-radius: 4px; }
 
 /* ---- FUI theme ----------------------------------------------------------------------------------------------- */
 /* The Agency theme of hollywood-ui at the Thriller level (https://github.com/simonsablowski/hollywood-ui).

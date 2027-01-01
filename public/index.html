@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Organisational assessment</title>
-  <script>try { var p = new URLSearchParams(location.search).get('theme'); if (p === 'fui' || p === 'studio' || p === 'classic' || p === 'light') localStorage.setItem('org-theme', p); var s = localStorage.getItem('org-theme'); if (s !== 'classic' && s !== 'light') document.documentElement.dataset.theme = s === 'fui' ? 'fui' : 'studio'; } catch (error) { document.documentElement.dataset.theme = 'studio'; }</script>
+  <script>try { if (new URLSearchParams(location.search).get('theme') === 'fui') localStorage.setItem('org-theme', 'fui'); if (localStorage.getItem('org-theme') === 'fui') document.documentElement.dataset.theme = 'fui'; } catch (error) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Michroma&family=Nunito:wght@400;600;700&family=Saira:wght@400;500;600&display=swap">
