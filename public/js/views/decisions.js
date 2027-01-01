@@ -3,7 +3,7 @@ import { legendPanel } from '../legend.js';
 import { CYNEFIN_DOMAINS } from '../defaults.js';
 import { analyseDecisions } from '../analysis/decisions.js';
 import { pageHead, describe } from './page.js';
-import { ENTITIES, PROBLEM_STROKE, PROBLEM_TEXT, strokeFor } from '../palette.js';
+import { ENTITIES, PROBLEM_STROKE, PROBLEM_TEXT, GRID_SOFT, TRACK, strokeFor } from '../palette.js';
 
 const DOMAIN_COLOURS = { Clear: ENTITIES[1], Complicated: ENTITIES[0], Complex: ENTITIES[3], Chaotic: ENTITIES[4], Confused: ENTITIES[7] };
 const RED = PROBLEM_STROKE;
@@ -47,7 +47,7 @@ function renderSequence(result) {
 
   const step = tickStep(total);
   for (let day = 0; day <= total; day += step) {
-    svg.append(s('line', { x1: x(day), y1: top - 6, x2: x(day), y2: height - 8, stroke: '#e3e3e3' }));
+    svg.append(s('line', { x1: x(day), y1: top - 6, x2: x(day), y2: height - 8, stroke: GRID_SOFT }));
     svg.append(s('text', { x: x(day), y: top - 12, class: 'row-label', 'text-anchor': 'middle' }, String(day)));
   }
 
@@ -81,7 +81,7 @@ function renderDomains(result) {
   result.domains.forEach((item, i) => {
     const y = 8 + i * rowH;
     svg.append(s('text', { x: 0, y: y + 24, 'dominant-baseline': 'central', class: 'step-name' }, item.domain));
-    svg.append(s('rect', { x: barX, y: y + 8, width: barW, height: 32, rx: 8, fill: '#f4f7f8' }));
+    svg.append(s('rect', { x: barX, y: y + 8, width: barW, height: 32, rx: 8, fill: TRACK }));
     if (item.waiting > 0) {
       svg.append(s('rect', {
         x: barX, y: y + 8, width: (item.waiting / max) * barW, height: 32, rx: 8,

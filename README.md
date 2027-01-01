@@ -38,6 +38,10 @@ Four views are built but not offered, because they add little and may confuse re
 
 The Report page collects every analysis with data on one document: a cover page, the key findings, one section per analysis (all views, tables and legends, the explanation from the facilitation guide and the discussion questions) and the scales used. The button "Save as PDF" opens the print dialog of the browser, where the destination "Save as PDF" produces the file. The page is set up for A4 landscape, so charts are never cut by a page break. The texts come from `public/js/report-texts.js`, and a test checks that they match the facilitation guide word for word.
 
+## Themes
+
+The switch labelled FUI in the sidebar turns the FUI theme on and off, and the choice is remembered in the browser. The theme is the Agency theme of [hollywood-ui](https://github.com/simonsablowski/hollywood-ui) at the Thriller level. All colours of the charts are CSS variables (see `public/js/palette.js` and the top of `public/css/styles.css`), so a theme only replaces the variables. Exported charts and the printed report always use the light colours and a white background.
+
 ## Export
 
 Every analysis page has a "Save chart as PNG" button. The image shows the chart that is currently displayed, cropped to the drawing with an even margin, on a white background and at twice the size. The file name contains the organisation and the analysis, for example `acme-dependencies.png`. The Nunito font is embedded in the image; it is loaded from Google Fonts when the chart is saved for the first time, and without a connection the image uses a fallback font.

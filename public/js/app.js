@@ -11,6 +11,7 @@ import { renderReport } from './views/report.js';
 import { fitCharts } from './fit.js';
 import { icon } from './icons.js';
 import { VERSION, REPOSITORY } from './version.js';
+import { initThemeSwitch } from './theme.js';
 
 const analyses = [
   { path: 'wait-time', label: 'Wait time', title: 'Wait time', icon: 'clock', render: (d) => renderWaitTime(d.waitTime) },
@@ -27,6 +28,7 @@ const routes = [
   { path: 'report', label: 'Report', icon: 'document', render: (d) => renderReport(d, analyses.filter(isAvailable(d))) },
 ];
 
+initThemeSwitch(document.querySelector('#theme-switch'));
 const nav = document.querySelector('#nav');
 const main = document.querySelector('#view');
 for (const element of document.querySelectorAll('[data-icon]')) element.prepend(icon(element.dataset.icon));

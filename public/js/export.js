@@ -61,12 +61,21 @@ export async function chartToSvg(source) {
   const box = { x: content.x - MARGIN, y: content.y - MARGIN, width: content.width + 2 * MARGIN, height: content.height + 2 * MARGIN };
   const clone = source.cloneNode(true);
 
-  const from = [source, ...source.querySelectorAll('*')];
-  const to = [clone, ...clone.querySelectorAll('*')];
-  from.forEach((element, i) => {
-    const computed = getComputedStyle(element);
-    for (const property of STYLE_PROPERTIES) to[i].style.setProperty(property, computed.getPropertyValue(property));
-  });
+  // An exported chart keeps the light colours and the white background in every theme, so that it can be used in slides.
+  // The styles are read with the theme switched off. This happens synchronously, so the page is never painted without it.
+  const root = document.documentElement;
+  const theme = root.dataset.theme;
+  delete root.dataset.theme;
+  try {
+    const from = [source, ...source.querySelectorAll('*')];
+    const to = [clone, ...clone.querySelectorAll('*')];
+    from.forEach((element, i) => {
+      const computed = getComputedStyle(element);
+      for (const property of STYLE_PROPERTIES) to[i].style.setProperty(property, computed.getPropertyValue(property));
+    });
+  } finally {
+    if (theme) root.dataset.theme = theme;
+  }
 
   clone.removeAttribute('class');
   clone.style.removeProperty('min-width');

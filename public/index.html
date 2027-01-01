@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Organisational assessment</title>
+  <script>try { if (localStorage.getItem('org-theme') === 'fui') document.documentElement.dataset.theme = 'fui'; } catch (error) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Michroma&family=Nunito:wght@400;600;700&family=Saira:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -19,6 +20,7 @@
         </div>
         <nav id="nav" aria-label="Methods"></nav>
         <div class="sidebar-foot">
+          <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" title="Switch to the FUI theme">FUI</button>
           <a id="version-link" target="_blank" rel="noopener" data-icon="tag"><span id="version"></span></a>
           <a href="mailto:contact@simsab.net" data-icon="copyright">Simon Sablowski</a>
         </div>

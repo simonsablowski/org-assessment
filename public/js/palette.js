@@ -2,30 +2,42 @@
 //   Teal means value (working time, skill level). Orange-red means a problem or a flag and is used sparingly.
 //   The pastel entity colours identify teams, domains, tiers, formats and wait types. Greys are context.
 // Charts draw filled shapes with a thin outline in a darker tone of the same hue, never black.
+//
+// Every colour is a CSS variable. The light values are defined in css/styles.css, and the FUI theme replaces them there.
+// An exported chart is always drawn with the light values (see export.js).
 
-export const INK = '#272727';
-export const MUTED = '#5f6b6e';
-export const HAIRLINE = '#e3eaec';
-export const SURFACE = '#f3f7f8';
+export const INK = 'var(--c-ink)';
+export const MUTED = 'var(--c-muted)';
+export const HAIRLINE = 'var(--c-hairline)';
+export const SURFACE = 'var(--c-surface)';
 
-export const TEAL = '#0f5f6e';
-export const TEAL_LIGHT = '#b5d3d8';
-export const TEAL_SOFT = '#e6f1f3';
+export const TEAL = 'var(--c-teal)';
+export const TEAL_LIGHT = 'var(--c-teal-light)';
+export const TEAL_SOFT = 'var(--c-teal-soft)';
 
-export const PROBLEM = '#fcd6d4';
-export const PROBLEM_STROKE = '#d9605b';
-export const PROBLEM_TEXT = '#a8403c';
+export const PROBLEM = 'var(--c-problem)';
+export const PROBLEM_STROKE = 'var(--c-problem-stroke)';
+export const PROBLEM_TEXT = 'var(--c-problem-text)';
 
 // Waiting time: boxes and bars.
-export const WAIT = '#e7e7e7';
-export const WAIT_BAR = '#c9c9c9';
-export const WAIT_STROKE = '#a8a8a8';
-export const TEAL_STROKE = '#0a4651';
-export const LINE = '#8a979b';
+export const WAIT = 'var(--c-wait)';
+export const WAIT_BAR = 'var(--c-wait-bar)';
+export const WAIT_STROKE = 'var(--c-wait-stroke)';
+export const TEAL_STROKE = 'var(--c-teal-stroke)';
+export const LINE = 'var(--c-line)';
 
-// Eight light colours, because a sheet may have up to sixteen teams and then repeats them.
-export const ENTITIES = ['#d4eaf8', '#d8eed0', '#e4d8f0', '#fcedbe', '#fcd6d4', '#d9f0ee', '#f6dcc6', '#e7e7e7'];
-export const ENTITY_STROKES = ['#86b4dc', '#9cc58f', '#b49fd0', '#d9b95a', '#d98a8a', '#7fbfb8', '#d9a36f', '#aaaaaa'];
+// Neutral parts of a chart: grid lines, empty cells, tracks and the text on a teal fill.
+export const GRID = 'var(--c-grid)';
+export const GRID_SOFT = 'var(--c-grid-soft)';
+export const PAPER = 'var(--c-paper)';
+export const TRACK = 'var(--c-track)';
+export const PANEL_ALT = 'var(--c-panel-alt)';
+export const ON_TEAL = 'var(--c-on-teal)';
+export const RINGS = ['var(--c-ring-1)', 'var(--c-ring-2)', 'var(--c-ring-3)'];
+
+// Eight colours, because a sheet may have up to sixteen teams and then repeats them.
+export const ENTITIES = Array.from({ length: 8 }, (_, i) => `var(--c-entity-${i})`);
+export const ENTITY_STROKES = Array.from({ length: 8 }, (_, i) => `var(--c-entity-stroke-${i})`);
 
 // The outline that belongs to an entity colour.
-export const strokeFor = (colour) => ENTITY_STROKES[ENTITIES.indexOf(colour)] ?? '#aaaaaa';
+export const strokeFor = (colour) => ENTITY_STROKES[ENTITIES.indexOf(colour)] ?? 'var(--c-entity-stroke-7)';

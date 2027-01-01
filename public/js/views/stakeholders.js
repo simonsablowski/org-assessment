@@ -3,7 +3,7 @@ import { legendPanel } from '../legend.js';
 import { analyseStakeholders } from '../analysis/stakeholders.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
-import { ENTITIES, strokeFor } from '../palette.js';
+import { ENTITIES, RINGS, TRACK, strokeFor } from '../palette.js';
 
 const TIER_COLOURS = { 1: ENTITIES[4], 2: ENTITIES[3], 3: ENTITIES[0] };
 const TIER_STROKES = { 1: strokeFor(ENTITIES[4]), 2: strokeFor(ENTITIES[3]), 3: strokeFor(ENTITIES[0]) };
@@ -23,7 +23,7 @@ function renderTiers(result) {
   tiers.forEach(({ tier, people }, i) => {
     const x = i * (colW + gap);
     svg.append(
-      s('rect', { x, y: 0, width: colW, height, rx: 8, fill: '#f4f7f8' }),
+      s('rect', { x, y: 0, width: colW, height, rx: 8, fill: TRACK }),
       s('text', { x: x + 16, y: 32, 'dominant-baseline': 'central', class: 'step-name' }, `Tier ${tier}`),
     );
     people.forEach((p, n) => {
@@ -46,7 +46,7 @@ export function renderStakeholders(model) {
   const radiusFor = (alignment) => (112 + (5 - alignment) * 26) * scale;
 
   const svg = s('svg', { viewBox: `0 0 ${size} ${size}`, role: 'img', 'aria-label': 'Stakeholder analysis', class: 'chart', 'data-export-name': 'stakeholders', style: `min-width:${Math.min(size, 700)}px;max-width:${size}px` });
-  [272, 204, 142].forEach((r, i) => svg.append(s('circle', { cx: c, cy: c, r: r * scale, fill: ['#eef5fc', '#e1eef9', '#d4e8f6'][i] })));
+  [272, 204, 142].forEach((r, i) => svg.append(s('circle', { cx: c, cy: c, r: r * scale, fill: RINGS[i] })));
 
   const people = [...model.stakeholders].sort((a, b) => a.id.localeCompare(b.id));
   const tiers = new Map(result.stakeholders.map((p) => [p.id, p]));

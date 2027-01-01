@@ -4,7 +4,7 @@ import { analyseCadences, HORIZON_DAYS } from '../analysis/cadences.js';
 import { CADENCE_FORMATS } from '../defaults.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
-import { ENTITIES, INK as INK_COLOUR, PROBLEM, PROBLEM_STROKE, PROBLEM_TEXT, TEAL as TEAL_COLOUR, strokeFor } from '../palette.js';
+import { ENTITIES, INK as INK_COLOUR, PROBLEM, PROBLEM_STROKE, PROBLEM_TEXT, TEAL as TEAL_COLOUR, GRID, PANEL_ALT, PAPER, ON_TEAL, strokeFor } from '../palette.js';
 
 const TEAL = TEAL_COLOUR;
 const ALERT = PROBLEM;
@@ -39,16 +39,16 @@ function renderRhythm(result) {
 
   for (let week = 0; week < weeks; week++) {
     svg.append(s('text', { x: axisX + week * weekW + weekW / 2, y: 18, 'text-anchor': 'middle', class: 'row-label' }, `W${week + 1}`));
-    svg.append(s('line', { x1: axisX + week * weekW, x2: axisX + week * weekW, y1: top - 8, y2: top + result.touchpoints.length * rowH, stroke: '#d5e0e3' }));
+    svg.append(s('line', { x1: axisX + week * weekW, x2: axisX + week * weekW, y1: top - 8, y2: top + result.touchpoints.length * rowH, stroke: GRID }));
   }
-  svg.append(s('line', { x1: axisX + weeks * weekW, x2: axisX + weeks * weekW, y1: top - 8, y2: top + result.touchpoints.length * rowH, stroke: '#d5e0e3' }));
+  svg.append(s('line', { x1: axisX + weeks * weekW, x2: axisX + weeks * weekW, y1: top - 8, y2: top + result.touchpoints.length * rowH, stroke: GRID }));
 
   let lastTier;
   result.touchpoints.forEach((t, i) => {
     const y = top + i * rowH;
     if (i === 0 || t.tier !== lastTier) svg.append(s('text', { x: 0, y: y + rowH / 2, 'dominant-baseline': 'central', class: 'row-label' }, tierName(t.tier)));
     lastTier = t.tier;
-    svg.append(s('line', { x1: axisX, x2: axisX + weeks * weekW, y1: y + rowH, y2: y + rowH, stroke: '#eef2f3' }));
+    svg.append(s('line', { x1: axisX, x2: axisX + weeks * weekW, y1: y + rowH, y2: y + rowH, stroke: PANEL_ALT }));
     svg.append(fittedText(t.touchpoint, { x: axisX - 12, y: y + rowH / 2, maxWidth: axisX - labelX - 16, maxLines: 1, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }));
     const details = [`${t.touchpoint}: ${t.format}, every ${plural(t.interval, 'day')}`, t.participants && `Participants: ${t.participants}`, t.purpose && `Purpose: ${t.purpose}`].filter(Boolean).join('. ');
     if (t.days.length > 30) {
@@ -89,8 +89,8 @@ function renderTiers(result, formats) {
       const n = tier.formats[format];
       const x = labelW + column * cellW;
       svg.append(s('g', {},
-        s('rect', { x, y, width: cellW, height: cellH, fill: n > 0 ? TEAL : '#fff', 'fill-opacity': n > 0 ? 0.15 + 0.7 * (n / max) : 1, stroke: '#d5e0e3' }),
-        n > 0 && s('text', { x: x + cellW / 2, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: n / max > 0.55 ? '#fff' : INK }, n)));
+        s('rect', { x, y, width: cellW, height: cellH, fill: n > 0 ? TEAL : PAPER, 'fill-opacity': n > 0 ? 0.15 + 0.7 * (n / max) : 1, stroke: GRID }),
+        n > 0 && s('text', { x: x + cellW / 2, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: n / max > 0.55 ? ON_TEAL : INK }, n)));
     });
     svg.append(s('text', { x: labelW + formats.length * cellW + 40, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, tier.count));
     svg.append(s('text', { x: labelW + formats.length * cellW + 120, y: y + cellH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-total' }, tier.perMonth));
@@ -115,7 +115,7 @@ function renderWaiting(result) {
       fittedText(`${wait.step}`, { x: labelW - 12, y: cy - 8, maxWidth: labelW - 16, maxLines: 1, font: FONTS.bubbleName, class: 'matrix-head', anchor: 'end' }),
       fittedText(wait.touchpoint.touchpoint, { x: labelW - 12, y: cy + 9, maxWidth: labelW - 16, maxLines: 1, font: FONTS.bubbleName, class: 'row-label', anchor: 'end' }),
       // The light bar is the longest possible wait, a full cycle of the touchpoint. The tick is the average wait.
-      s('rect', { x: labelW, y: cy - 12, width: wait.maximum * scale, height: 24, fill: '#eef2f3', stroke: '#d5e0e3' }),
+      s('rect', { x: labelW, y: cy - 12, width: wait.maximum * scale, height: 24, fill: PANEL_ALT, stroke: GRID }),
       s('rect', { x: labelW, y: cy - 8, width: Math.max(2, wait.waiting * scale), height: 16, fill: wait.longerThanCycle ? ALERT : TEAL, stroke: wait.longerThanCycle ? PROBLEM_STROKE : null, 'stroke-width': 1 }, s('title', {}, `${wait.step} waits ${plural(wait.waiting, 'day')} for "${wait.touchpoint.touchpoint}", which takes place every ${plural(wait.maximum, 'day')}`)),
       s('line', { x1: labelW + wait.expected * scale, x2: labelW + wait.expected * scale, y1: cy - 14, y2: cy + 14, stroke: INK, 'stroke-width': 2 }),
       s('text', { x: labelW + Math.max(wait.waiting, wait.maximum) * scale + 12, y: cy, 'dominant-baseline': 'central', class: 'matrix-total', fill: wait.longerThanCycle ? PROBLEM_TEXT : INK }, `${plural(wait.waiting, "day")}, cycle ${plural(wait.maximum, "day")}`),

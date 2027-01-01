@@ -1,7 +1,7 @@
 import { s } from '../dom.js';
 import { buildMatrix } from '../analysis/dependencies.js';
 import { fittedText, FONTS } from '../text.js';
-import { PROBLEM_STROKE, TEAL as TEAL_COLOUR, INK as INK_COLOUR } from '../palette.js';
+import { PROBLEM_STROKE, TEAL as TEAL_COLOUR, INK as INK_COLOUR, GRID, PAPER, ON_TEAL } from '../palette.js';
 
 const LABEL_WIDTH = 170;
 const HEADER_HEIGHT = 130;
@@ -49,15 +49,15 @@ export function renderMatrix(result) {
         return;
       }
       const group = s('g', {});
-      group.append(s('rect', { x, y, width: CELL, height: CELL, fill: '#fff', stroke: '#d5e0e3', 'stroke-width': 1 }));
+      group.append(s('rect', { x, y, width: CELL, height: CELL, fill: PAPER, stroke: GRID, 'stroke-width': 1 }));
       if (cell) {
         const details = cell.items.map((d) => `${d.type}, ${d.frequency} × ${d.risk} = ${d.cost}`).join('; ');
         group.append(s('title', {}, `${team.name} depends on ${matrix.teams[column].name}: ${details}${cell.mutual ? ' (they depend on each other)' : ''}`));
         // The darker the teal, the higher the cost relative to the highest cost.
         const strength = Math.max(0.15, cell.cost / matrix.maxCost);
         group.append(
-          s('rect', { x, y, width: CELL, height: CELL, fill: TEAL_COLOUR, 'fill-opacity': 0.15 + 0.7 * strength, stroke: '#d5e0e3', 'stroke-width': 1 }),
-          s('text', { x: x + CELL / 2, y: y + CELL / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: strength > 0.55 ? '#fff' : INK_COLOUR }, cell.cost));
+          s('rect', { x, y, width: CELL, height: CELL, fill: TEAL_COLOUR, 'fill-opacity': 0.15 + 0.7 * strength, stroke: GRID, 'stroke-width': 1 }),
+          s('text', { x: x + CELL / 2, y: y + CELL / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'matrix-value', fill: strength > 0.55 ? ON_TEAL : INK_COLOUR }, cell.cost));
         // Two teams that depend on each other get a red outline, drawn last so that no neighbour covers it.
         if (cell.mutual) framed.push(s('rect', { x: x + 1, y: y + 1, width: CELL - 2, height: CELL - 2, fill: 'none', stroke: ALERT, 'stroke-width': 2 }));
       }

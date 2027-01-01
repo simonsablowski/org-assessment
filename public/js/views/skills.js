@@ -3,7 +3,7 @@ import { legendPanel } from '../legend.js';
 import { analyseSkills, SKILL_LEVELS } from '../analysis/skills.js';
 import { fittedText, FONTS } from '../text.js';
 import { pageHead, describe } from './page.js';
-import { PROBLEM, PROBLEM_STROKE } from '../palette.js';
+import { PROBLEM, PROBLEM_STROKE, GRID, PAPER } from '../palette.js';
 import { pie, have, missing } from '../pie.js';
 
 const CELL_W = 76;
@@ -49,7 +49,7 @@ function renderChart(result) {
       const details = `${team}: ${SKILL_LEVELS[cell.current]} (${cell.current}) now, ${SKILL_LEVELS[cell.needed]} (${cell.needed}) needed${people}`;
       const group = s('g', {}, s('title', {}, `${skill.name} - ${details}`));
       group.append(
-        s('rect', { x, y, width: CELL_W, height: CELL_H, fill: '#fff', stroke: '#d5e0e3', 'stroke-width': 1 }),
+        s('rect', { x, y, width: CELL_W, height: CELL_H, fill: PAPER, stroke: GRID, 'stroke-width': 1 }),
         ...pie(x + CELL_W / 2, y + CELL_H / 2, [have(cell.current), missing(cell.current, cell.needed)]),
       );
       // A red dot in the corner marks a skill that only one person in this team has.

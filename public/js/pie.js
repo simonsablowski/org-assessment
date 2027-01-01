@@ -1,12 +1,12 @@
 import { s } from './dom.js';
-import { TEAL, TEAL_LIGHT, PROBLEM, PROBLEM_STROKE } from './palette.js';
+import { TEAL, TEAL_LIGHT, PROBLEM, PROBLEM_STROKE, PAPER } from './palette.js';
 
 export const PIE_RADIUS = 16;
 
 // A circle that is divided into four quarters. Every segment fills the quarters from `from` to `to`, clockwise from the top.
 // Level 0 is empty and level 4 is full. Fractions are allowed.
 export function pie(cx, cy, segments, radius = PIE_RADIUS) {
-  const parts = [s('circle', { cx, cy, r: radius, fill: '#fff' })];
+  const parts = [s('circle', { cx, cy, r: radius, fill: PAPER })];
   for (const { from, to, fill, stroke } of segments) {
     const a0 = (Math.max(0, from) / 4) * 2 * Math.PI;
     const a1 = (Math.min(4, to) / 4) * 2 * Math.PI;
