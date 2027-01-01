@@ -40,7 +40,7 @@ The Report page collects every analysis with data on one document: a cover page,
 
 ## Themes
 
-The switch labelled FUI in the sidebar turns the FUI theme on and off, and the choice is remembered in the browser. A link with `?theme=fui` turns the theme on (`?theme=light` turns it off), for example https://assess.simsab.net/?organisation=example&theme=fui. The theme is the Agency theme of [hollywood-ui](https://github.com/simonsablowski/hollywood-ui) at the Thriller level. All colours of the charts are CSS variables (see `public/js/palette.js` and the top of `public/css/styles.css`), so a theme only replaces the variables. Exported charts and the printed report always use the light colours and a white background.
+The default theme is Studio, with pastel colours, rounded corners and Alegreya and Nunito as fonts. The switch labelled FUI in the sidebar turns the FUI theme on and off, and the choice is remembered in the browser. A link with `?theme=fui`, `?theme=studio` or `?theme=classic` (the earlier standard design) chooses a theme, for example https://assess.simsab.net/?organisation=example&theme=fui. The FUI theme is the Agency theme of [hollywood-ui](https://github.com/simonsablowski/hollywood-ui) at the Thriller level. All colours of the charts are CSS variables (see `public/js/palette.js` and the top of `public/css/styles.css`), so a theme only replaces the variables. Exported charts and the printed report always have a white background, and the FUI theme is never used in them.
 
 ## Export
 
