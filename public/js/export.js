@@ -7,7 +7,7 @@ import { h, s } from './dom.js';
 
 const STYLE_PROPERTIES = [
   'fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-opacity', 'paint-order',
-  'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline',
+  'opacity', 'rx', 'ry', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline',
 ];
 const PNG_SCALE = 2;
 const MARGIN = 28;
@@ -61,11 +61,11 @@ export async function chartToSvg(source) {
   const box = { x: content.x - MARGIN, y: content.y - MARGIN, width: content.width + 2 * MARGIN, height: content.height + 2 * MARGIN };
   const clone = source.cloneNode(true);
 
-  // An exported chart keeps the light colours and the white background in every theme, so that it can be used in slides.
-  // The styles are read with the theme switched off. This happens synchronously, so the page is never painted without it.
+  // An exported chart keeps a light look and the white background in every theme, so that it can be used in slides.
+  // The dark FUI theme is switched off while the styles are read. This happens synchronously, so the page is never painted without it.
   const root = document.documentElement;
   const theme = root.dataset.theme;
-  delete root.dataset.theme;
+  if (theme === 'fui') delete root.dataset.theme;
   try {
     const from = [source, ...source.querySelectorAll('*')];
     const to = [clone, ...clone.querySelectorAll('*')];
@@ -74,7 +74,7 @@ export async function chartToSvg(source) {
       for (const property of STYLE_PROPERTIES) to[i].style.setProperty(property, computed.getPropertyValue(property));
     });
   } finally {
-    if (theme) root.dataset.theme = theme;
+    if (theme === 'fui') root.dataset.theme = theme;
   }
 
   clone.querySelectorAll('.fui-only').forEach((element) => element.remove());

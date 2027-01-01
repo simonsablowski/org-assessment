@@ -25,3 +25,12 @@ test('the FUI theme uses the colours of the Agency theme', () => {
     assert.ok(fui.includes(colour), `${colour} is missing`);
   }
 });
+
+test('the Studio theme defines the categorical colours and the tiers', () => {
+  const studio = css.slice(css.indexOf(":root[data-theme='studio'] {"), css.indexOf("[data-theme='studio'] *,"));
+  const defined = names(studio);
+  for (let i = 0; i < 8; i++) {
+    assert.ok(defined.has(`--c-entity-${i}`) && defined.has(`--c-entity-stroke-${i}`), `entity colour ${i} is missing`);
+  }
+  for (let i = 1; i <= 3; i++) assert.ok(defined.has(`--c-tier-${i}`) && defined.has(`--c-tier-stroke-${i}`), `tier ${i} is missing`);
+});
