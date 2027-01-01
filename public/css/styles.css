@@ -320,7 +320,7 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 [data-theme='studio'] .report-view-title { font-family: var(--font-heading); font-weight: 700; }
 [data-theme='studio'] .card-value { font-weight: 800; }
 [data-theme='studio'] nav a { border-radius: 8px; }
-[data-theme='studio'] nav a:hover { background: var(--hover); }
+[data-theme='studio'] nav a:not([aria-current='page']):hover { background: var(--hover); }
 [data-theme='studio'] .toggle, [data-theme='studio'] .export-button, [data-theme='studio'] .start-row input, [data-theme='studio'] .start-row button, [data-theme='studio'] .menu-button { border-radius: 8px; }
 [data-theme='studio'] .toggle { border-color: var(--border-strong); background: #fff; }
 [data-theme='studio'] .toggle button + button { border-left-color: var(--border-strong); }
