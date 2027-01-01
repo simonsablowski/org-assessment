@@ -27,7 +27,7 @@ test('the FUI theme uses the colours of the Agency theme', () => {
 });
 
 test('the Studio theme defines the categorical colours and the tiers', () => {
-  const studio = css.slice(css.indexOf(":root[data-theme='studio'] {"), css.indexOf("[data-theme='studio'] *,"));
+  const studio = css.slice(css.indexOf(":root[data-theme='studio'] {"), css.indexOf("[data-theme='studio'] body"));
   const defined = names(studio);
   for (let i = 0; i < 8; i++) {
     assert.ok(defined.has(`--c-entity-${i}`) && defined.has(`--c-entity-stroke-${i}`), `entity colour ${i} is missing`);
