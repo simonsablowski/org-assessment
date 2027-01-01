@@ -51,6 +51,7 @@ h3 { font-size: var(--fs-m); font-family: var(--font); color: var(--text); }
 p { margin: var(--s1) 0; }
 a { color: var(--teal); text-underline-offset: .15em; }
 .muted, small { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 small { font-size: var(--fs-s); }
 
 /* ---- Page frame ---------------------------------------------------------------------------------------------- */
@@ -134,6 +135,8 @@ main { width: 100%; padding: var(--s4) var(--s5) var(--s6); }
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin-top: var(--s2); }
 .table th, .table td { text-align: left; padding: var(--s1) var(--s2); border-bottom: 1px solid var(--c-grid-soft); overflow-wrap: break-word; }
 .table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:not(.row-note):hover td { background: var(--teal-soft); }
+.table td, .card-value, .big-number, .matrix-value, .matrix-total { font-variant-numeric: tabular-nums; }
 .table-fixed { table-layout: fixed; }
 .table-fixed th { white-space: nowrap; }
 .table-fixed .num { width: 104px; text-align: right; }
