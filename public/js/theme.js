@@ -1,5 +1,6 @@
 // The theme of the page: the current design is the default, and the FUI theme (fictional user interface) is switched on
-// with the switch in the sidebar. The choice is remembered in this browser. index.html applies it before the first paint.
+// with the switch in the sidebar, or with the parameter ?theme=fui in the address (?theme=light turns it off again).
+// The choice is remembered in this browser. index.html applies it before the first paint.
 
 const KEY = 'org-theme';
 const root = document.documentElement;
@@ -23,6 +24,8 @@ export function setFui(on, button) {
 }
 
 export function initThemeSwitch(button) {
+  const requested = new URLSearchParams(location.search).get('theme');
+  if (requested === 'fui' || requested === 'light') store(requested === 'fui' ? 'fui' : null);
   setFui(stored() === 'fui', button);
   button.addEventListener('click', () => setFui(!isFui(), button));
 }
