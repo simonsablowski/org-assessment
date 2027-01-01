@@ -295,7 +295,7 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 :root[data-theme='studio'] {
   --page: #fbfaf7; --panel: #fff; --surface: #f5f2eb; --hover: #ece7dc; --teal-soft: #e6f1f3;
   --text: #22302f; --text-2: #22302f; --muted: #65706d; --line: #e3ddd0; --border: #e3ddd0; --border-strong: #cfc8b8;
-  --card-neutral: #fff; --banner: #f5f2eb; --banner-error: #ffe1de; --danger-text: #b3261e;
+  --card-neutral: #e3f0f2; --banner: #f5f2eb; --banner-error: #ffe1de; --danger-text: #b3261e;
 
   --c-ink: #22302f; --c-ink-strong: #22302f; --c-muted: #65706d; --c-grid: #e3ddd0; --c-grid-soft: #ece7dc;
   --c-paper: #fff; --c-track: #f5f2eb; --c-panel-alt: #f5f2eb; --c-line: #8c9692; --c-line-2: #a8b0ac;
@@ -313,12 +313,12 @@ section > p.muted { margin: 0 0 var(--s4); font-size: var(--fs-s); color: var(--
 [data-theme='studio'] .sidebar { background: var(--surface); border-right-color: var(--border); }
 [data-theme='studio'] :is(.card, .panel, .table-box, .banner, .report-purpose, .report-questions) { border: 1px solid var(--border); border-radius: 10px; }
 [data-theme='studio'] .card { border-width: 1.5px; }
-[data-theme='studio'] .card.neutral { background: #fff; }
+[data-theme='studio'] .card.neutral { border-color: #a9cfd6; }
 [data-theme='studio'] .table-box, [data-theme='studio'] .report-purpose, [data-theme='studio'] .report-questions { background: #fff; }
 [data-theme='studio'] .side .panel, [data-theme='studio'] .report .panel { background: var(--page); }
 [data-theme='studio'] .banner.error { border-color: var(--c-problem-stroke); }
-[data-theme='studio'] .card-value, [data-theme='studio'] .big-number, [data-theme='studio'] .report-view-title { font-family: var(--font-heading); font-weight: 700; }
-[data-theme='studio'] .card-value { font-size: 2rem; line-height: 1.2; }
+[data-theme='studio'] .report-view-title { font-family: var(--font-heading); font-weight: 700; }
+[data-theme='studio'] .card-value { font-weight: 800; }
 [data-theme='studio'] nav a { border-radius: 8px; }
 [data-theme='studio'] nav a:hover { background: var(--hover); }
 [data-theme='studio'] .toggle, [data-theme='studio'] .export-button, [data-theme='studio'] .start-row input, [data-theme='studio'] .start-row button, [data-theme='studio'] .menu-button { border-radius: 8px; }

@@ -29,10 +29,13 @@ function renderChart(model, result, mode) {
   const ribbonW = width - barX;
   const dayX = (day) => barX + (day / Math.max(result.leadTime, 1)) * ribbonW;
   svg.append(s('text', { x: 0, y: 30, class: 'step-name', 'dominant-baseline': 'central' }, 'Lead time'));
+  // The ribbon is clipped to one rounded shape, so it has the same corners as the step bars.
+  const ribbon = s('g', { 'clip-path': 'url(#ribbon-clip)' });
+  svg.append(s('defs', {}, s('clipPath', { id: 'ribbon-clip' }, s('rect', { x: barX, y: 16, width: ribbonW, height: 28, rx: 4 }))), ribbon);
   for (const seg of result.segments) {
     if (seg.length === 0) continue;
     const look = seg.kind === 'working' ? { fill: TEAL, stroke: TEAL_STROKE, 'stroke-width': 1 } : waitLook(seg.waitType);
-    svg.append(s('rect', { x: dayX(seg.start), y: 16, width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)), height: 28, ...look },
+    ribbon.append(s('rect', { x: dayX(seg.start), y: 16, width: Math.max(1, dayX(seg.start + seg.length) - dayX(seg.start)), height: 28, ...look },
       s('title', {}, `${seg.step}: ${seg.kind} ${days(seg.length)}`)));
   }
 
